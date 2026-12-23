@@ -7,18 +7,18 @@ window.SERIES = {
   brand: "Semi<b>English</b><span class=\"long\"> 半導體英文</span>",
   storeKey: "semi-english-v1",
   heroTitle: "看懂晶片，<span class=\"hl\">說出英文</span>",
-  lead: "12 集課程、288 個術語，從一粒沙走到外商面試桌前。",
+  lead: "入門級 12 集、288 個術語，從一粒沙走到外商面試桌前。",
   license: "© 2026 半導體英文製作團隊。內容以 CC BY-NC-SA 4.0 授權",
   contact: "https://github.com/rangching/semiconductor-english/issues",
   symLabel: "音標",
   heroLabel: "可旋轉的 300 mm 晶圓：表面顏色由薄膜干涉計算得到，點晶粒會出現一個英文關鍵字",
-  description: "半導體英文學習網站：用動畫看懂半導體物理、元件、製程、封測與外商職場，背下 288 個英文術語。",
+  description: "半導體英文學習網站：入門級 12 集網頁課程，讀懂半導體物理、元件、製程、封測與外商職場，背下 288 個英文術語。",
   footer: "公司名稱與商標屬各權利人所有；本站為個人製作的學習教材，與任何公司無關。",
-  routeIntro: "建議一週兩集：先試答看片前三題，看完影片隔天做背誦卡，第三天做聽寫與對話跟讀，週末做測驗。沒學過物理也可以從第 1 集開始。",
+  routeIntro: "建議一週兩集：第一天先試答前測三題、讀講義，隔天做背誦卡，第三天做聽寫與對話跟讀，週末做測驗。沒學過物理也可以從第 1 集開始。",
   before: [
-    { h: "每天 15 分鐘", b: "一集拆成三次：看片、背 12 個必背字、跟讀對話。間隔複習比一次背完更牢。" },
+    { h: "每天 15 分鐘", b: "一集拆成三次：讀講義、背 12 個必背字、跟讀對話。間隔複習比一次背完更牢。" },
     { h: "一定要開口", b: "每個術語、例句和對話都能按 <b>▶</b> 聽發音；先聽一次，再跟著唸兩次。" },
-    { h: "先懂再背", b: "影片先讓你看見現象，再給英文字。遇到不懂的詞，回到那個小節重看。" }
+    { h: "先懂再背", b: "講義先說明現象和原因，再給英文字。遇到不懂的詞，回到講義那一段重讀。" }
   ],
   phases: [
     { id: 1, name: "A 看懂產業", range: "EP1", desc: "一顆晶片從沙粒到出貨，經過誰的手？" },
@@ -33,7 +33,7 @@ window.SERIES = {
 window.UNITS = [
 // ---------------------------------------------------------- u01
 {
-  no: 1, id: "u01", phase: 1, tier: "入門｜認識產業地圖",
+  no: 1, id: "u01", phase: 1, tier: "產業｜從沙粒到出貨",
   title: "從沙粒到晶片：晶片廠的第一堂英文課",
   hook: "面試官問「What's the difference between a wafer and a die?」，你答得出來嗎？",
   goals: [
@@ -71,7 +71,7 @@ window.UNITS = [
     { en: "foundry", m: "/ˈfaʊndri/", zh: "晶圓代工廠", d: "替其他公司製造晶片的晶圓廠。", col: "a pure-play foundry／foundry service", ex: "A foundry makes chips that other companies design.", exZh: "晶圓代工廠製造其他公司設計的晶片。", core: true },
     { en: "IDM", m: "/ˌaɪ diː ˈɛm/", zh: "整合元件製造商", d: "integrated device manufacturer，自行設計與製造。", col: "work for an IDM", ex: "An IDM designs, makes, and sells its own chips.", exZh: "IDM 自己設計、製造並銷售自家的晶片。", core: true },
     { en: "OSAT", m: "/ˈoʊsæt/", zh: "委外封測廠", d: "替其他公司做晶片封裝與測試的工廠。", col: "an OSAT partner／outsourced semiconductor assembly and test（全名）", ex: "We ship finished wafers to an OSAT for packaging and final test.", exZh: "我們把做好的晶圓送到封測廠，做封裝與最終測試。", core: true },
-    { en: "supply chain", m: "/səˈplaɪ tʃeɪn/", zh: "供應鏈", d: "從原料、設備、製造到出貨，所有環節串起來的網路。", col: "a global supply chain／supply chain risk", ex: "One late shipment can slow down the whole supply chain.", exZh: "一批貨晚到，就可能拖慢整條供應鏈。", core: true },
+    { en: "supply chain", m: "/səˈplaɪ ˌtʃeɪn/", zh: "供應鏈", d: "從原料、設備、製造到出貨，所有環節串起來的網路。", col: "a global supply chain／supply chain risk", ex: "One late shipment can slow down the whole supply chain.", exZh: "一批貨晚到，就可能拖慢整條供應鏈。", core: true },
     { en: "semiconductor", m: "/ˌsɛmikənˈdʌktɚ/", zh: "半導體", d: "導電能力介於導體與絕緣體之間，且能用摻雜與電壓控制的材料。", col: "the semiconductor industry", ex: "He has worked in the semiconductor industry for over ten years.", exZh: "他在半導體產業工作超過十年了。" },
     { en: "integrated circuit (IC)", m: "/ˈɪntəˌɡreɪtɪd ˈsɝːkɪt/", zh: "積體電路", d: "把許多電晶體與連線做在同一塊半導體上的電路。", col: "design an integrated circuit／IC design", ex: "An integrated circuit puts many transistors on one piece of silicon.", exZh: "積體電路把許多電晶體放在同一塊矽上。" },
     { en: "fab", m: "/fæb/", zh: "晶圓廠", d: "fabrication plant 的簡稱，製造晶圓的工廠。", col: "work in a fab／a new fab", ex: "The new fab will run twenty-four hours a day.", exZh: "新的晶圓廠會二十四小時運轉。" },
@@ -127,7 +127,7 @@ window.UNITS = [
   practice: {
     intro: "你是新人，主管丟來一個新產品：晶粒面積 100 mm²（10 mm × 10 mm），做在 300 mm 晶圓上，缺陷密度 $D_0=0.1\\ \\mathrm{cm^{-2}}$。請估算產出（題目不計切割道與邊緣排除區，顆數無條件捨去）。",
     items: [
-      { q: R`用 $\mathrm{DPW}=\dfrac{\pi(d/2)^2}{S}-\dfrac{\pi d}{\sqrt{2S}}$，一片 300 mm 晶圓約可切幾顆 100 mm² 的晶粒？`, a: 640, tol: 1, hint: "d 用 300、S 用 100，單位都是 mm。第一項是面積相除，第二項扣掉圓邊的不完整晶粒。", explain: R`$\pi(150)^2/100=706.9$，$\pi\cdot300/\sqrt{200}=66.6$，相減得 640.2，約 640 顆。公式估算 640；扣掉邊緣 3 mm 與 0.1 mm 切割道後，實際排得下 616 顆，也就是影片裡的數字。` },
+      { q: R`用 $\mathrm{DPW}=\dfrac{\pi(d/2)^2}{S}-\dfrac{\pi d}{\sqrt{2S}}$，一片 300 mm 晶圓約可切幾顆 100 mm² 的晶粒？`, a: 640, tol: 1, hint: "d 用 300、S 用 100，單位都是 mm。第一項是面積相除，第二項扣掉圓邊的不完整晶粒。", explain: R`$\pi(150)^2/100=706.9$，$\pi\cdot300/\sqrt{200}=66.6$，相減得 640.2，約 640 顆。公式估算 640；扣掉邊緣 3 mm 與 0.1 mm 切割道後，實際排得下 616 顆。` },
       { q: R`用 $Y=e^{-A D_0}$，這個產品的良率是多少？（單位 %）`, a: 90.48, tol: 0.1, hint: "先把面積換成 cm²：100 mm² 等於 1 cm²。", explain: R`$A D_0=1\times0.1=0.1$，$Y=e^{-0.1}=0.9048$，約 90.5%。` },
       { q: "承上兩題，一片晶圓平均約有幾顆好晶粒？", a: 579, tol: 1, hint: "好晶粒數＝切割數 × 良率。", explain: R`$640\times0.9048=579.1$，約 579 顆。` },
       { q: "如果晶粒面積加倍成 200 mm²，其他條件不變，一片晶圓約有幾顆好晶粒？", a: 250, tol: 1, hint: "切割數和良率都要重算，面積是 2 cm²。", explain: R`切割數 $353.4-47.1=306.3$，取 306 顆；良率 $e^{-0.2}=0.8187$；$306\times0.8187=250.5$，約 250 顆。面積變 2 倍，好晶粒從 579 降到 250，減少超過一半。` }
@@ -135,7 +135,7 @@ window.UNITS = [
   },
   notes: [
     { h: "五個字走完一顆晶片的一生", b: "<p><b>silicon → ingot → wafer → die → package</b>。石英砂還原、純化成高純度的矽（電子級多晶矽的純度要到 99.999999999%，也就是 11 個 9，以摻雜型雜質計；有些資料寫 9 個 9，是較寬鬆的說法），熔化後拉成晶錠，切片並拋光成晶圓，在表面做出數百顆晶粒，最後切開、封裝、測試。</p><p>矽約占大陸地殼質量的 28%，僅次於氧（<a href=\"https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust\" target=\"_blank\" rel=\"noopener\">資料</a>）。貴的不是原料，是把它變純、變平、刻上電路的過程。</p>" },
-    { h: "把晶圓想成一大片切片蛋糕", b: "<p>晶錠像一條吐司，晶圓是切下來的一片，晶粒是在那一片上劃出的方格。圓形的吐司切成方格，邊緣一定有缺角的格子，這就是切割數公式第二項要扣掉的部分。</p><p>晶粒越小，方格越多，邊緣浪費的比例也越低。300 mm 晶圓的面積是 200 mm 晶圓的 2.25 倍，但 100 mm² 晶粒的切割數從 269 增加到 640，是 2.38 倍，多出來的就是邊緣效率。</p><p>公式估算是 640 顆。如果逐格排列，再扣掉邊緣 3 mm 與 0.1 mm 的切割道，10 mm 見方的晶粒實際排得下 616 顆，影片用的是這個數字。</p>" },
+    { h: "把晶圓想成一大片切片蛋糕", b: "<p>晶錠像一條吐司，晶圓是切下來的一片，晶粒是在那一片上劃出的方格。圓形的吐司切成方格，邊緣一定有缺角的格子，這就是切割數公式第二項要扣掉的部分。</p><p>晶粒越小，方格越多，邊緣浪費的比例也越低。300 mm 晶圓的面積是 200 mm 晶圓的 2.25 倍，但 100 mm² 晶粒的切割數從 269 增加到 640，是 2.38 倍，多出來的就是邊緣效率。</p><p>公式估算是 640 顆。如果逐格排列，再扣掉邊緣 3 mm 與 0.1 mm 的切割道，10 mm 見方的晶粒實際排得下 616 顆。</p>" },
     { h: "良率：為什麼晶粒越大越難做", b: "<p>把缺陷想成隨機落下的灰塵。晶粒像攤在地上的方巾，方巾越大，越容易接到至少一粒灰塵。假設缺陷隨機且彼此獨立，沒接到任何灰塵的機率就是 $Y=e^{-A D_0}$。</p><p>這是最簡單的模型。真實缺陷常常聚成一群，Poisson 模型因此容易低估良率，業界會改用負二項等模型。這裡的 0.1 cm⁻² 是練習用數字，不代表任何公司的實際值。</p>" },
     { h: "四種公司怎麼分", b: "<table><tr><th>英文</th><th>做什麼</th><th>例子（總部，2026 年查閱）</th></tr><tr><td>fabless</td><td>設計、銷售</td><td><a href=\"https://en.wikipedia.org/wiki/Nvidia\" target=\"_blank\" rel=\"noopener\">NVIDIA</a>（美國加州 Santa Clara）、<a href=\"https://en.wikipedia.org/wiki/MediaTek\" target=\"_blank\" rel=\"noopener\">聯發科</a>（臺灣新竹）</td></tr><tr><td>foundry</td><td>替別人製造</td><td>台積電（臺灣新竹）</td></tr><tr><td>IDM</td><td>設計＋製造＋銷售</td><td><a href=\"https://en.wikipedia.org/wiki/Texas_Instruments\" target=\"_blank\" rel=\"noopener\">德州儀器</a>（美國德州 Dallas）</td></tr><tr><td>OSAT</td><td>替別人封裝、測試</td><td><a href=\"https://en.wikipedia.org/wiki/ASE_Group\" target=\"_blank\" rel=\"noopener\">日月光</a>（臺灣高雄）</td></tr></table><p>設備商是另一種角色：例如 <a href=\"https://en.wikipedia.org/wiki/ASML_Holding\" target=\"_blank\" rel=\"noopener\">ASML</a>（荷蘭 Veldhoven）賣的是微影機台，不是晶片。這些分類描述的是商業角色，同一家公司可能兼具：IDM 也會把部分產品交給代工廠。</p>" },
     { h: "常見誤解：代工廠不等於組裝廠", b: "<p>中文的「代工」容易讓人想到把零件鎖在一起。foundry 做的是在晶圓上一層層製作電路，依產品與算法不同，要經過數百到上千道製程步驟（<a href=\"https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps\" target=\"_blank\" rel=\"noopener\">ASML 的說法是 thousands of steps</a>）；組裝是 assembly。跟外國人介紹時，說「We make wafers for other companies」比「We assemble chips」準確。</p>" },
@@ -173,14 +173,14 @@ window.UNITS = [
   tags: "能帶、能隙、電子、電洞、摻雜、施體、受體、費米能階",
   status: "planned", estDur: "約 9 分鐘", segWord: "小節",
   sections: [
-    { t: 0, title: "情境考題：Why is silicon a semiconductor?" },
-    { t: 45, title: "三種材料、三種能隙：conductor、insulator、band gap" },
-    { t: 120, title: "兩層樓的停車場：valence band、conduction band" },
-    { t: 195, title: "跳上去的與留下的空位：electron、hole、intrinsic" },
-    { t: 265, title: "不到百萬分之一的改變：dopant、donor、acceptor" },
-    { t: 340, title: "電子的水位線：Fermi level" },
-    { t: 415, title: "讀懂真英文：一句摻雜說明" },
-    { t: 475, title: "回想測驗與重聽" }
+    { t: 12, title: "情境考題" },
+    { t: 52, title: "三種材料，差在哪裡？" },
+    { t: 120, title: "兩層樓的停車場" },
+    { t: 187, title: "跳上去的與留下的空位" },
+    { t: 257, title: "不到百萬分之一的改變" },
+    { t: 337, title: "電子的水位線" },
+    { t: 393, title: "讀懂真英文" },
+    { t: 456, title: "回想測驗與重聽" }
   ],
   formula: R`f(E)=\frac{1}{1+e^{(E-E_F)/kT}},\qquad n\,p=n_i^2,\qquad E_F-E_i=kT\ln\frac{N_D}{n_i}`,
   pre: [
@@ -191,9 +191,9 @@ window.UNITS = [
   terms: [
     { en: "conductor", m: "/kənˈdʌktɚ/", zh: "導體", d: "能帶重疊或只填一部分，電子可自由移動的材料。", col: "a good conductor of electricity", ex: "Copper is a good conductor, so we use it for wiring.", exZh: "銅是良好的導體，所以我們拿它做導線。", core: true },
     { en: "insulator", m: "/ˈɪnsəˌleɪtɚ/", zh: "絕緣體", d: "能隙很大，室溫下幾乎沒有可移動載子的材料。", col: "an electrical insulator", ex: "Silicon dioxide is an excellent insulator between metal lines.", exZh: "二氧化矽是金屬線之間很好的絕緣體。", core: true },
-    { en: "band gap", m: "/ˈbænd ɡæp/", zh: "能隙", d: "價帶頂與導帶底之間，電子不能停留的能量範圍。", col: "a wide band gap／band gap energy", ex: "Silicon has a band gap of about 1.12 electron volts.", exZh: "矽的能隙約為 1.12 電子伏特。", core: true },
-    { en: "valence band", m: "/ˈveɪləns bænd/", zh: "價帶", d: "絕對零度時被電子填滿的最高能帶。", col: "the top of the valence band", ex: "At absolute zero, the valence band is completely full.", exZh: "在絕對零度時，價帶是完全填滿的。", core: true },
-    { en: "conduction band", m: "/kənˈdʌkʃən bænd/", zh: "導帶", d: "價帶上方的能帶，電子進入後就能在晶體中移動。", col: "the bottom of the conduction band", ex: "Electrons in the conduction band can move through the crystal.", exZh: "導帶裡的電子可以在晶體中移動。", core: true },
+    { en: "band gap", m: "/ˈbænd ˌɡæp/", zh: "能隙", d: "價帶頂與導帶底之間，電子不能停留的能量範圍。", col: "a wide band gap／band gap energy", ex: "Silicon has a band gap of about 1.12 electron volts.", exZh: "矽的能隙約為 1.12 電子伏特。", core: true },
+    { en: "valence band", m: "/ˈveɪləns ˌbænd/", zh: "價帶", d: "絕對零度時被電子填滿的最高能帶。", col: "the top of the valence band", ex: "At absolute zero, the valence band is completely full.", exZh: "在絕對零度時，價帶是完全填滿的。", core: true },
+    { en: "conduction band", m: "/kənˈdʌkʃən ˌbænd/", zh: "導帶", d: "價帶上方的能帶，電子進入後就能在晶體中移動。", col: "the bottom of the conduction band", ex: "Electrons in the conduction band can move through the crystal.", exZh: "導帶裡的電子可以在晶體中移動。", core: true },
     { en: "electron", m: "/ɪˈlɛktrɑːn/", zh: "電子", d: "帶一個負電荷的粒子，是 n 型材料的主要載子。", col: "a free electron／electron flow", ex: "An electron carries one unit of negative charge.", exZh: "一個電子帶有一單位的負電荷。", core: true },
     { en: "hole", m: "/hoʊl/", zh: "電洞", d: "價帶中少一個電子的空位，行為像帶正電的粒子。", col: "electrons and holes／hole current", ex: "When an electron leaves, it leaves a hole behind.", exZh: "電子離開時，會在原地留下一個電洞。", core: true },
     { en: "intrinsic", m: "/ɪnˈtrɪnzɪk/", zh: "本質的（未摻雜）", d: "沒有刻意摻雜，電子與電洞數量相等的狀態。", col: "intrinsic silicon／intrinsic carrier concentration", ex: "Intrinsic silicon is a poor conductor at room temperature.", exZh: "本質矽在室溫下導電能力很差。", core: true },
@@ -322,7 +322,7 @@ window.UNITS = [
     { en: "mobility", m: "/moʊˈbɪləti/", zh: "遷移率", d: "單位電場能讓載子跑多快，單位 cm²/V·s。", col: "electron mobility／high mobility", ex: "Electron mobility in silicon is about three times the hole mobility.", exZh: "矽的電子遷移率大約是電洞遷移率的三倍。", core: true },
     { en: "drift", m: "/drɪft/", zh: "漂移", d: "載子受電場推動而產生的移動。", col: "drift current／drift velocity", ex: "Drift happens when an electric field pushes the carriers.", exZh: "電場推動載子時，就會發生漂移。", core: true },
     { en: "diffusion", m: "/dɪˈfjuːʒən/", zh: "擴散", d: "載子由濃度高處往濃度低處散開。", col: "diffusion current／by diffusion", ex: "Diffusion moves carriers from high concentration to low concentration.", exZh: "擴散讓載子從高濃度處往低濃度處移動。", core: true },
-    { en: "junction", m: "/ˈdʒʌŋkʃən/", zh: "接面", d: "p 型與 n 型半導體相接的界面。", col: "a p-n junction／junction depth", ex: "The junction is where the p-type and n-type regions meet.", exZh: "接面就是 p 型區和 n 型區相接的地方。", core: true },
+    { en: "junction", m: "/ˈdʒʌŋkʃən/", zh: "接面", d: "p 型與 n 型半導體相接的介面。", col: "a p-n junction／junction depth", ex: "The junction is where the p-type and n-type regions meet.", exZh: "接面就是 p 型區和 n 型區相接的地方。", core: true },
     { en: "depletion region", m: "/dɪˈpliːʃən ˌriːdʒən/", zh: "空乏區", d: "接面附近幾乎沒有可移動載子、只剩固定離子的區域。", col: "a wide depletion region／depletion width", ex: "The depletion region gets wider when we apply a reverse voltage.", exZh: "施加逆向電壓時，空乏區會變寬。", core: true },
     { en: "built-in potential", m: "/ˌbɪlt ˈɪn pəˈtɛnʃəl/", zh: "內建電位", d: "熱平衡時，接面兩側自然形成的電位差。", col: "the built-in potential of a junction", ex: "The built-in potential stops more carriers from crossing the junction.", exZh: "內建電位阻止更多載子越過接面。", core: true },
     { en: "forward bias", m: "/ˌfɔːrwɚd ˈbaɪəs/", zh: "順向偏壓", d: "p 側接正、n 側接負，使能障降低、電流變大。", col: "under forward bias／forward-bias a diode", ex: "Under forward bias, the barrier drops and current flows easily.", exZh: "順向偏壓下，能障降低，電流很容易通過。", core: true },
@@ -396,7 +396,7 @@ window.UNITS = [
     { h: "drift 與 diffusion：兩個字決定你聽不聽得懂", b: "<p><b>drift</b> 是被電場推著走，像河水帶著樹葉；大小看 mobility 和電場。<b>diffusion</b> 是自己散開，像香水味飄滿房間；大小看濃度梯度。</p><p>純矽在 300 K 的電子遷移率約 1400 cm²/V·s，電洞約 450 cm²/V·s。摻雜越重，雜質散射越多，遷移率會下降。</p>" },
     { h: "常見誤解：崩潰等於燒毀嗎？", b: "<p><b>breakdown</b> 指電流突然大增，不一定代表元件壞掉。如果外部電路限制住電流，元件可以恢復；真正造成損壞的通常是隨之而來的高熱。有些二極體就是刻意工作在崩潰區，用來穩壓。</p><p>但閘極氧化層的 breakdown 通常是永久性損壞，看到這個字要先確認講的是接面還是氧化層。</p>" },
     { h: "英文用法：bias 的介系詞與動詞", b: "<p>狀態用 <b>under</b>：<i>under reverse bias</i>。數值用 <b>at</b> 或 <b>of</b>：<i>at a reverse bias of 5 V</i>。</p><p>bias 也能當動詞：<i>Bias the diode at 5 volts.</i>；形容詞寫成 <i>a reverse-biased junction</i>。</p>" },
-    { h: "易混淆字對照", b: "<ul><li><b>leakage</b>（不可數，漏電現象）與 <b>leak</b>（可數，漏點，例如 a gas leak）。</li><li><b>junction</b>（接面）與 <b>interface</b>（界面）：junction 多指 p、n 相接處，interface 多指不同材料的交界，例如 Si/SiO₂ interface。</li><li><b>breakdown</b>（名詞，一個字）與 <b>break down</b>（動詞，兩個字）：<i>The oxide breaks down at 10 volts.</i></li><li><b>anode</b>（p 側）與 <b>cathode</b>（n 側）。</li></ul>" }
+    { h: "易混淆字對照", b: "<ul><li><b>leakage</b>（不可數，漏電現象）與 <b>leak</b>（可數，漏點，例如 a gas leak）。</li><li><b>junction</b>（接面）與 <b>interface</b>（介面）：junction 多指 p、n 相接處，interface 多指不同材料的交界，例如 Si/SiO₂ interface。</li><li><b>breakdown</b>（名詞，一個字）與 <b>break down</b>（動詞，兩個字）：<i>The oxide breaks down at 10 volts.</i></li><li><b>anode</b>（p 側）與 <b>cathode</b>（n 側）。</li></ul>" }
   ],
   quiz: [
     { q: "What creates the drift current in a semiconductor?", o: ["A difference in concentration", "A difference in color", "Mechanical stress only", "An electric field"], a: 3, w: "drift 由電場推動；由濃度差造成的是 diffusion。" },
@@ -645,10 +645,10 @@ window.UNITS = [
   practice: {
     intro: "你在準備元件工程師的面試，主管丟來四題手算題。尺寸與電容值都是為了計算方便設定的示範數字，不代表任何公司的產品。",
     items: [
-      { q: "一塊 32 KB 的快取用 6T SRAM 製作（1 KB＝1024 byte，1 byte＝8 bit），只算記憶單元，需要多少萬個電晶體？", a: 157.3, tol: 0.2, hint: "先算出有幾個 bit，再乘以 6。答案以「萬個」為單位。", explain: R`$32\times1024\times8=262{,}144$ bit，乘以 6 得 1,572,864 個，約 157.3 萬個。周邊的解碼器與感測放大器還沒算進去。` },
+      { q: "一塊 32 KB 的快取用 6T SRAM 製作（1 KB＝1024 byte，1 byte＝8 bit），只算記憶單元，需要多少萬個電晶體？", a: 157.3, scale: 1e4, tol: 0.2, hint: "先算出有幾個 bit，再乘以 6。答案以「萬個」為單位。", explain: R`$32\times1024\times8=262{,}144$ bit，乘以 6 得 1,572,864 個，約 157.3 萬個。周邊的解碼器與感測放大器還沒算進去。` },
       { q: R`FinFET 的鰭高 50 nm、鰭寬 7 nm，閘極包住左、右、上三面。單一鰭的有效寬度是多少 nm？`, a: 107, tol: 0.5, hint: "左邊高度＋右邊高度＋上方寬度。", explain: R`$W=2H+W_{\mathrm{fin}}=2\times50+7=107$ nm。一片鰭在平面上只占 7 nm 寬，卻有 107 nm 的導電寬度，這就是往上長的好處。` },
       { q: "GAA 電晶體有 3 層奈米片，每片寬 40 nm、厚 5 nm，閘極四面包住。總有效寬度是多少 nm？", a: 270, tol: 0.5, hint: "先算一片的周長，再乘以層數。", explain: R`一片的周長是 $2\times(40+5)=90$ nm，三片共 $3\times90=270$ nm。片寬可以由設計者調整，FinFET 則只能增減鰭的數目。` },
-      { q: R`一個 DRAM 電容是 10 fF，充電到 1.1 V。電容裡約有多少萬個電子的電荷？（$q=1.602\times10^{-19}$ C）`, a: 6.87, tol: 0.05, hint: R`先用 $Q=CV$，再除以一個電子的電量。1 fF 是 $10^{-15}$ F。`, explain: R`$Q=10\times10^{-15}\times1.1=1.1\times10^{-14}$ C，除以 $1.602\times10^{-19}$ C 約 68,700 個，也就是 6.87 萬個。電子這麼少，漏掉一部分就可能判讀錯誤，所以要刷新。` }
+      { q: R`一個 DRAM 電容是 10 fF，充電到 1.1 V。電容裡約有多少萬個電子的電荷？（$q=1.602\times10^{-19}$ C）`, a: 6.87, scale: 1e4, tol: 0.05, hint: R`先用 $Q=CV$，再除以一個電子的電量。1 fF 是 $10^{-15}$ F。`, explain: R`$Q=10\times10^{-15}\times1.1=1.1\times10^{-14}$ C，除以 $1.602\times10^{-19}$ C 約 68,700 個，也就是 6.87 萬個。電子這麼少，漏掉一部分就可能判讀錯誤，所以要刷新。` }
     ]
   },
   notes: [
@@ -1140,7 +1140,7 @@ window.UNITS = [
       { h: "常見誤解：打進去就算摻雜完成", b: R`剛佈植完，摻質多半卡在晶格縫隙，晶格也被撞壞。退火（anneal）做兩件事：<b>修復晶格損傷</b>與<b>活化摻質</b>。但加熱也會讓摻質擴散，擴散距離大約正比於 $\sqrt{Dt}$，而擴散係數 $D$ 隨溫度急遽上升。所以先進製程偏好「高溫、極短時間」的退火。` },
       { h: "熱預算是一本共用的帳", b: "thermal budget 說的是整個流程能承受多少「溫度 × 時間」。每一道高溫步驟都在花同一本帳：前面做好的淺接面、後面的銅導線與低介電材料，都怕太熱。這也是高溫的佈植退火排在前段（front end of line），銅導線排在後段（back end of line）的原因。" },
       { h: "銅線為什麼用「鑲嵌」", b: "銅的蝕刻產物不容易揮發，很難像鋁那樣用電漿蝕刻，所以流程反過來：<b>挖溝 → 鋪阻障層 → 鋪晶種層 → 電鍍填銅 → CMP 磨平</b>。阻障層不能省，因為銅擴散到矽裡會形成深能階陷阱，讓元件變差。dual damascene 則是溝槽與導通孔一起填。銅導線在 1997 年由 IBM 率先發表。" },
-      { h: "線越細，阻障層越貴", b: R`導線的寬與厚都減半，截面積剩四分之一，同樣長度的電阻變成 4 倍。阻障層又佔掉固定厚度：30 nm 寬、60 nm 深的溝槽，鋪 3 nm 阻障層後，銅只剩 76% 的面積。當線寬接近電子在銅裡的平均自由程（室溫約 39 nm，<a href="https://link.aps.org/accepted/10.1103/PhysRevB.84.235423" target="_blank" rel="noopener">資料</a>），表面與晶界散射還會再把電阻率往上推。` },
+      { h: "線越細，阻障層越貴", b: R`導線的寬與厚都減半，截面積剩四分之一，同樣長度的電阻變成 4 倍。阻障層又占掉固定厚度：30 nm 寬、60 nm 深的溝槽，鋪 3 nm 阻障層後，銅只剩 76% 的面積。當線寬接近電子在銅裡的平均自由程（室溫約 39 nm，<a href="https://link.aps.org/accepted/10.1103/PhysRevB.84.235423" target="_blank" rel="noopener">資料</a>），表面與晶界散射還會再把電阻率往上推。` },
       { h: "英文用法：dose、energy、anneal 怎麼搭", b: "<b>at</b> 接能量，<b>to / with a dose of</b> 接劑量：<i>We implant boron at 100 keV with a dose of 1E15.</i> 現場把 1×10¹⁵ 唸成 “one E fifteen”。anneal 可以當動詞（<i>anneal the wafers</i>），也可以當名詞（<i>a ten-second anneal</i>）。via 有兩種唸法，/ˈvaɪə/ 與 /ˈviːə/ 都聽得到。" },
       { h: "易混淆字對照", b: "<b>dose</b>（每單位面積的顆數，cm⁻²）≠ <b>concentration</b>（每單位體積的顆數，cm⁻³）。<b>via</b>（連接金屬層與金屬層）≠ <b>contact</b>（連接電晶體與第一層金屬）。<b>polishing</b> 是動作，<b>planarization</b> 是目的；CMP 的 P 兩種說法都有人用。" }
     ],
@@ -1192,7 +1192,7 @@ window.UNITS = [
       { q: "Why is copper patterned with a damascene process?", o: ["Copper is an insulator", "Copper cannot be electroplated", "Copper is difficult to plasma etch", "Copper melts at room temperature"], a: 2, w: "銅的蝕刻產物不易揮發，因此改成先挖溝、再填銅、最後磨平。" },
       { q: "銅導線的長度不變，寬度與厚度都縮成一半，電阻變成幾倍（電阻率不變）？", o: ["4 倍", "2 倍", "一半", "不變"], a: 0, w: R`$R=\rho L/A$，截面積剩四分之一，電阻變 4 倍。` },
       { q: "A via connects ____.", o: ["the wafer and the chuck", "two metal layers", "two neighboring dies", "the mask and the lens"], a: 1, w: "via 是上下兩層金屬之間的垂直連接；連到電晶體的那一種叫 contact。" },
-      { q: "阻障層太厚，會造成什麼問題？", o: ["矽晶圓變重", "離子打不進矽", "光罩無法對準", "銅的截面積變小，電阻上升"], a: 3, w: "溝槽大小固定，阻障層佔得越多，留給銅的面積越少。" }
+      { q: "阻障層太厚，會造成什麼問題？", o: ["矽晶圓變重", "離子打不進矽", "光罩無法對準", "銅的截面積變小，電阻上升"], a: 3, w: "溝槽大小固定，阻障層占得越多，留給銅的面積越少。" }
     ],
     next: "下一集走進品質部門：一顆灰塵怎麼變成一筆損失？工程師又怎麼用管制圖與加速測試，提早抓出問題。",
     refs: [
@@ -1363,18 +1363,18 @@ window.UNITS = [
       { q: "把大晶片拆成幾顆小晶片，為什麼可能比較划算？", a: "小晶粒的良率較高，而且可以先測好壞，只把好的拼在一起，壞掉一小塊不必整顆報廢。" }
     ],
     terms: [
-      { en: "wafer probing", m: "/ˈweɪfɚ ˈproʊbɪŋ/", zh: "晶圓測試；針測", d: "切割前用探針接觸每顆晶粒，測出好壞。", col: "wafer probing results", ex: "Wafer probing takes longer now because we added two more tests.", exZh: "我們多加了兩項測試，所以晶圓測試時間變長了。", core: true },
+      { en: "wafer probing", m: "/ˈweɪfɚ ˌproʊbɪŋ/", zh: "晶圓測試；針測", d: "切割前用探針接觸每顆晶粒，測出好壞。", col: "wafer probing results", ex: "Wafer probing takes longer now because we added two more tests.", exZh: "我們多加了兩項測試，所以晶圓測試時間變長了。", core: true },
       { en: "dicing", m: "/ˈdaɪsɪŋ/", zh: "切割", d: "沿著切割道，把晶圓切成一顆顆晶粒。", col: "dicing saw", ex: "Dicing can chip the die edges if the blade is worn.", exZh: "刀片磨損時，切割可能會讓晶粒邊緣崩裂。", core: true },
-      { en: "die attach", m: "/daɪ əˈtætʃ/", zh: "黏晶", d: "把晶粒固定到導線架或基板上。", col: "die attach film", ex: "Voids in the die attach layer make it harder to remove heat.", exZh: "黏晶層裡有氣泡，散熱就會變差。", core: true },
-      { en: "wire bonding", m: "/ˈwaɪɚ ˈbɑːndɪŋ/", zh: "打線接合", d: "用細金屬線把晶粒的銲墊接到封裝接點。", col: "gold wire bonding", ex: "Wire bonding is mature, flexible, and still widely used today.", exZh: "打線接合成熟又有彈性，至今仍被廣泛使用。", core: true },
-      { en: "flip chip", m: "/ˈflɪp tʃɪp/", zh: "覆晶", d: "晶片正面朝下，用凸塊直接接到基板。", col: "flip chip package", ex: "A flip chip package shortens the path between the die and the board.", exZh: "覆晶封裝縮短了晶粒到電路板的路徑。", core: true },
+      { en: "die attach", m: "/ˈdaɪ əˌtætʃ/", zh: "黏晶", d: "把晶粒固定到導線架或基板上。", col: "die attach film", ex: "Voids in the die attach layer make it harder to remove heat.", exZh: "黏晶層裡有氣泡，散熱就會變差。", core: true },
+      { en: "wire bonding", m: "/ˈwaɪɚ ˌbɑːndɪŋ/", zh: "打線接合", d: "用細金屬線把晶粒的銲墊接到封裝接點。", col: "gold wire bonding", ex: "Wire bonding is mature, flexible, and still widely used today.", exZh: "打線接合成熟又有彈性，至今仍被廣泛使用。", core: true },
+      { en: "flip chip", m: "/ˈflɪp ˌtʃɪp/", zh: "覆晶", d: "晶片正面朝下，用凸塊直接接到基板。", col: "flip chip package", ex: "A flip chip package shortens the path between the die and the board.", exZh: "覆晶封裝縮短了晶粒到電路板的路徑。", core: true },
       { en: "bump", m: "/bʌmp/", zh: "凸塊", d: "晶片表面的小金屬球或金屬柱，負責接合與導電。", col: "solder bump", ex: "Two missing bumps were found on the corner of the die.", exZh: "晶粒角落發現少了兩顆凸塊。", core: true },
       { en: "interposer", m: "/ˌɪntɚˈpoʊzɚ/", zh: "中介層", d: "夾在晶片與基板之間的布線層，讓多顆晶片高密度互連。", col: "silicon interposer", ex: "The processor and memory sit side by side on a silicon interposer.", exZh: "處理器和記憶體並排放在矽中介層上。", core: true },
       { en: "TSV", m: "唸字母 T-S-V（through-silicon via）", zh: "矽穿孔", d: "垂直貫穿矽晶片或中介層的導電通道。", col: "etch and fill TSVs", ex: "Each TSV runs straight through the silicon from top to bottom.", exZh: "每個 TSV 都從上到下直直穿過矽晶片。", core: true },
       { en: "chiplet", m: "/ˈtʃɪplət/", zh: "小晶片", d: "功能獨立的小晶粒，在同一個封裝裡組成完整系統。", col: "chiplet-based design", ex: "The chiplet approach lets us mix dies made on different nodes.", exZh: "小晶片做法讓我們混用不同製程世代的晶粒。", core: true },
       { en: "HBM", m: "唸字母 H-B-M（high bandwidth memory）", zh: "高頻寬記憶體", d: "把多層 DRAM 垂直堆疊，用很寬的匯流排傳資料。", col: "an HBM stack", ex: "Every HBM stack must pass a thermal test before assembly.", exZh: "每一疊 HBM 在組裝前都要通過熱測試。", core: true },
       { en: "substrate", m: "/ˈsʌbstreɪt/", zh: "封裝基板", d: "承載晶片、把訊號接到電路板的多層板；也指矽基底。", col: "package substrate", ex: "The substrate warped during reflow, so several joints stayed open.", exZh: "基板在回銲時翹曲，所以有幾個接點沒接上。", core: true },
-      { en: "burn-in", m: "/ˈbɝːn ɪn/", zh: "預燒測試", d: "用高溫與偏高電壓運轉一段時間，提早篩出早夭品。", col: "a 48-hour burn-in", ex: "Burn-in removes weak parts before they reach the customer.", exZh: "預燒能在產品交到客戶手上之前，篩掉體質弱的零件。", core: true },
+      { en: "burn-in", m: "/ˈbɝːnˌɪn/", zh: "預燒測試", d: "用高溫與偏高電壓運轉一段時間，提早篩出早夭品。", col: "a 48-hour burn-in", ex: "Burn-in removes weak parts before they reach the customer.", exZh: "預燒能在產品交到客戶手上之前，篩掉體質弱的零件。", core: true },
       { en: "probe card", m: "/proʊb kɑːrd/", zh: "探針卡", d: "裝滿細探針的介面板，連接測試機與晶粒銲墊。", col: "clean the probe card", ex: "A dirty probe card can make good dies look bad.", exZh: "探針卡髒了，好晶粒看起來也會像壞的。" },
       { en: "known good die", m: "/noʊn ɡʊd daɪ/，縮寫 KGD 唸字母", zh: "已知良品晶粒", d: "組裝前已經測試確認合格的晶粒。", col: "start with known good dies", ex: "Multi-die packages depend on having known good dies at the start.", exZh: "多晶粒封裝一開始就要用已知良品晶粒。" },
       { en: "final test", m: "/ˈfaɪnəl tɛst/，縮寫 FT 唸字母", zh: "最終測試", d: "封裝完成後，出貨前的完整電性測試。", col: "pass final test", ex: "About one percent of the packaged parts failed final test.", exZh: "封裝好的產品大約有 1% 沒通過最終測試。" },
@@ -1475,14 +1475,14 @@ window.UNITS = [
     tags: "交班、會議英文、英文信件、面試、STAR",
     status: "planned", estDur: "約 9 分鐘", segWord: "小節",
     sections: [
-      { t: 0, title: "情境考題：Tell me about a time…" },
-      { t: 55, title: "交班：狀態、影響、下一步" },
-      { t: 130, title: "會議：誰、做什麼、什麼時候完成" },
-      { t: 205, title: "問題卡住時：替代方案與往上通報" },
-      { t: 275, title: "英文信件：主旨就要講重點" },
-      { t: 340, title: "面試：用 STAR 說一個好故事" },
-      { t: 420, title: "讀懂真英文：一句職缺要求" },
-      { t: 480, title: "回想測驗與全系列重聽" }
+      { t: 12, title: "凌晨兩點的紅燈" },
+      { t: 38, title: "早上七點，把事情說清楚" },
+      { t: 104, title: "為什麼這台最急" },
+      { t: 182, title: "會議：誰、做什麼、何時" },
+      { t: 244, title: "卡住了，找誰幫忙？" },
+      { t: 313, title: "面試：故事在哪裡？" },
+      { t: 378, title: "讀懂真英文" },
+      { t: 416, title: "回想、重聽、看回第一集" }
     ],
     formula: "",
     pre: [
@@ -1491,18 +1491,18 @@ window.UNITS = [
       { q: "STAR 四個字母代表什麼？哪一段要說最多？", a: "Situation、Task、Action、Result。Action 要說最多，而且主詞用 I，講清楚你自己做了什麼。" }
     ],
     terms: [
-      { en: "shift handover", m: "/ʃɪft ˈhændˌoʊvɚ/", zh: "交班", d: "換班時把機台狀態與待辦事項交代給下一班。", col: "during shift handover", ex: "Please be on time; shift handover starts at seven sharp.", exZh: "請準時到，交班七點整開始。", core: true },
+      { en: "shift handover", m: "/ˈʃɪft ˌhændoʊvɚ/", zh: "交班", d: "換班時把機台狀態與待辦事項交代給下一班。", col: "during shift handover", ex: "Please be on time; shift handover starts at seven sharp.", exZh: "請準時到，交班七點整開始。", core: true },
       { en: "downtime", m: "/ˈdaʊnˌtaɪm/", zh: "停機時間", d: "機台無法生產的時間，分計畫內與計畫外。", col: "unplanned downtime", ex: "Unplanned downtime cost us almost six hours last week.", exZh: "上週計畫外的停機花掉我們將近六小時。", core: true },
-      { en: "tool down", m: "/tuːl daʊn/", zh: "機台停機", d: "機台故障或暫停的狀態；句子裡常說 the tool is down。", col: "report a tool down", ex: "We had a tool down at midnight because of a vacuum leak.", exZh: "半夜因為真空洩漏，有一台機台停機。", core: true },
-      { en: "action item", m: "/ˈækʃən ˈaɪtəm/", zh: "待辦事項", d: "會議決定的具體工作，要有負責人與完成日。", col: "assign an action item", ex: "Each action item needs one owner and one due date.", exZh: "每個待辦事項都要有一位負責人和一個完成日。", core: true },
-      { en: "follow up", m: "/ˈfɑːloʊ ʌp/", zh: "後續追蹤", d: "事後再聯絡或確認進度；名詞寫成 follow-up。", col: "follow up with the vendor", ex: "I'll follow up with the vendor and let you know tomorrow.", exZh: "我會再追廠商的進度，明天告訴你。", core: true },
+      { en: "tool down", m: "/ˈtuːl ˌdaʊn/", zh: "機台停機", d: "機台故障或暫停的狀態；句子裡常說 the tool is down。", col: "report a tool down", ex: "We had a tool down at midnight because of a vacuum leak.", exZh: "半夜因為真空洩漏，有一台機台停機。", core: true },
+      { en: "action item", m: "/ˈækʃən ˌaɪtəm/", zh: "待辦事項", d: "會議決定的具體工作，要有負責人與完成日。", col: "assign an action item", ex: "Each action item needs one owner and one due date.", exZh: "每個待辦事項都要有一位負責人和一個完成日。", core: true },
+      { en: "follow up", m: "/ˌfɑːloʊ ˈʌp/", zh: "後續追蹤", d: "事後再聯絡或確認進度；名詞寫成 follow-up。", col: "follow up with the vendor", ex: "I'll follow up with the vendor and let you know tomorrow.", exZh: "我會再追廠商的進度，明天告訴你。", core: true },
       { en: "escalate", m: "/ˈɛskəˌleɪt/", zh: "往上通報；升級處理", d: "把自己層級解決不了的問題，交給更高層級協助。", col: "escalate the issue to the manager", ex: "If the part doesn't arrive by noon, please escalate to the site manager.", exZh: "零件如果中午前沒到，請往上通報給廠區主管。", core: true },
       { en: "workaround", m: "/ˈwɝːkəˌraʊnd/", zh: "暫時替代方案", d: "還沒根治前，先讓工作能繼續的繞道做法。", col: "find a workaround", ex: "The workaround keeps us running, but it is not a permanent fix.", exZh: "這個替代方案能讓我們繼續生產，但不是根本解法。", core: true },
       { en: "deadline", m: "/ˈdɛdˌlaɪn/", zh: "截止期限", d: "工作必須完成的最後時間。", col: "meet the deadline", ex: "Can we push the deadline back to next Wednesday?", exZh: "截止日可以延到下週三嗎？", core: true },
       { en: "bottleneck", m: "/ˈbɑːtəlˌnɛk/", zh: "瓶頸", d: "產能最小、決定整條線速度的那一站。", col: "the bottleneck tool", ex: "Right now the scanner is the bottleneck, so protect its uptime.", exZh: "目前曝光機是瓶頸，所以要確保它的可用時間。", core: true },
       { en: "cross-functional", m: "/ˌkrɔːsˈfʌŋkʃənəl/", zh: "跨部門的", d: "由製程、設備、品質等不同專業一起合作。", col: "a cross-functional team", ex: "She leads a cross-functional team of twelve engineers.", exZh: "她帶領一個十二位工程師的跨部門團隊。", core: true },
       { en: "hands-on experience", m: "/ˌhændzˈɑːn ɪkˈspɪriəns/", zh: "實作經驗", d: "親手操作過，而不只是讀過；experience 在此不可數。", col: "hands-on experience with etch tools", ex: "I gained hands-on experience with vacuum systems in graduate school.", exZh: "我在研究所累積了真空系統的實作經驗。", core: true },
-      { en: "STAR method", m: "/stɑːr ˈmɛθəd/", zh: "STAR 回答法", d: "依情境、任務、行動、結果的順序說經驗。", col: "use the STAR method", ex: "The STAR method stopped me from rambling in interviews.", exZh: "STAR 回答法讓我面試時不再東拉西扯。", core: true },
+      { en: "STAR method", m: "/ˈstɑːr ˌmɛθəd/", zh: "STAR 回答法", d: "依情境、任務、行動、結果的順序說經驗。", col: "use the STAR method", ex: "The STAR method stopped me from rambling in interviews.", exZh: "STAR 回答法讓我面試時不再東拉西扯。", core: true },
       { en: "uptime", m: "/ˈʌpˌtaɪm/", zh: "可用時間", d: "機台能正常工作的時間，常用百分比表示。", col: "improve tool uptime", ex: "Uptime was ninety-two percent, slightly below our target.", exZh: "可用時間是 92%，略低於目標。" },
       { en: "preventive maintenance", m: "/prɪˈvɛntɪv ˈmeɪntənəns/，縮寫 PM 唸字母", zh: "預防保養", d: "機台故障前就依計畫做的保養。", col: "schedule preventive maintenance", ex: "Preventive maintenance on Tool 3 is scheduled for Tuesday morning.", exZh: "3 號機台的預防保養排在星期二早上。" },
       { en: "ETA", m: "唸字母 E-T-A（estimated time of arrival）", zh: "預計到達或完成時間", d: "預估人、零件或結果何時會到。", col: "give me an ETA", ex: "Do you have an ETA for the replacement pump?", exZh: "替換的幫浦預計什麼時候到？" },
@@ -1530,7 +1530,7 @@ window.UNITS = [
       { h: "會議裡最好用的六句話", b: "聽不清楚：<i>Sorry, could you say that again?</i><br>確認理解：<i>Just to make sure I understand, you want the data by Friday, right?</i><br>表達不同意見：<i>I see your point. My concern is the particle count.</i><br>爭取時間：<i>Let me check and get back to you by 3 p.m.</i><br>確認分工：<i>Who's taking this action item?</i><br>收尾：<i>So, to recap, we have two action items.</i>" },
       { h: "追蹤信：主旨寫出要什麼", b: "<b>Subject: Tool 5 leak check: data needed by Thu, March 4</b><br><i>Hi Leo,<br>Following up on this morning's meeting: could you send me the leak check data by Thursday noon? I need it to finish the report before Friday's deadline.<br>If the timing doesn't work, please let me know today and I'll adjust the plan.<br>Thanks,<br>Mia</i><br>一封信只講一件事；第一句就說你需要什麼、什麼時候要。" },
       { h: "往上通報不是告狀", b: "escalate 的重點是「需要更高層級的資源或決定」，不是抱怨某個人。說法是：事實＋試過什麼＋需要什麼。<i>The part is two days late, and the vendor hasn't replied since Monday. We have a workaround until Friday. Could you help us contact their manager?</i> 附上 workaround，主管才知道還有多少時間。" },
-      { h: "STAR 回答範例", b: "<b>Situation</b>：<i>In my lab, our etch results changed from day to day.</i><br><b>Task</b>：<i>I was responsible for making the process repeatable before a project review.</i><br><b>Action</b>：<i>I logged every run for two weeks, compared the data, and found that the chamber temperature was drifting. I added a warm-up step and wrote a checklist for the team.</i><br><b>Result</b>：<i>The variation dropped by half, and the team still uses the checklist today.</i><br>Action 佔一半以上的時間；Result 盡量有數字，而且一定要是真的。" },
+      { h: "STAR 回答範例", b: "<b>Situation</b>：<i>In my lab, our etch results changed from day to day.</i><br><b>Task</b>：<i>I was responsible for making the process repeatable before a project review.</i><br><b>Action</b>：<i>I logged every run for two weeks, compared the data, and found that the chamber temperature was drifting. I added a warm-up step and wrote a checklist for the team.</i><br><b>Result</b>：<i>The variation dropped by half, and the team still uses the checklist today.</i><br>Action 占一半以上的時間；Result 盡量有數字，而且一定要是真的。" },
       { h: "常見誤解：英文要完美才敢開口", b: "交班和會議要的是<b>清楚、準確</b>，短句就是好句子。真正會出事的是沒聽懂卻說 yes。把數字與日期複誦一次：<i>Fifteen or fifty? One-five or five-zero?</i> 日期也要小心，03/05 在美國是 3 月 5 日，在很多歐洲國家是 5 月 3 日，信裡寫成 <b>March 5</b> 最安全。" },
       { h: "易混淆字對照", b: "<b>follow up</b>（動詞，分開寫）／<b>follow-up</b>（名詞、形容詞）。<b>by Friday</b>（最晚星期五完成）≠ <b>until Friday</b>（一直持續到星期五）。<b>experience</b> 指經驗時不可數，不說 <i>many experiences in etching</i>，改說 <i>a lot of experience</i>。<b>minutes</b> 在會議裡是「紀錄」，不是分鐘。" }
     ],
@@ -1557,7 +1557,7 @@ window.UNITS = [
       { who: "Mia", en: "Tool 5 went down at 2 a.m. Total downtime so far is five hours.", zh: "5 號機台凌晨兩點停機，到目前為止停了五個小時。" },
       { who: "Leo", en: "That's our bottleneck. Do we have a workaround?", zh: "那台是我們的瓶頸。有替代方案嗎？" },
       { who: "Mia", en: "Yes. We moved the urgent lots to Tool 8, so we can still meet the deadline.", zh: "有。急件已經移到 8 號機台，所以還趕得上期限。" },
-      { who: "Leo", en: "Good thinking. Did you escalate it to the vendor?", zh: "想得很周到。你有把問題往上報給廠商嗎？" },
+      { who: "Leo", en: "Good thinking. Did you call the vendor?", zh: "想得很周到。你有打電話給廠商嗎？" },
       { who: "Mia", en: "I did. They'll be on site at ten. Could you follow up with them after that?", zh: "有。他們十點會到現場，之後可以請你追進度嗎？" },
       { who: "Leo", en: "Of course. Put that down as an action item with my name on it.", zh: "當然。把這件事列為待辦事項，負責人寫我。" },
       { who: "Mia", en: "Will do. And Leo, I have an interview question to practice with you later.", zh: "沒問題。對了 Leo，晚點想跟你練習一題面試題。" },
@@ -1593,3 +1593,8 @@ window.UNITS = [
     ]
   },
 ];
+
+// 三級切換與跨級連結（build.py 產生）
+window.LEVEL = "basic"; window.SITE_ROOT = "./";
+window.LEVELS = [{"id": "basic", "name": "入門", "path": "", "ep": "EP", "who": "一般人、轉職者、大一大二。不必先學過物理。", "can": "聽懂產線上的關鍵字，答得出面試基本題。", "pick": "看到 yield、threshold voltage 還要查中文。", "key": "semi-english-v1"}, {"id": "advanced", "name": "進階", "path": "advanced/", "ep": "A", "who": "學過入門，或本科大三以上、準備或剛進外商的工程師。", "can": "看懂製程整合文件與數據圖，在會議上說明趨勢和原因。", "pick": "知道 inversion 是什麼，但還沒辦法用英文解釋一張 C–V 曲線。", "key": "semi-english-adv-v1"}, {"id": "pro", "name": "專業高階", "path": "pro/", "ep": "P", "who": "碩博士、在職工程師、技術主管。", "can": "讀懂會議論文與模型假設，寫報告、做技術辯護、對客戶說明。", "pick": "看得懂數據圖，想進一步讀論文、守住自己的論點。", "key": "semi-english-pro-v1"}];
+window.XREF = {"u01": {"need": [], "more": []}, "u02": {"need": [], "more": [{"ep": "A01", "title": "能帶工程與載子統計", "href": "advanced/#a01"}, {"ep": "P08", "title": "TCAD 與模型校準", "href": "pro/#p08"}]}, "u03": {"need": [], "more": [{"ep": "A01", "title": "能帶工程與載子統計", "href": "advanced/#a01"}, {"ep": "P03", "title": "功率與化合物半導體", "href": "pro/#p03"}, {"ep": "P08", "title": "TCAD 與模型校準", "href": "pro/#p08"}]}, "u04": {"need": [], "more": [{"ep": "A02", "title": "MOS 電容與 C–V 曲線", "href": "advanced/#a02"}, {"ep": "A03", "title": "短通道電晶體與漏電", "href": "advanced/#a03"}, {"ep": "P01", "title": "量子傳輸與奈米尺度電晶體", "href": "pro/#p01"}, {"ep": "P03", "title": "功率與化合物半導體", "href": "pro/#p03"}]}, "u05": {"need": [], "more": [{"ep": "A03", "title": "短通道電晶體與漏電", "href": "advanced/#a03"}, {"ep": "A04", "title": "FinFET 與 GAA 製程整合", "href": "advanced/#a04"}, {"ep": "A05", "title": "記憶體怎麼讀寫、怎麼出錯", "href": "advanced/#a05"}, {"ep": "P02", "title": "微縮極限與新架構", "href": "pro/#p02"}, {"ep": "P04", "title": "新興記憶體與記憶體內運算", "href": "pro/#p04"}, {"ep": "P06", "title": "設計與製程協同最佳化", "href": "pro/#p06"}]}, "u06": {"need": [], "more": [{"ep": "A09", "title": "量測、實驗設計與統計", "href": "advanced/#a09"}]}, "u07": {"need": [], "more": [{"ep": "A06", "title": "微影的解析度與製程窗口", "href": "advanced/#a06"}, {"ep": "P05", "title": "High-NA EUV 與計算微影", "href": "pro/#p05"}]}, "u08": {"need": [], "more": [{"ep": "A07", "title": "電漿與蝕刻機制", "href": "advanced/#a07"}, {"ep": "A08", "title": "薄膜、研磨與導線整合", "href": "advanced/#a08"}]}, "u09": {"need": [], "more": [{"ep": "A04", "title": "FinFET 與 GAA 製程整合", "href": "advanced/#a04"}, {"ep": "A08", "title": "薄膜、研磨與導線整合", "href": "advanced/#a08"}]}, "u10": {"need": [], "more": [{"ep": "A09", "title": "量測、實驗設計與統計", "href": "advanced/#a09"}, {"ep": "A10", "title": "可靠度物理與壽命預測", "href": "advanced/#a10"}, {"ep": "P07", "title": "良率學習與智慧製造", "href": "pro/#p07"}]}, "u11": {"need": [], "more": [{"ep": "A11", "title": "先進封裝、散熱與測試工程", "href": "advanced/#a11"}, {"ep": "P09", "title": "AI 晶片與系統級封裝", "href": "pro/#p09"}]}, "u12": {"need": [], "more": [{"ep": "A12", "title": "用英文報告數據與推動決定", "href": "advanced/#a12"}, {"ep": "P10", "title": "讀懂與寫出會議論文", "href": "pro/#p10"}, {"ep": "P11", "title": "專利、合約與供應鏈法遵", "href": "pro/#p11"}, {"ep": "P12", "title": "外商技術領導與談判", "href": "pro/#p12"}]}};

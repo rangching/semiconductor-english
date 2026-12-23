@@ -1,0 +1,1503 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- 安全：GitHub Pages 無法設 HTTP 標頭，用 meta CSP。'unsafe-inline' 是因為主程式內嵌；KaTeX 與字型都自架，不連外部 CDN -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; media-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1014">
+<title>半導體英文：專業高階</title>
+<meta name="description" content="半導體英文專業高階：12 集網頁課程，讀懂會議論文與模型假設，練習技術辯護、報告與談判英文，背下 288 個專業術語。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B1014'/%3E%3Ccircle cx='32' cy='32' r='25' fill='%2335507a'/%3E%3Cpath d='M7 32h50M32 7v50M13 18h38M13 46h38M18 13v38M46 13v38' stroke='%230B1014' stroke-width='2'/%3E%3Cpath d='M32 32h14v14H32z' fill='%23FFB224'/%3E%3C/svg%3E">
+<!-- KaTeX 自架於 vendor/katex/（MIT）；非同步載入，不擋首屏 -->
+<link rel="stylesheet" href="../vendor/katex/katex.min.css" media="print" onload="this.media='all'">
+<script defer data-katex src="../vendor/katex/katex.min.js"></script>
+<script defer data-katex src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script src="videos.js"></script>
+<script src="labs.js"></script>
+<script src="content.js"></script>
+<script>
+/* 配色在畫面出現前就決定：預設深色，使用者按過切換鈕才用記住的選擇 */
+try { if (localStorage.getItem("semi-english-v1:theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+</script>
+<style>
+/* IBM Plex Sans Condensed：SIL OFL 1.1，自架拉丁字母子集（授權全文 assets/fonts/LICENSE-IBMPlex-OFL.txt） */
+@font-face{font-family:"Plex Cond";src:url(../assets/fonts/plex-condensed-500.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Plex Cond";src:url(../assets/fonts/plex-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bg:#0B1014; --surface:#111921; --surface2:#16202A; --line:#293843; --axis:#728694;
+  --text:#EAF1F5; --dim:#9FB2BF; --accent:#FFB224; --accent-t:#FFB224; --on-accent:#0B1014;
+  /* 領域色：與影片 style 契約相同 */
+  --ind:#C3D0D9; --phys:#A98BFF; --dev:#35D0C8; --proc:#FFB224; --qual:#E08E5A; --job:#7BD88F;
+  --warn:#FF7A7A; --ok:#7BD88F; --mask:#293843;
+  --x:var(--dev); --z:var(--job); --off:var(--accent-t); --g:var(--qual); --int:var(--text); --r:var(--phys);
+  --maxw:1200px; --ease:cubic-bezier(.22,1,.36,1);
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-en:"Plex Cond","Inter Tight","Arial Narrow","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-ipa:"Helvetica Neue","Lucida Grande","Segoe UI","Noto Sans",sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#EDF1F3; --surface:#FAFCFD; --surface2:#DFE6EA; --line:#BECAD2; --axis:#6A7C87;
+  --text:#0F181F; --dim:#44565F; --accent-t:#7A5000;
+  --ind:#44565F; --phys:#5B3BCB; --dev:#076660; --proc:#7A5000; --qual:#934315; --job:#1C6632;
+  --warn:#B32020; --ok:#1C6632; --mask:#CBD5DB;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+[lang=en],.num{font-family:var(--f-en);font-variant-numeric:tabular-nums}
+.ipa{font-family:var(--f-ipa);color:var(--dim)}
+a{color:var(--dev);text-underline-offset:3px;text-decoration-thickness:1px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{line-height:1.35;font-weight:700;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.dim{color:var(--dim)} .sm{font-size:14px} .ok{color:var(--ok)}
+.c-f,.c-z{color:var(--z)} .c-g{color:var(--g)} .c-r{color:var(--r)} .c-x{color:var(--x)} .c-off{color:var(--off)} .c-int{color:var(--int)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;z-index:40;background:var(--accent);color:var(--on-accent);padding:10px 16px}
+.skip:focus{left:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--accent-t);outline-offset:2px}
+h1:focus-visible,h2:focus-visible,.panel:focus-visible,main:focus-visible{outline:none} /* 換頁後程式把焦點放到標題，不是可操作元件，不畫框 */
+
+/* 四角定位標記（alignment mark）：只用在「視窗」型的框 */
+.mk{position:relative}
+.mk::after{content:"";position:absolute;inset:-1px;pointer-events:none;z-index:3;--m:var(--axis);
+  background:linear-gradient(var(--m) 0 0) 0 0/14px 2px,linear-gradient(var(--m) 0 0) 0 0/2px 14px,linear-gradient(var(--m) 0 0) 100% 0/14px 2px,linear-gradient(var(--m) 0 0) 100% 0/2px 14px,linear-gradient(var(--m) 0 0) 0 100%/14px 2px,linear-gradient(var(--m) 0 0) 0 100%/2px 14px,linear-gradient(var(--m) 0 0) 100% 100%/14px 2px,linear-gradient(var(--m) 0 0) 100% 100%/2px 14px;background-repeat:no-repeat}
+
+/* 頁首 */
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{font-family:var(--f-en);font-weight:700;color:var(--text);font-size:20px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand b{color:var(--accent-t)} .brand .long{font-family:var(--f-body);font-size:14px;font-weight:500;color:var(--dim);margin-left:10px}
+nav.main{display:flex;align-items:stretch;height:56px}
+nav.main a{color:var(--dim);padding:0 14px;font-size:14px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;box-shadow:inset 0 0 0 var(--accent)}
+nav.main a:hover{color:var(--text)}
+nav.main a.on{color:var(--text);box-shadow:inset 0 -3px 0 var(--accent)}
+.iconbtn{background:none;border:0;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--dim)}
+.iconbtn:hover{color:var(--text)}
+nav.main .iconbtn{align-self:center}
+
+/* 級別切換：桌機在頁首中間；手機獨立一列，往下捲會收起，只留主選單 */
+.levels{display:flex;border:1px solid var(--axis);border-radius:2px;margin:0 auto 0 8px}
+.levels a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:0 14px;font-size:14px;color:var(--dim);text-decoration:none;white-space:nowrap;border-left:1px solid var(--axis)}
+.levels a:first-child{border-left:0} .levels a:hover{color:var(--text)}
+.levels a[aria-current]{background:var(--text);color:var(--bg);font-weight:700}
+.lvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.lv{border-top:3px solid var(--line);padding:14px 0 6px;display:flex;flex-direction:column;gap:6px} .lv.on{border-color:var(--accent)}
+.lv h3{font-size:16px} .lv p{color:var(--dim)} .lv b{color:var(--text)} .lv .btn{align-self:flex-start;margin-top:auto}
+.lv .here{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;color:var(--accent-t);font-weight:700}
+.need{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin-top:6px} .need a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.phases.side{display:block} .phases.side .phase{display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 28px;border-top:1px solid var(--line);padding-top:16px}
+.phases.side .phase-head{display:block} .phases.side .phase .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* 按鈕 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--axis);background:transparent;color:var(--text);padding:6px 18px;min-height:44px;min-width:44px;border-radius:2px;font-size:16px;font-weight:500;text-decoration:none;transition:background-color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.btn:hover{background:var(--surface2);border-color:var(--text)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.btn.primary:hover{background:#FFC24F;border-color:#FFC24F}
+.btn.quiet{border-color:transparent;color:var(--dim)} .btn.quiet:hover{color:var(--text)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:2px;max-width:100%}
+.seg button{background:none;border:0;border-left:1px solid var(--axis);min-height:44px;min-width:44px;padding:4px 14px;font-size:14px;color:var(--dim);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--text);color:var(--bg);font-weight:700}
+.tog{border:1px solid var(--axis);background:none;border-radius:2px;min-height:44px;padding:4px 14px;font-size:14px;color:var(--dim);display:inline-flex;align-items:center;gap:8px}
+.tog::before{content:"";width:12px;height:12px;border:1px solid currentColor;flex:none}
+.tog[aria-pressed=true]{color:var(--text);border-color:var(--text)} .tog[aria-pressed=true]::before{background:var(--accent);border-color:var(--accent)}
+.ctl{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--dim)}
+
+/* 發音鈕 */
+.say{flex:none;width:44px;height:44px;border:1px solid var(--axis);border-radius:50%;background:none;color:var(--accent-t);display:inline-flex;align-items:center;justify-content:center;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.say:hover{background:var(--surface2)}
+.say svg,.sayrow svg{width:14px;height:14px;fill:currentColor;flex:none}
+.say.speaking{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.sayrow{display:flex;gap:10px;align-items:baseline;width:100%;min-height:44px;text-align:left;background:none;border:0;padding:8px 0;color:var(--text);line-height:1.5}
+.cterm .sayrow,.face .sayrow{font-size:18px}
+.sayrow svg{color:var(--accent-t);transform:translateY(1px)}
+.sayrow:hover span{text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:4px}
+.sayrow.speaking{color:var(--accent-t)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;width:min(560px,calc(100vw - 32px));background:var(--text);color:var(--bg);padding:14px 18px;border-radius:2px;font-size:14px;line-height:1.65;border-left:6px solid var(--accent)}
+#toast:empty{display:none}
+
+/* 首頁主視覺 */
+.hero{padding:28px 0 0}
+.hero-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:22px}
+.hero h1{font-size:clamp(38px,5vw,60px);line-height:1.15;letter-spacing:-.01em}
+.hero h1 .hl{color:var(--accent-t)}
+:root[data-theme=light] .hero h1 .hl{color:inherit;background:linear-gradient(transparent 66%,var(--accent) 66%,var(--accent) 94%,transparent 94%)}
+:root[data-theme=light] .brand b{color:inherit}
+.hero-side{display:flex;flex-direction:column;gap:12px;align-items:flex-end;text-align:right}
+.stage{border:1px solid var(--line);background:var(--surface);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);grid-template-rows:auto auto}
+.wbox{position:relative;min-width:0;height:clamp(320px,44vh,420px)}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#heroCanvas:active{cursor:grabbing}
+#heroCanvas:focus-visible{outline-offset:-4px}
+.wline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible;color:var(--accent-t)}
+.wcard{position:relative;z-index:2;align-self:center;padding:20px 28px 20px 8px;perspective:900px;min-width:0}
+.wcard .in{border-left:3px solid var(--accent);padding-left:20px;min-height:236px;display:flex;flex-direction:column;justify-content:center;transform-origin:0 50%}
+.wcard .w{font-size:clamp(28px,2.7vw,38px);font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+.wcard .zh{font-size:24px;font-weight:700;line-height:1.4;margin-top:6px}
+.stage-ctrl{grid-column:1/-1;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 16px;font-size:14px;color:var(--dim)}
+.stage-ctrl label{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.stage-ctrl output{color:var(--text);min-width:4.2em;font-size:16px}
+.stage-ctrl input[type=range]{width:128px;height:44px;accent-color:var(--accent);background:none}
+.swatch{width:44px;height:22px;border:1px solid var(--axis)}
+.stage-ctrl .push{margin-left:auto;display:flex;gap:8px} .stage-ctrl .push .btn{padding:6px 12px;font-size:14px}
+.stage-note{font-size:14px;color:var(--dim);margin-top:10px}
+
+/* 區塊 */
+section.block{padding:44px 0 0}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec-head h1,.sec-head h2{font-size:24px}
+.sec-head a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.phase{margin-bottom:36px;--c:var(--ind)}
+.phase-head{display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.phase-head h2,.phase-head h3{font-size:16px;color:var(--c)} .phase-head .rng{color:var(--dim);font-size:14px} .phase-head p{color:var(--dim);font-size:14px}
+.p1{--c:var(--ind)}.p2{--c:var(--phys)}.p3{--c:var(--dev)}.p4{--c:var(--proc)}.p5{--c:var(--qual)}.p6{--c:var(--job)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:20px}
+.phases{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px}
+.phases .phase{grid-column:span 12}
+.phases .phase.n1{grid-column:span 4}.phases .phase.n2{grid-column:span 8}
+.phases .n1 .cards{grid-template-columns:1fr}.phases .n2 .cards{grid-template-columns:1fr 1fr}
+.ucard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);color:var(--text);text-decoration:none;transition:border-color .16s var(--ease)}
+.ucard:hover{border-color:var(--axis)} .ucard:hover h4{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.thumb{position:relative;aspect-ratio:16/8;overflow:hidden;background:#0B1014;color:#EAF1F5}
+.thumb canvas,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .epn{position:absolute;left:0;bottom:0;background:#0B1014;padding:2px 12px 0;font-size:24px;font-weight:700;line-height:1.35}
+.thumb .lot{position:absolute;right:0;top:0;background:#0B1014;padding:1px 10px;font-size:14px;color:#C3D0D9}
+.ucard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1;border-top:3px solid var(--c)}
+.ucard h4{font-size:16px;line-height:1.5}
+.ucard .meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--dim);margin-top:auto;padding-top:6px}
+.stat-live{color:var(--ok)} .stat-done{color:var(--accent-t)}
+.pbar{height:4px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent)}
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;list-style:none;padding:0;margin:0;counter-reset:s}
+.howto li{counter-increment:s;font-size:16px}
+.howto li::before{content:"步驟 " counter(s);display:block;font-size:14px;color:var(--accent-t);font-weight:700}
+.howto b,.before h3{display:block;font-size:16px} .howto p,.before div{color:var(--dim)}
+.before{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 28px}
+
+/* 學習路線 */
+.rlist{list-style:none;margin:0;padding:0}
+.rrow{display:grid;grid-template-columns:72px minmax(0,1fr) 170px;gap:4px 18px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rrow .no{font-size:24px;font-weight:700;color:var(--c)}
+.rrow a{color:var(--text);font-weight:700;display:inline-flex;align-items:center;min-height:44px;text-decoration:none} .rrow a:hover{text-decoration:underline}
+.rrow .side{font-size:14px;color:var(--dim);display:flex;flex-direction:column;gap:6px}
+
+/* 單元頁 */
+.crumb{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--dim);padding-top:10px}
+.crumb a{color:var(--dim);display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.lotno{white-space:nowrap}
+.uhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end;padding-bottom:20px}
+.uhead h1{font-size:clamp(26px,3.4vw,40px);margin-bottom:6px;line-height:1.3}
+.uhead .hook{color:var(--dim);max-width:40em}
+.uhead .prog{min-width:210px;font-size:14px;color:var(--dim);display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;border:1px solid var(--line);background:var(--surface)}
+.tabs a{flex:1;padding:8px 10px;min-height:48px;color:var(--dim);display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-decoration:none;border-left:1px solid var(--line)}
+.tabs a:first-child{border-left:0}
+.tabs a:hover{color:var(--text);background:var(--surface2)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);font-weight:700}
+.tabs .n{font-family:var(--f-en);font-size:14px}
+.panel{padding:28px 0}
+.panel>section{margin-bottom:44px}
+.panel>section>h2,.card h2,.card h3{font-size:24px;margin-bottom:4px}
+.sub{color:var(--dim);margin-bottom:14px;max-width:40em}
+.card{background:var(--surface);border:1px solid var(--line);padding:22px 24px;margin-bottom:20px}
+.jump{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--line);margin:0 0 30px} .jump button{background:none;border:0;padding:0;min-height:44px;min-width:44px;color:var(--dim);text-align:left} .jump button:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.panel>section{scroll-margin-top:72px}
+.goals ul{margin:4px 0 0;padding-left:1.3em} .goals li::marker{color:var(--accent-t)}
+.fbox{border-left:3px solid var(--accent);background:var(--surface);padding:6px 18px;overflow-x:auto;margin-top:18px}
+.scrollhint{display:none;font-size:14px;color:var(--dim)} .fbox.canscroll+.scrollhint{display:block}
+ol.qs{padding-left:1.5em;margin:0 0 16px} ol.qs li{margin-bottom:16px;max-width:46em}
+textarea,.inp{width:100%;background:var(--bg);border:1px solid var(--axis);border-radius:2px;padding:10px 12px}
+textarea{min-height:76px;margin-top:6px;resize:vertical;display:block}
+.inp{min-height:44px}
+textarea:focus-visible,.inp:focus-visible{outline:2px solid var(--accent-t);outline-offset:0}
+::placeholder{color:var(--dim);opacity:1}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 20px;margin-top:6px;color:var(--dim);white-space:pre-wrap;overflow-wrap:anywhere}
+.cmp b,.ans b{display:block;font-size:14px;color:var(--text)}
+.ans{border-left:3px solid var(--ok);padding:2px 0 2px 14px;margin-top:10px}
+.prac{border-top:1px solid var(--line);padding:16px 0}
+.prac .inp{width:140px;font-family:var(--f-en)} .prac .row{margin-top:8px}
+.hint,.why{color:var(--dim);margin-top:8px;max-width:46em}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--warn)}
+
+/* 術語：必背大卡、延伸列表 */
+.cterms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px}
+.cterm{border:1px solid var(--line);background:var(--surface);padding:16px 18px 8px;display:flex;flex-direction:column}
+.cterm .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.cterm .en{font-size:24px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.cterm .zh{font-weight:700;margin-top:6px} .cterm .d{color:var(--dim)}
+.cterm .col{margin-top:8px}
+.cterm .col .sayrow{padding:4px 0} .cterm .exs{margin-top:auto;border-top:1px solid var(--line);padding:4px 0 6px}
+.cterm .exs .zh2{color:var(--dim);font-size:14px;padding-left:24px;margin-top:-4px}
+.lb{font-size:14px;color:var(--dim)}
+.xterms{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}
+.xterms li{break-inside:avoid;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:start;border-top:1px solid var(--line);padding:10px 0}
+.xterms .en{font-weight:700} .xterms .d{color:var(--dim);font-size:14px;line-height:1.6}
+
+/* 影片 */
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.player{scroll-margin-top:72px;aspect-ratio:16/9;background:#0B1014;border:1px solid var(--line);color:#EAF1F5}
+.player iframe,.player video,.player>canvas{position:absolute;inset:0;width:100%;height:100%;border:0}
+.placeholder{position:absolute;left:0;bottom:0;right:0;background:#0B1014;padding:16px 20px}
+.placeholder h2{font-size:24px} .placeholder p{color:#9FB2BF}
+.seclist{list-style:none;margin:0;padding:0}
+.seclist button{width:100%;min-height:56px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 4px;display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;line-height:1.45}
+.seclist button:hover:not([disabled]),.seclist li.cur button{background:var(--surface2)} .seclist button[disabled]{cursor:default;color:var(--text)}
+.seclist .ts{color:var(--accent-t)} .seclist .sl{display:block;font-size:14px;color:var(--dim)}
+.lab-stage{position:relative;aspect-ratio:16/9;background:#0B1014;border:1px solid var(--line);margin:12px 0}
+.lab-stage img,.lab-stage iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0} .lab-stage img{opacity:.6}
+.lab-stage button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.labcard{border:1px solid var(--line);color:var(--text);text-decoration:none;background:var(--surface)} .labcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover} .labcard div{padding:12px 16px}
+
+/* 筆記 */
+.note{display:grid;grid-template-columns:minmax(0,280px) minmax(0,42em);gap:4px 40px;border-top:1px solid var(--line);padding:22px 0}
+.note h3{font-size:16px;color:var(--accent-t)} .note>div{overflow-wrap:anywhere} .note>div>:first-child{margin-top:0}
+.note a,.why a,.hint a,.sub a,.ans a{padding:10px 6px;margin:0 -6px} /* 行內連結：上下留白加大點擊範圍，不改行高 */
+.note ul,.note ol{padding-left:1.3em;margin:6px 0} .note p{margin:0 0 10px}
+.note table{border-collapse:collapse;display:block;overflow-x:auto} .note td,.note th{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;text-align:left;vertical-align:top}
+pre.cy{white-space:pre;overflow-x:auto;background:var(--surface);border:1px solid var(--line);padding:12px 14px;font:14px/1.6 ui-monospace,Menlo,monospace}
+
+/* 背誦卡 */
+.fcbox{max-width:680px;margin:0 auto}
+.flip{perspective:1400px;margin:14px 0}
+.flip .inner{display:grid;transition:transform .24s var(--ease);transform-style:preserve-3d;cursor:pointer}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:340px;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:48px 24px 24px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .big{font-size:clamp(32px,7vw,48px);font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.face .tag{position:absolute;top:12px;left:16px;font-size:14px;color:var(--dim)} .face .tag.r{left:auto;right:16px}
+.face .d{color:var(--dim);max-width:30em}
+.face .exs{border-top:1px solid var(--line);padding-top:8px;margin-top:6px;width:100%} .face .sayrow{justify-content:center;text-align:center}
+.fcbar{display:grid;grid-template-columns:1fr 1.4fr 1.4fr 1fr;gap:10px}
+.keys{font-size:14px;color:var(--dim);margin-top:14px;text-align:center} @media (hover:none){.keys{display:none}}
+kbd{font-family:var(--f-en);border:1px solid var(--axis);padding:0 6px;border-radius:2px}
+
+/* 英文練功 */
+.eng-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-bottom:26px}
+.parse{border-top:1px solid var(--line);padding:22px 0}
+.chunks{display:flex;flex-wrap:wrap;gap:14px 8px;margin:14px 0}
+.chunk{--k:var(--dim);background:none;border:0;border-bottom:3px solid var(--k);padding:4px 6px 6px;min-height:64px;min-width:44px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:2px;max-width:100%}
+.chunk .e{font-size:20px;line-height:1.35;font-weight:500} .chunk .ro{font-size:14px;color:var(--k);line-height:1.5}
+.chunk .z{font-size:16px;line-height:1.5}
+.chunk:hover,.chunk.speaking{background:var(--surface2)}
+.r-subject{--k:var(--dev)}.r-verb{--k:var(--accent-t)}.r-object{--k:var(--phys)}.r-modifier{--k:var(--dim)}.r-connector{--k:var(--job)}
+.r-verb .e{font-weight:700;color:var(--accent-t)}
+.dlg{list-style:none;margin:18px 0 0;padding:0}
+.btn.float{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30}
+.dlg li{scroll-margin:76px 0 calc(84px + env(safe-area-inset-bottom,0px));position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 16px;border-top:1px solid var(--line);padding:14px 0;align-items:start}
+.dlg .who{font-weight:700;padding-top:2px} .dlg .Leo .who{color:var(--dim)}
+.dlg .den{font-size:20px;line-height:1.5;max-width:36em} .dlg .dzh{color:var(--dim);max-width:44em}
+.dlg .cur{background:var(--surface2);box-shadow:-12px 0 0 var(--surface2),12px 0 0 var(--surface2)}
+.dlg .mine .who{color:var(--accent-t)} .dlg .mine .who::after{content:"你說";display:block;font-family:var(--f-body);font-size:14px;font-weight:500}
+.dlg .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.hide-en li:not(.peek) .den span,.hide-zh li:not(.peek) .dzh span{color:transparent;background:var(--mask);user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dlg .pk{display:none} .hide-en .pk,.hide-zh .pk{display:inline-flex}
+.dlg .acts{display:flex;gap:8px}
+.drill{list-style:none;margin:0;padding:0}
+.drill li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;border-top:1px solid var(--line);padding:18px 0}
+.drill .s{font-size:20px;line-height:2;font-weight:500}
+.drill .s .inp{display:inline-block;width:auto;max-width:100%;padding:2px 10px;font-family:var(--f-en);font-weight:700;border:0;border-bottom:3px solid var(--axis);background:var(--surface2);vertical-align:baseline}
+.drill .right .inp{border-color:var(--ok);color:var(--ok)} .drill .wrong .inp{border-color:var(--warn)}
+.drill .zh{color:var(--dim)} .drill .bd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center} .drill .row{flex-wrap:nowrap} .drill .fb{min-width:5.5em;font-size:14px;order:-1;text-align:right} .drill .hint{grid-column:1/-1;margin:0} .nb{white-space:nowrap}
+
+/* 測驗 */
+.qitem{border-top:1px solid var(--line);padding:22px 0;max-width:820px} .qitem .qq{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:9px 14px;min-height:44px}
+.opt:hover:not([disabled]){border-color:var(--text)} .opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);box-shadow:inset 5px 0 0 var(--ok)} .opt.wrong{border-color:var(--warn);box-shadow:inset 5px 0 0 var(--warn)}
+.score{font-family:var(--f-en);font-size:24px;font-weight:700}
+
+.nextstep{border-top:1px solid var(--line);padding:20px 0 0}
+.ufoot{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;border-top:1px solid var(--line);padding:20px 0 8px} .ufoot>:last-child{text-align:right}
+.refs summary{cursor:pointer;display:flex;align-items:center;min-height:44px;color:var(--dim)} .refs summary::before{content:"＋";margin-right:8px} .refs[open] summary::before{content:"－"}
+.refs ol{margin:0;padding-left:1.5em;font-size:14px;overflow-wrap:anywhere} .refs li a,.refs li{min-height:44px} .refs li a{display:inline-flex;align-items:center;min-width:44px}
+
+/* 術語表、我的學習 */
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px} .filters .inp{flex:1 1 260px;width:auto;max-width:420px}
+select.inp{width:auto;flex:0 1 auto!important;padding-right:8px}
+table.gl{width:100%;border-collapse:collapse} .gl.prog-t{min-width:640px}
+table.gl th{text-align:left;font-weight:500;color:var(--dim);font-size:14px;border-bottom:1px solid var(--axis);padding:8px 10px 8px 0}
+table.gl td{border-bottom:1px solid var(--line);padding:10px 14px 10px 0;vertical-align:top}
+table.gl .en{font-weight:700;overflow-wrap:anywhere} table.gl .ipa{display:block;font-size:14px}
+table.gl td.d{color:var(--dim)} table.gl a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--dim)}
+.core-m{color:var(--accent-t);font-size:14px;font-family:var(--f-body);font-weight:500;white-space:nowrap}
+.g-say{width:58px}
+.kv{display:flex;flex-wrap:wrap;gap:14px 44px;margin:0 0 26px} .kv div{display:flex;flex-direction:column} .kv dt{font-size:14px;color:var(--dim)} .kv dd{margin:0;font-family:var(--f-en);font-size:24px;font-weight:700;line-height:1.3}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);margin:10px 0 30px} .boxes div{padding:12px 14px;border-left:1px solid var(--line);font-size:14px;color:var(--dim)} .boxes div:first-child{border-left:0} .boxes b{display:block;font-family:var(--f-en);font-size:24px;color:var(--text);line-height:1.3}
+.scroll{overflow-x:auto}
+
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 40px;color:var(--dim);font-size:14px} footer p{margin-bottom:4px;overflow-wrap:anywhere} footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--dim)}
+.katex{font-size:1.08em} .katex.wide{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:bottom;padding:4px 0}
+
+@media (max-width:1000px){
+  .phases .phase.n1,.phases .phase.n2{grid-column:span 12} .phases .n1 .cards,.phases .n2 .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr))}
+  .hero-top{grid-template-columns:1fr} .hero-side{align-items:flex-start;text-align:left}
+  .howto{grid-template-columns:1fr 1fr;gap:18px 28px} .vgrid{grid-template-columns:1fr} .xterms{columns:1}
+  .note{grid-template-columns:1fr}
+}
+@media (max-width:1000px){.brand .long{display:none} .phases.side .phase{display:block} .phases.side .phase .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr))}}
+@media (max-width:760px){
+  header.top{top:-45px} header.top .wrap{flex-wrap:wrap;height:auto;gap:0 12px} .levels{order:-1;width:calc(100% + 32px);margin:0 -16px;border-width:0 0 1px;border-color:var(--line);border-radius:0} .levels a{flex:1;border-color:var(--line)} nav.main{flex:1 1 0;min-width:0;justify-content:flex-end}
+  .lvs{grid-template-columns:1fr;gap:18px}
+  .wrap{padding:0 16px}
+  .nl{display:none} nav.main a{padding:0 9px}
+  .hero{padding-top:18px} .hero-top{gap:10px;margin-bottom:14px} .hero h1{font-size:clamp(34px,10.2vw,46px)}
+  .stage{grid-template-columns:minmax(0,1fr)} .wbox{height:min(68vw,300px)} .wcard{padding:0 16px 14px} .wcard .in{min-height:186px;padding-left:14px}
+  .stage-ctrl{padding:8px 12px;gap:0 16px} .stage-ctrl label{flex:1 1 100%} .stage-ctrl input[type=range]{flex:1;width:auto;min-width:0} .stage-ctrl .push{margin:4px 0 0;width:100%} .stage-ctrl .push .btn{flex:1;padding:6px 8px} .swrow{display:none!important}
+  section.block{padding-top:34px} .phase{margin-bottom:28px}
+  .crumb .tier,.uhead.slim .hook{display:none} .uhead{grid-template-columns:1fr;padding-bottom:16px} .uhead .prog{min-width:0;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px} .uhead .prog>div:last-child{flex:1 1 110px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr)} .tabs a{border-left:0;box-shadow:0 0 0 .5px var(--line)}
+  .panel{padding:22px 0} .card{padding:18px 16px}
+  .rrow{grid-template-columns:56px minmax(0,1fr)} .rrow .side{grid-column:2}
+  .chunks{gap:12px 4px}
+  .drill .bd{grid-template-columns:minmax(0,1fr)} .drill .row{flex-wrap:wrap;margin-top:6px} .drill .fb{order:0;text-align:left}
+  .exp .sm{width:100%} .exp .btn{flex:1}
+  .dlg li{grid-template-columns:minmax(0,1fr) auto} .dlg .who{grid-column:1/-1;display:flex;gap:10px} .dlg .mine .who::after{display:inline}
+  .fcbar{grid-template-columns:1fr 1fr} .fcbar .btn:nth-child(2),.fcbar .btn:nth-child(3){order:-1} .face{min-height:320px;padding:44px 16px 18px}
+  .ufoot{grid-template-columns:1fr 1fr} .ufoot .btn{width:100%} .ufoot>:nth-child(2){grid-column:1/-1;order:-1}
+  table.gl.words thead{display:none} table.gl.words tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 12px;border-bottom:1px solid var(--line);padding:12px 0} table.gl.words td{border:0;padding:0} table.gl.words .g-say{grid-row:1/4;width:auto} table.gl.words .ep{grid-column:3;grid-row:1} table.gl.words .z,table.gl.words .d{grid-column:2/4}
+  .gl.prog-t{min-width:0} .gl.prog-t th,.gl.prog-t td{padding-right:4px} .gl.prog-t td{vertical-align:middle}
+  .nextstep .btn{width:100%}
+  .filters .inp{flex:1 1 100%;max-width:none} .boxes div{padding:10px 6px}
+  .seg.full{display:flex;width:100%} .seg.full button{flex:1;padding:4px 6px}
+}
+@media (max-width:480px){.howto{grid-template-columns:1fr}}
+@media (max-width:374px){header.top{position:static} header.top .wrap{flex-wrap:wrap;height:auto;gap:0} nav.main{flex:0 0 100%;justify-content:space-between} nav.main a{padding:0 4px}} /* 小手機：選單換到第二行，不撐寬頁面 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app" data-skip>跳到主要內容</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" id="brand" href="#home"></a>
+    <nav class="levels" id="levels" aria-label="級別"></nav>
+    <nav class="main" id="nav" aria-label="主選單">
+      <a href="#home" data-nav="home">單元</a>
+      <a href="#route" data-nav="route"><span class="nl">學習</span>路線</a>
+      <a href="#glossary" data-nav="glossary">術語表</a>
+      <a href="#me" data-nav="me">我的<span class="nl">學習</span></a>
+      <button class="iconbtn" id="themeBtn" type="button"></button>
+    </nav>
+  </div>
+</header>
+<main id="app" class="wrap"><noscript><p style="padding:40px 0">這個網站需要開啟 JavaScript 才能顯示單元內容。</p></noscript></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="live" class="vh" aria-live="polite"></div>
+<footer><div class="wrap" id="footerText"></div></footer>
+<script>
+(() => {
+"use strict";
+const pad2 = n => String(n).padStart(2, "0");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = x => /^https?:\/\//i.test(String(x || "")) ? String(x) : "#";
+const isObj = x => !!x && typeof x === "object" && !Array.isArray(x);
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- 資料正規化：缺欄位給預設值，一集壞掉不讓整頁壞掉 ---------- */
+const SERIES = window.SERIES || {};
+const UNITS = Array.isArray(window.UNITS) ? window.UNITS.filter(isObj) : [];
+const ep = u => (SERIES.ep || "EP") + pad2(u.no); // 三級代號：EP01、A01、P01
+const LEVELS = window.LEVELS || [], ROOT = window.SITE_ROOT || "./", XREF = window.XREF || {}, lvHref = l => ROOT + l.path;
+SERIES.title ||= "學習網頁"; SERIES.short ||= SERIES.title;
+if (!Array.isArray(SERIES.phases) || !SERIES.phases.length) SERIES.phases = [{ id: 1, name: "全部單元", range: "", desc: "" }];
+UNITS.forEach((u, i) => {
+  u.no ??= i + 1; u.id ||= "u" + pad2(u.no); u.phase ??= SERIES.phases[0].id;
+  for (const k of ["tier", "hook", "tags", "next", "estDur", "formula"]) u[k] ||= "";
+  u.title ||= `${ep(u)}`; u.segWord ||= "小節";
+  for (const k of ["sections", "pre", "terms", "notes", "quiz", "goals", "refs", "dialog", "drill"]) if (!Array.isArray(u[k])) u[k] = [];
+  u.parse = (Array.isArray(u.parse) ? u.parse : [u.parse]).filter(p => isObj(p) && p.en); // 一句或多句都收
+  u.parse.forEach(p => { if (!Array.isArray(p.chunks) || !p.chunks.length) p.chunks = [{ en: p.en, zh: p.zh || "", role: "" }]; });
+  u.drill = u.drill.filter(d => isObj(d) && d.s).map(d => ({ ...d, a: (Array.isArray(d.a) ? d.a : [d.a]).filter(x => x != null && x !== "").map(String) })).filter(d => d.a.length);
+  u.dialog = u.dialog.filter(d => isObj(d) && d.en);
+  if (!isObj(u.practice)) u.practice = {};
+  u.practice.intro ||= ""; if (!Array.isArray(u.practice.items)) u.practice.items = [];
+  u.quiz.forEach(q => { if (!Array.isArray(q.o)) q.o = []; q.w ||= ""; });
+  u.practice.items.forEach(it => { it.hint ||= ""; it.tol ??= 0.01; });
+});
+const LINKS = window.VIDEO_LINKS || {};
+const app = $("#app");
+const byId = Object.assign(Object.create(null), Object.fromEntries(UNITS.map(u => [u.id, u]))); // 無原型：#constructor 這類網址不會誤中
+const fmt = s => { s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h}:${pad2(m)}:${pad2(x)}` : `${m}:${pad2(x)}`; };
+const lot = u => `LOT ${SERIES.lot || "SE"}-${pad2(u.no)}`;
+
+/* ---------- 儲存 ---------- */
+// 同一個 github.io 網域下的所有專案網站共用 localStorage，每個系列一定要用不同的 storeKey
+const KEY = SERIES.storeKey || ("series-progress-" + SERIES.short);
+const load = k => { try { const v = JSON.parse(localStorage.getItem(k) || "{}"); return isObj(v) ? v : {}; } catch (e) { return {}; } };
+let warned = false;
+const store = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); return true; } catch (e) { if (!warned) { warned = true; toast("這個瀏覽器現在不能儲存資料，關掉分頁後進度會消失。請離開無痕模式，或清出儲存空間。"); } return false; } };
+/* 同時開好幾個分頁：寫入前先和儲存區的最新值做三方合併（上次同步值、這個分頁、儲存區），只覆蓋這個分頁真正改過的欄位 */
+const clone = x => JSON.parse(JSON.stringify(x)), same3 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function merge3(b, m, t, depth) {
+  if (same3(m, b)) return t; if (same3(t, b)) return m;
+  if (Array.isArray(m) && Array.isArray(t)) {
+    const o = Array.isArray(b) ? b : [];
+    return [...m, ...t].every(Number.isInteger) ? [...new Set([...t.filter(x => !o.includes(x) || m.includes(x)), ...m.filter(x => !o.includes(x))])]
+      : Array.from({ length: Math.max(m.length, t.length) }, (_, i) => merge3(o[i] ?? "", m[i] ?? "", t[i] ?? "", 0)); // 跳著作答留下的空格當成空白，不蓋掉別的分頁
+  }
+  if (!depth || !isObj(m) || !isObj(t)) return m;
+  const out = {}, o = isObj(b) ? b : {};
+  for (const k of new Set([...Object.keys(t), ...Object.keys(m)])) { const v = merge3(o[k], m[k], t[k], depth - 1); if (v !== undefined) out[k] = v; }
+  return out;
+}
+let S = load(KEY), S0 = clone(S);
+const pullS = () => {
+  const now = load(KEY), fill = o => { for (const k in S) if (k[0] !== "_") o[k] = { ...DEF(), ...(isObj(o[k]) ? o[k] : {}) }; return o; };
+  S = merge3(fill(clone(S0)), S, fill(clone(now)), 3) || {}; S0 = now; // 合併完就更新比對基準，之後的清除與還原才蓋得掉別的分頁新增的紀錄
+};
+const save = () => { pullS(); const ok = store(KEY, S); if (ok) S0 = clone(S); return ok; };
+const DEF = () => ({ pre: [], preSaved: false, post: [], postSaved: false, prac: {}, quiz: {}, quizBest: null, known: [], drill: {}, done: false });
+const st = id => {
+  const s = S[id];
+  if (!isObj(s)) return (S[id] = DEF());
+  const d = DEF();
+  for (const k in d) {
+    const okType = k === "quizBest" ? (s[k] === null || Number.isFinite(s[k])) : typeof s[k] === typeof d[k] && Array.isArray(s[k]) === Array.isArray(d[k]) && s[k] !== null;
+    if (!okType) s[k] = d[k];
+  }
+  if (!s.known.every(Number.isInteger)) s.known = s.known.filter(Number.isInteger);
+  return s;
+};
+/* 還原備份時只收得懂的內容：現有的集數、有效的題號與選項、字串答案 */
+const cleanS = p => {
+  const out = {}, bool = v => typeof v === "boolean";
+  const pick = (o, n, ok) => Object.fromEntries(Object.entries(isObj(o) ? o : {}).filter(([k, v]) => /^\d+$/.test(k) && +k < n && ok(v, +k)));
+  for (const u of UNITS) {
+    const o = p[u.id]; if (!isObj(o)) continue;
+    const text = a => Array.isArray(a) && a.length ? u.pre.map((_, i) => typeof a[i] === "string" || Number.isFinite(a[i]) ? String(a[i]) : "") : [];
+    out[u.id] = {
+      pre: text(o.pre), preSaved: o.preSaved === true, post: text(o.post), postSaved: o.postSaved === true, done: o.done === true,
+      prac: pick(o.prac, u.practice.items.length, bool), drill: pick(o.drill, u.drill.length, bool),
+      quiz: pick(o.quiz, u.quiz.length, (v, i) => Number.isInteger(v) && v >= 0 && v < u.quiz[i].o.length),
+      quizBest: Number.isInteger(o.quizBest) && o.quizBest >= 0 && o.quizBest <= u.quiz.length ? o.quizBest : null,
+      known: Array.isArray(o.known) ? [...new Set(o.known)].filter(i => Number.isInteger(i) && i >= 0 && i < u.terms.length) : []
+    };
+  }
+  const l = p._last, f = isObj(p._pref) ? p._pref : {}, okPref = { dir: /^(en|zh)$/, deck: /^(core|all)$/, rate: /^[\d.]{1,4}$/, role: /^\w{1,12}$/ };
+  if (isObj(l) && typeof l.id === "string" && byId[l.id]) out._last = { id: l.id, tab: typeof l.tab === "string" && /^[a-z]+$/.test(l.tab) ? l.tab : "sheet" };
+  out._pref = Object.fromEntries(Object.keys(okPref).filter(k => typeof f[k] === "string" && okPref[k].test(f[k])).map(k => [k, f[k]]));
+  return out;
+};
+const pref = new Proxy({}, {
+  get: (_, k) => (isObj(S._pref) ? S._pref : {})[k] ?? { dir: "en", deck: "core", rate: "1", role: "all" }[k],
+  set: (_, k, v) => { if (!isObj(S._pref)) S._pref = {}; S._pref[k] = v; save(); return true; }
+});
+
+/* ---------- 間隔複習（Leitner 五格：1／2／4／7／15 天） ----------
+   Q["u01|ingot"] = { b: 第幾格 1–5, due: 到期日（當地日期的日數） }。用英文字當鍵，內容重排也不會錯位。 */
+const QKEY = KEY + ":srs", IV = [1, 2, 4, 7, 15];
+const cleanQ = q => { for (const k in q) if (!isObj(q[k]) || !Number.isInteger(q[k].b) || !Number.isFinite(q[k].due) || q[k].b < 1 || q[k].b > 5) delete q[k]; return q; };
+let Q = cleanQ(load(QKEY)), Q0 = clone(Q);
+const pullQ = () => { const now = cleanQ(load(QKEY)); Q = merge3(Q0, Q, clone(now), 1) || {}; Q0 = now; }; // 一張卡的格數與到期日是一組，不拆開合併
+const saveQ = () => { pullQ(); const ok = store(QKEY, Q); if (ok) Q0 = clone(Q); return ok; };
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+const qk = (u, t) => u.id + "|" + String(t.en || t.zh).toLowerCase();
+const ALL = UNITS.flatMap(u => u.terms.map((t, i) => ({ u, t, i })));
+const hasCore = ALL.some(x => x.t.core);
+const CORE = hasCore ? ALL.filter(x => x.t.core) : ALL;
+const dueList = () => ALL.filter(x => Q[qk(x.u, x.t)]?.due <= today());
+const startedN = arr => arr.filter(x => Q[qk(x.u, x.t)]).length;
+/* 答對：到期才升一格（提早複習不灌水）；答錯：退回第 1 格，明天再看 */
+function grade(x, ok) {
+  const k = qk(x.u, x.t), c = Q[k], d = today(), s = st(x.u.id);
+  if (!ok) Q[k] = { b: 1, due: d + 1 };
+  else if (!c) Q[k] = { b: 1, due: d + 1 };
+  else if (c.due <= d) { const b = Math.min(5, c.b + 1); Q[k] = { b, due: d + IV[b - 1] }; }
+  s.known = s.known.filter(i => i !== x.i); if (ok) s.known.push(x.i);
+  saveQ(); save();
+}
+const nextDays = x => { const c = Q[qk(x.u, x.t)], d = today(); return !c ? 1 : c.due <= d ? IV[Math.min(5, c.b + 1) - 1] : c.due - d; };
+
+/* ---------- 發音（瀏覽器 speechSynthesis，美式英文） ---------- */
+const toast = (() => { let h; return msg => { const el = $("#toast"); el.textContent = msg; clearTimeout(h); if (msg) h = setTimeout(() => el.textContent = "", 9000); }; })();
+const TTS = (() => {
+  const synth = window.speechSynthesis; let voices = [], tok = 0, keep = null, elOn = null;
+  const loadV = () => { try { voices = synth.getVoices() || []; } catch (e) { voices = []; } };
+  if (synth) { loadV(); try { synth.addEventListener("voiceschanged", loadV); } catch (e) { synth.onvoiceschanged = loadV; } }
+  const NAMES = { f: /Samantha|Ava|Allison|Zoe|Joelle|Nicky|Jenny|Aria|Michelle|Emma|Susan|Zira|Google US English/i, m: /Evan|Nathan|Tom|Aaron|Alex|Guy|Andrew|Christopher|Eric|Brian|David|Mark/i };
+  const NOVELTY = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Sandy|Flo|Eddy|Reed/i;
+  function pick(g) {
+    if (!voices.length) loadV();
+    const us = voices.filter(v => /^en[-_]US/i.test(v.lang)), en = us.length ? us : voices.filter(v => /^en/i.test(v.lang));
+    const sc = v => (NAMES[g].test(v.name) ? 8 : 0) + (/Natural|Premium|Enhanced|Neural/i.test(v.name) ? 4 : 0) - (NOVELTY.test(v.name) ? 12 : 0) + (v.default ? 1 : 0);
+    return en.sort((a, b) => sc(b) - sc(a))[0] || null;
+  }
+  /* 業界縮寫的唸法：多數語音會逐字母拼讀，換成發音拼寫；畫面文字不變 */
+  const SAY = [[/\bFOUP(s?)\b/g, "foop$1"], [/\bOSAT(s?)\b/g, "oh-sat$1"], [/\bDRAM\b/g, "D-ram"], [/\bSRAM\b/g, "S-ram"], [/\bFinFET(s?)\b/g, "fin-fett$1"], [/\bMOSFET(s?)\b/g, "moss-fett$1"], [/\bCMOS\b/g, "sea-moss"], [/\bRRAM\b/g, "R-ram"], [/\bMRAM\b/g, "M-ram"], [/\bTCAD\b/g, "T-cad"], [/\bCoWoS\b/g, "co-wass"], [/\bBEOL\b/g, "B-E-O-L"], [/\bFEOL\b/g, "F-E-O-L"], [/\bMEOL\b/g, "M-E-O-L"], [/_{2,}/g, "blank"]];
+  const mark = el => { if (elOn) { elOn.classList.remove("speaking"); } elOn = el || null; if (elOn) elOn.classList.add("speaking"); };
+  const stop = () => { tok++; mark(null); try { synth && synth.cancel(); } catch (e) {} };
+  const NOVOICE = "這台裝置找不到英文語音，所以沒有聲音。請到系統設定的「語音」或「文字轉語音」加入 English (US)，或改用 Chrome、Edge、Safari 開啟。";
+  /* 回傳 Promise：true＝唸完，false＝被中斷或沒有語音 */
+  function speak(text, { v = "f", el = null } = {}) {
+    stop(); const my = tok;
+    return new Promise(res => {
+      const fail = () => { if (my === tok) { mark(null); toast(NOVOICE); } res(false); };
+      if (!synth || typeof SpeechSynthesisUtterance === "undefined") return fail();
+      setTimeout(() => { // Safari：cancel() 後立刻 speak() 會被吃掉，隔一小段再唸
+        if (my !== tok) return res(false);
+        const voice = pick(v);
+        if (voices.length && !voice) return fail(); // 有語音清單、但沒有英文
+        let started = false;
+        try {
+          const ut = keep = new SpeechSynthesisUtterance(SAY.reduce((s, [r, x]) => s.replace(r, x), text));
+          ut.lang = voice ? voice.lang.replace("_", "-") : "en-US"; if (voice) ut.voice = voice;
+          ut.rate = +pref.rate || 1; if (v === "m" && voice && !NAMES.m.test(voice.name)) ut.pitch = .75; // 沒有男聲時降低音高來區分角色
+          ut.onstart = () => { started = true; };
+          ut.onend = () => { if (my === tok) mark(null); res(my === tok); };
+          ut.onerror = e => (my !== tok || /interrupted|canceled/.test(e.error)) ? res(false) : fail();
+          mark(el); synth.speak(ut); if (synth.paused) synth.resume();
+          setTimeout(() => { if (!started && my === tok) { stop(); toast(NOVOICE); res(false); } }, 4000);
+        } catch (e) { fail(); }
+      }, 60);
+    });
+  }
+  return { speak, stop, isOn: el => el === elOn };
+})();
+const ICON = `<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>`;
+const say = (t, v = "f", sp) => `<button type="button" class="say" data-say="${esc(sp || t)}" data-v="${v}" aria-label="播放發音：${esc(t)}">${ICON}</button>`;
+const sayRow = (t, v = "f") => `<button type="button" class="sayrow" data-say="${esc(t)}" data-v="${v}" title="播放發音">${ICON}<span lang="en">${esc(t)}</span></button>`;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]"); if (!b) return;
+  if (e.detail && b.closest("[data-flip]")) focusAfter(".panel"); // 用滑鼠或手指點卡片上的發音，焦點不留在按鈕上，空白鍵才會是翻面
+  DLG.stop(); if (TTS.isOn(b)) return TTS.stop();
+  TTS.speak(b.dataset.say, { v: b.dataset.v, el: b });
+});
+
+/* ---------- 小元件 ---------- */
+const seg = (k, label, opts, cls = "") => `<div class="seg ${cls}" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button type="button" data-act="pref" data-k="${k}" data-v="${v}" aria-pressed="${pref[k] === v}">${l}</button>`).join("")}</div>`;
+const rateCtl = () => `<div class="ctl"><span>發音速度</span>${seg("rate", "發音速度", [["0.8", "0.8 倍"], ["1", "1.0 倍"]])}</div>`;
+const pbar = pct => `<div class="pbar" role="img" aria-label="學習進度 ${pct}%"><i style="width:${pct}%"></i></div>`;
+const isIPA = m => !/[\\_^{}]/.test(m) && (/^[\/\[]/.test(m) || SERIES.symLabel === "音標");
+const sym = t => t.c ? `<code>${esc(t.c)}</code>` : t.m ? (isIPA(t.m) ? `<span class="ipa">${esc(t.m)}</span>` : `$${t.m}$`) : "";
+
+document.getElementById("brand").innerHTML = SERIES.brand || esc(SERIES.short);
+$("#levels").innerHTML = LEVELS.map(l => `<a href="${esc(lvHref(l))}"${l.id === window.LEVEL ? ' aria-current="true"' : ""}>${esc(l.name)}</a>`).join("");
+const refList = arr => arr.map(r => typeof r === "string" ? `<li>${esc(r)}</li>` : `<li>${r.url ? `<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.t || r.text || r.url)} ↗</a>` : esc(r.t || r.text || "")}</li>`).join("");
+const contactHtml = c => /^https?:\/\//i.test(c) ? `<a href="${esc(c)}" target="_blank" rel="noopener noreferrer">${esc(c)}</a>` : /^[^\s@]+@[^\s@]+$/.test(c) ? `<a href="mailto:${esc(c)}">${esc(c)}</a>` : esc(c);
+$("#footerText").innerHTML =
+  `<p>學習進度、作答與複習排程只存在這台裝置的瀏覽器裡，不會上傳。</p>` +
+  (SERIES.footer ? `<p>${SERIES.footer}</p>` : "") +
+  (SERIES.license ? `<p>版權與授權：${esc(SERIES.license)}</p>` : "") +
+  `<p>英文字型 IBM Plex Sans Condensed（SIL OFL 1.1）；數學式 KaTeX（MIT）。發音由你的瀏覽器語音合成。</p>` +
+  (SERIES.contact ? `<p>聯絡方式：${contactHtml(String(SERIES.contact))}</p>` : "") +
+  (SERIES.disclaimer ? `<p>${esc(SERIES.disclaimer)}</p>` : "") +
+  (Array.isArray(SERIES.refs) && SERIES.refs.length ? `<details class="refs"><summary>參考文獻（${SERIES.refs.length}）</summary><ol>${refList(SERIES.refs)}</ol></details>` : "");
+if (SERIES.description) $('meta[name="description"]').content = SERIES.description;
+
+/* 深色（預設）／淺色 */
+const themeBtn = $("#themeBtn"), isLight = () => document.documentElement.dataset.theme === "light";
+function paintTheme() {
+  const l = isLight(); $('meta[name="theme-color"]').content = l ? "#EDF1F3" : "#0B1014";
+  themeBtn.setAttribute("aria-label", l ? "切換成深色" : "切換成淺色"); themeBtn.title = l ? "切換成深色" : "切換成淺色";
+  themeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 ${l ? 1 : 0} 0 15z" fill="currentColor"/></svg>`;
+}
+themeBtn.addEventListener("click", () => { document.documentElement.dataset.theme = isLight() ? "dark" : "light"; store("semi-english-v1:theme", isLight() ? "light" : "dark"); paintTheme(); });
+paintTheme();
+
+/* ---------- 影片資訊 ---------- */
+const ytId = v => { if (!v) return ""; v = String(v).trim(); if (/^[\w-]{11}$/.test(v)) return v; const m = v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : ""; };
+const vid = u => { const L = LINKS[u.id] || {}; return { yt: ytId(L.youtube), mp4: (L.mp4 || "").trim(), noVoice: ytId(L.noVoice), short: ytId(L.short), dur: L.duration || u.estDur, times: Array.isArray(L.sections) && L.sections.length === u.sections.length ? L.sections : null }; };
+const hasVideo = u => { const v = vid(u); return !!(v.yt || v.mp4); };
+const secTimes = u => vid(u).times || u.sections.map(s => s.t);
+const metaL = u => hasVideo(u) ? `<span class="stat-live">有影片</span>` : `<span>${u.terms.length} 個詞</span>`, metaR = u => hasVideo(u) ? esc(vid(u).dur) : `測驗 ${u.quiz.length} 題`; // 沒有影片的集數以網頁課程呈現
+
+/* ---------- 進度 ---------- */
+function progress(u) {
+  const s = st(u.id);
+  const parts = [s.preSaved, u.practice.items.every((_, i) => s.prac[i] === true), Object.keys(s.quiz).length === u.quiz.length, s.postSaved, s.done];
+  if (u.drill.length) parts.push(u.drill.every((_, i) => s.drill[i] === true));
+  const deck = CORE.filter(x => x.u === u); if (deck.length) parts.push(startedN(deck) === deck.length);
+  return { parts, pct: Math.round(parts.filter(Boolean).length / parts.length * 100) };
+}
+
+/* ---------- 程式碼區塊（舊欄位相容）與數學式 ---------- */
+function decorateCode(root) {
+  $$("pre.cy[data-raw]", root).forEach(pre => {
+    const raw = pre.textContent; pre.removeAttribute("data-raw");
+    const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = "複製";
+    b.addEventListener("click", () => (navigator.clipboard ? navigator.clipboard.writeText(raw) : Promise.reject()).then(() => { b.textContent = "已複製"; }).catch(() => toast("無法自動複製，請直接選取文字。")));
+    pre.after(b);
+  });
+}
+function math(el) {
+  if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false, ignoredClasses: ["cmp"] });
+  $$(".katex", el).forEach(k => { if (k.closest(".fbox,.scroll")) return; const b = k.closest("li,p,div,td,button"); if (b && k.getBoundingClientRect().right > b.getBoundingClientRect().right + 1) k.classList.add("wide"); }); // 行內公式比手機螢幕寬時改成可橫滑
+  $$(".fbox", el).forEach(b => b.classList.toggle("canscroll", b.scrollWidth > b.clientWidth + 2));
+}
+const katexDone = () => { if (window.renderMathInElement) math(app); };
+$$("script[data-katex]").forEach(sc => sc.addEventListener("load", katexDone));
+
+/* ============================================================
+   薄膜干涉色（真實計算，全站的晶圓顏色都從這裡來）
+   結構：空氣（n₀＝1）／SiO₂（厚度 d）／Si 基板
+   1. 折射率：SiO₂ 用 Malitson 1965 的 Sellmeier 式；Si 的 n、k 用 Green 2008（300 K，refractiveindex.info，CC0），380–780 nm 每 10 nm 一點。
+   2. Snell 定律求膜內折射角 θ₁；Fresnel 公式求上、下界面的振幅反射係數 r₀₁、r₁₂（s、p 兩種偏振）。
+   3. 兩界面反射波的相位差 2β＝4π n₁ d cosθ₁／λ，Airy 式：r＝(r₀₁＋r₁₂e^(−2iβ))／(1＋r₀₁r₁₂e^(−2iβ))，R＝|r|²，取 s、p 平均。
+   4. 反射光譜 R(λ) 乘 D65 光源，再乘 CIE 1931 配色函數（Wyman 等人 2013 的多葉高斯近似）積分得到 XYZ。
+   5. XYZ → 線性 sRGB（D65 白點）；色域外的負值截為 0。
+   核對：裸矽在 550 nm 的 R＝36.7%（文獻約 36–37%）；100 nm 呈暗紫、300 nm 呈藍，和業界的氧化層色卡一致。
+   ============================================================ */
+const FILM = (() => {
+  const SI_N = [6.616,6.039,5.613,5.33,5.119,4.949,4.812,4.691,4.587,4.497,4.419,4.35,4.294,4.241,4.193,4.151,4.112,4.077,4.045,4.015,3.988,3.963,3.94,3.918,3.898,3.879,3.861,3.844,3.828,3.813,3.798,3.784,3.772,3.759,3.748,3.737,3.727,3.717,3.708,3.699,3.691];
+  const SI_K = [.946,.445,.296,.227,.176,.138,.107,.086,.071,.062,.055,.049,.044,.039,.036,.033,.03,.028,.026,.024,.023,.021,.02,.018,.017,.016,.015,.014,.013,.013,.012,.011,.011,.01,.01,.009,.008,.008,.007,.007,.006];
+  const D65 = [49.98,54.65,82.75,91.49,93.43,86.68,104.86,117.01,117.81,114.86,115.92,108.81,109.35,107.8,104.79,107.69,104.41,104.05,100,96.33,95.79,88.69,90.01,89.6,87.7,83.29,83.7,80.03,80.21,82.28,78.28,69.72,71.61,74.35,61.6,69.89,75.09,63.59,46.42,66.81,63.38];
+  const g = (x, m, a, b) => Math.exp(-.5 * ((x - m) * (x < m ? a : b)) ** 2);
+  const xb = l => .362 * g(l, 442, .0624, .0374) + 1.056 * g(l, 599.8, .0264, .0323) - .065 * g(l, 501.1, .049, .0382);
+  const yb = l => .821 * g(l, 568.8, .0213, .0247) + .286 * g(l, 530.9, .0613, .0322);
+  const zb = l => 1.217 * g(l, 437, .0845, .0278) + .681 * g(l, 459, .0385, .0725);
+  const nOx = l => { const x = (l / 1000) ** 2; return Math.sqrt(1 + .6961663 * x / (x - .0684043 ** 2) + .4079426 * x / (x - .1162414 ** 2) + .8974794 * x / (x - 9.896161 ** 2)); };
+  const L = D65.map((s, i) => { const l = 380 + 10 * i; return { l, n1: nOx(l), n: SI_N[i], k: SI_K[i], w: [s * xb(l), s * yb(l), s * zb(l)] }; });
+  const Yn = L.reduce((a, q) => a + q.w[1], 0);
+  const TN = 257, CN = 24, DMAX = 900, CMIN = .15; // 查表：厚度 0–900 nm × cosθ 0.15–1
+  let lut = null;
+  function build() {
+    lut = new Float32Array(TN * CN * 3);
+    for (let c = 0; c < CN; c++) {
+      const ct = CMIN + (1 - CMIN) * c / (CN - 1), s2 = 1 - ct * ct;
+      // r₀₁、r₁₂ 只和波長、角度有關，先算好；厚度只改變相位 2β
+      const pre = L.map(q => {
+        const c1 = Math.sqrt(1 - s2 / (q.n1 * q.n1));
+        // 基板複數折射率 N＝n−ik；cosθ₂＝√(1−sin²θ／N²)
+        const Nr = q.n * q.n - q.k * q.k, Ni = -2 * q.n * q.k, m = Nr * Nr + Ni * Ni;
+        const ar = 1 - s2 * Nr / m, ai = s2 * Ni / m, h = Math.hypot(ar, ai), cr = Math.sqrt((h + ar) / 2), ci = Math.sign(ai || 1) * Math.sqrt(Math.max(0, (h - ar) / 2));
+        const div = (a, b, x, y) => { const d = x * x + y * y; return [(a * x + b * y) / d, (b * x - a * y) / d]; };
+        const er = q.n * cr + q.k * ci, ei = q.n * ci - q.k * cr;              // N·cosθ₂
+        const S1 = (ct - q.n1 * c1) / (ct + q.n1 * c1), S2 = div(q.n1 * c1 - er, -ei, q.n1 * c1 + er, ei);
+        const fr = q.n * c1, fi = -q.k * c1, hr = q.n1 * cr, hi = q.n1 * ci;   // N·cosθ₁、n₁·cosθ₂
+        const P1 = (q.n1 * ct - c1) / (q.n1 * ct + c1), P2 = div(fr - hr, fi - hi, fr + hr, fi + hi);
+        return { q, ph: 4 * Math.PI * q.n1 * c1 / q.l, pol: [[S1, S2], [P1, P2]] };
+      });
+      for (let t = 0; t < TN; t++) {
+        const d = DMAX * t / (TN - 1); let X = 0, Y = 0, Z = 0;
+        for (const p of pre) {
+          const co = Math.cos(p.ph * d), si = Math.sin(p.ph * d); let R = 0;
+          for (const [a, b] of p.pol) { const re = 2 * a * (b[0] * co + b[1] * si), bb = b[0] * b[0] + b[1] * b[1]; R += .5 * (a * a + bb + re) / (1 + a * a * bb + re); }
+          X += R * p.q.w[0]; Y += R * p.q.w[1]; Z += R * p.q.w[2];
+        }
+        X /= Yn; Y /= Yn; Z /= Yn; const o = (c * TN + t) * 3;
+        lut[o] = Math.max(0, 3.2406 * X - 1.5372 * Y - .4986 * Z);
+        lut[o + 1] = Math.max(0, -.9689 * X + 1.8758 * Y + .0415 * Z);
+        lut[o + 2] = Math.max(0, .0557 * X - .204 * Y + 1.057 * Z);
+      }
+    }
+  }
+  const table = () => { if (!lut) build(); return lut; };
+  const at = (d, ct = 1) => { // 回傳線性 sRGB 反射率
+    table(); const t = Math.min(1, Math.max(0, d / DMAX)) * (TN - 1), i = Math.min(TN - 2, t | 0), f = t - i, c = Math.round(Math.min(1, Math.max(0, (ct - CMIN) / (1 - CMIN))) * (CN - 1)), o = (c * TN + i) * 3;
+    return [0, 1, 2].map(k => lut[o + k] * (1 - f) + lut[o + 3 + k] * f);
+  };
+  const css = (rgb, gain = 1) => `rgb(${rgb.map(v => Math.round(255 * tone(v * gain))).join(",")})`;
+  const tone = v => { v = 1 - Math.exp(-v); return v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055; };
+  return { table, at, css, TN, CN, DMAX, CMIN };
+})();
+
+/* 300 mm 晶圓：晶粒 21 × 18.5 mm、邊緣排除 3 mm，剛好 144 顆完整晶粒＝144 個必背字 */
+const DW = 21, DH = 18.5, RW = 150, RE = 147;
+/* 晶粒內的區塊（左、下、右、上，0–1）與氧化層厚度差（nm）：圖案密度不同，厚度就不同，所以同一顆晶粒會有好幾種顏色 */
+const FLOOR = [[.05, .06, .46, .48, 0], [.51, .06, .95, .27, 24], [.51, .32, .71, .62, -20], [.76, .32, .95, .62, 38], [.05, .54, .2, .94, 14], [.25, .54, .46, .94, -30], [.51, .68, .95, .94, 8]];
+const FIELD = -46;
+const DIES = (() => {
+  const a = [];
+  for (let i = -8; i < 8; i++) for (let j = -9; j < 9; j++) if (Math.hypot(Math.max(Math.abs(i), Math.abs(i + 1)) * DW, Math.max(Math.abs(j), Math.abs(j + 1)) * DH) <= RE) a.push({ i, j, x: (i + .5) * DW, y: (j + .5) * DH });
+  return a.sort((p, q) => Math.round((Math.hypot(p.x, p.y) - Math.hypot(q.x, q.y)) / 9) || Math.atan2(p.y, p.x) - Math.atan2(q.y, q.x)); // 從中心往外排：EP01 在中心
+})();
+
+/* 單元卡縮圖：同一片晶圓的局部放大，每集一個氧化層厚度 */
+const thickOf = u => 120 + (u.no - 1) * 40;
+function drawThumb(cv) {
+  const u = byId[cv.dataset.film]; if (!u) return;
+  const W = cv.width, H = cv.height, c = cv.getContext("2d"), T0 = thickOf(u), sc = W / (cv.dataset.zoom || SERIES.zoom || 78);
+  c.fillStyle = FILM.css(FILM.at(T0 * .7), .22); c.fillRect(0, 0, W, H); c.save(); c.translate(W / 2, H / 2); c.rotate(-.21 + (u.no % 3) * .05); c.scale(sc, -sc);
+  const n = Math.ceil(W / sc / DW) + 1, ofx = (u.no * 7.3) % DW, ofy = (u.no * 5.1) % DH;
+  for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
+    const x = i * DW + ofx, y = j * DH + ofy, T = T0 * (1 + .0058 * x + .0035 * y);
+    c.fillStyle = FILM.css(FILM.at(T + FIELD), .75); c.fillRect(x + .2, y + .2, DW - .4, DH - .4);
+    for (const f of FLOOR) { c.fillStyle = FILM.css(FILM.at(T + f[4]), 1.25); c.fillRect(x + f[0] * DW, y + f[1] * DH, (f[2] - f[0]) * DW, (f[3] - f[1]) * DH); }
+  }
+  c.restore();
+}
+/* ---------- 首頁主視覺：可旋轉的 300 mm 晶圓 ---------- */
+let heroStop = null;
+function startHero() {
+  if (heroStop) heroStop();
+  let cv = $("#heroCanvas"); if (!cv) return;
+  const box = cv.parentElement, line = $("#wLine"), ring = $("#wRing"), card = $("#wCard");
+  const tIn = $("#tSlider"), aIn = $("#aSlider"), btn = $("#playBtn"), sw = $("#swatch");
+  const words = CORE.length ? CORE : [{ u: { id: "home", no: 0, title: "" }, t: { en: "wafer", zh: "晶圓" } }];
+  const D = 4.4, rad = Math.PI / 180;                       // D：相機距離（單位＝晶圓半徑）
+  let tilt = 50 * rad, spin = -14 * rad, T0 = +tIn.value, sel = 0, play = !reduced(), alive = true, vis = true, raf = 0, last = 0, clock = 0, hold = 0, dirty = true, learned = "";
+  let W = 0, H = 0, dpr = 1, sc = 1, cy = 0;
+  const thick = (x, y) => { const r2 = (x * x + y * y) / RW / RW; return T0 * (1 + .15 * (1 - 2 * r2) + .035 * x / RW); }; // 中心厚、邊緣薄 ±15%，加一點左右傾斜（示範用，把量產常見的 ±1–2% 放大，顏色差異才看得清楚）
+  const span = t => { const c = Math.cos(t), s = Math.sin(t); return [c * D / (D - s), c * D / (D + s)]; }; // 近側、遠側在畫面上的半高
+
+  /* 幾何：晶圓面內座標（mm）→ 旋轉 spin → 傾斜 tilt → 透視投影 → 畫面座標 */
+  const project = (x, y) => {
+    const cs = Math.cos(spin), sn = Math.sin(spin), a = (x * cs - y * sn) / RW, b = (x * sn + y * cs) / RW, k = D / (D + b * Math.sin(tilt));
+    return [W / 2 + a * k * sc, cy - b * Math.cos(tilt) * k * sc];
+  };
+  const unproject = (px, py) => { // 視線和晶圓平面求交點（和著色器同一套式子）
+    const X = (px - W / 2) / sc, Y = (cy - py) / sc, s = Math.sin(tilt), c = Math.cos(tilt), t = D * c / (D * c - Y * s), a = X * t, b = Y * t * c + (D - D * t) * -s;
+    const cs = Math.cos(spin), sn = Math.sin(spin); return [(a * cs + b * sn) * RW, (-a * sn + b * cs) * RW];
+  };
+
+  const gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
+  let drawGL = gl && initGL(gl), lost = false;
+  if (gl && !drawGL) { const n = cv.cloneNode(); cv.replaceWith(n); cv = n; } // 著色器失敗：同一張畫布拿過 WebGL 就不能再取 2D，換一張新的
+  const c2 = drawGL ? null : cv.getContext("2d");
+  function initGL(gl) {
+    const vs = `#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+    const fs = `#version 300 es
+precision highp float;
+uniform vec2 uRes;uniform float uSc,uCy,uT,uTilt,uSpin,uPx;uniform vec2 uSel;uniform sampler2D uLut,uSt;out vec4 o;
+const float D=${D.toFixed(2)};const vec2 DS=vec2(${DW.toFixed(2)},${DH.toFixed(2)});
+vec3 film(float d,float ct){vec2 q=vec2(d/${FILM.DMAX.toFixed(1)}*${(FILM.TN - 1).toFixed(1)}+.5,(ct-${FILM.CMIN})/${(1 - FILM.CMIN).toFixed(3)}*${(FILM.CN - 1).toFixed(1)}+.5)/vec2(${FILM.TN}.,${FILM.CN}.);vec3 c=texture(uLut,q).rgb;return c*c;}
+float box(vec2 f,vec4 b,vec2 w){vec2 a=smoothstep(b.xy-w,b.xy+w,f)*(1.-smoothstep(b.zw-w,b.zw+w,f));return a.x*a.y;}
+void main(){
+  vec2 p=(gl_FragCoord.xy-vec2(.5*uRes.x,uCy))/uSc;
+  float s=sin(uTilt),c=cos(uTilt);
+  vec3 n=vec3(0.,s,c),ro=vec3(0.,0.,D),rd=normalize(vec3(p,-D));
+  vec3 P=ro+rd*(-dot(ro,n)/dot(rd,n));
+  vec2 a=vec2(P.x,dot(P,vec3(0.,c,-s)));
+  float cs=cos(uSpin),sn=sin(uSpin);
+  vec2 mm=vec2(a.x*cs+a.y*sn,-a.x*sn+a.y*cs)*150.;
+  float rho=length(mm),aa=fwidth(rho);
+  float al=1.-smoothstep(150.-aa,150.,rho);
+  float nd=length(mm-vec2(0.,-150.5));al*=smoothstep(2.2-aa,2.2+aa,nd);           // 缺口 notch
+  if(al<=0.){o=vec4(0.);return;}
+  float ct=-dot(rd,n);                                                             // 入射角餘弦：視角改變，顏色就改變
+  // 反射到的環境：無塵室天花板的長條燈（用反射向量求交點）
+  vec3 r=reflect(rd,n);vec2 q=P.xz+r.xz*(3.2-P.y)/max(r.y,.08);
+  float sx=abs(fract(q.x/1.7+.5)-.5)*1.7,sz=abs(fract(q.y/3.6+.32)-.5)*3.6;
+  float lamp=(1.-smoothstep(.16,.34,sx))*(1.-smoothstep(1.25,1.6,sz));
+  float env=1.+1.15*lamp;
+  // 氧化層厚度：和 JS 的 thick() 同一式
+  float rr=rho/150.,T=uT*(1.+.15*(1.-2.*rr*rr)+.035*mm.x/150.);
+  vec2 g=mm/DS,id=floor(g),f=g-id,w=max(fwidth(mm)/DS*.6,vec2(1e-4));
+  vec3 col=film(T+(${FIELD.toFixed(1)}),ct)*.8;
+  ${FLOOR.map(b => `col=mix(col,film(T+(${b[4].toFixed(1)}),ct),box(f,vec4(${b.slice(0, 4).map(v => v.toFixed(3)).join(",")}),w));`).join("\n  ")}
+  vec2 e=min(f,1.-f)*DS,pw=fwidth(mm);
+  float ln=1.-min(smoothstep(.2,.2+pw.x*1.1,e.x),1.)*min(smoothstep(.2,.2+pw.y*1.1,e.y),1.);
+  col=mix(col,film(max(T-70.,0.),ct)*.28,ln*.9);                                    // 切割道 scribe lane
+  col=mix(col,film(0.,ct)*.8,smoothstep(147.-aa,147.+aa,rho));                      // 邊緣排除區：裸矽
+  col*=env;
+  col=mix(col,vec3(.5+.9*lamp),smoothstep(148.8-aa,148.8+aa,rho)*.8);               // 倒角
+  // 介面疊圖（不是物理）：選到的晶粒、已背過的晶粒
+  float px=max(pw.x,pw.y);vec3 amb=vec3(1.7,.72,.03);
+  float known=texelFetch(uSt,ivec2(id)+ivec2(8,9),0).r;
+  float tri=step((1.-f.x)*DS.x+(1.-f.y)*DS.y,6.5)*step(.3,min(e.x,e.y));
+  col=mix(col,amb,known*tri);
+  if(id==uSel){float b=1.-smoothstep(px*2.2,px*3.2,min(e.x,e.y));col=mix(col*1.25,amb*1.4,b);}
+  col=1.-exp(-col*1.35);
+  col=mix(12.92*col,1.055*pow(col,vec3(1./2.4))-.055,step(.0031308,col));
+  o=vec4(col*al,al);
+}`;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn("wafer shader:", gl.getShaderInfoLog(x)); return null; } return x; };
+    const v = sh(gl.VERTEX_SHADER, vs), f = v && sh(gl.FRAGMENT_SHADER, fs); if (!f) return null;
+    const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const lp = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+    const tex = (unit, filt) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, x] of [[gl.TEXTURE_MIN_FILTER, filt], [gl.TEXTURE_MAG_FILTER, filt], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, x); };
+    const src = FILM.table(), bytes = new Uint8Array(FILM.TN * FILM.CN * 4);
+    for (let i = 0; i < FILM.TN * FILM.CN; i++) { for (let k = 0; k < 3; k++) bytes[i * 4 + k] = Math.round(255 * Math.sqrt(Math.min(1, src[i * 3 + k]))); bytes[i * 4 + 3] = 255; } // 開根號存 8 位元，減少暗部色階
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    tex(0, gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, FILM.TN, FILM.CN, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
+    tex(1, gl.NEAREST);
+    const U = n => gl.getUniformLocation(pr, n), u = { res: U("uRes"), sc: U("uSc"), cy: U("uCy"), t: U("uT"), tilt: U("uTilt"), spin: U("uSpin"), sel: U("uSel") };
+    gl.uniform1i(U("uLut"), 0); gl.uniform1i(U("uSt"), 1);
+    let key = null;
+    return () => {
+      if (key !== learned) { // 已背過的晶粒
+        key = learned; const m = new Uint8Array(16 * 18); DIES.forEach((d, i) => { if (learned[i % words.length] === "1") m[(d.j + 9) * 16 + d.i + 8] = 255; });
+        gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 16, 18, 0, gl.RED, gl.UNSIGNED_BYTE, m);
+      }
+      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(u.res, cv.width, cv.height); gl.uniform1f(u.sc, sc * dpr); gl.uniform1f(u.cy, (H - cy) * dpr); gl.uniform1f(u.t, T0); gl.uniform1f(u.tilt, tilt); gl.uniform1f(u.spin, spin); gl.uniform2f(u.sel, DIES[sel].i, DIES[sel].j);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  }
+  function draw2D() { // 沒有 WebGL2 時的後備畫法：每顆晶粒一個顏色
+    c2.setTransform(dpr, 0, 0, dpr, 0, 0); c2.clearRect(0, 0, W, H);
+    const poly = (pts, fill) => { c2.beginPath(); pts.forEach((p, k) => { const [x, y] = project(p[0], p[1]); k ? c2.lineTo(x, y) : c2.moveTo(x, y); }); c2.closePath(); if (fill) { c2.fillStyle = fill; c2.fill(); } };
+    const ct = Math.cos(tilt); poly(Array.from({ length: 90 }, (_, k) => [RW * Math.cos(k * 4 * rad), RW * Math.sin(k * 4 * rad)]), FILM.css(FILM.at(0, ct), 1.6));
+    DIES.forEach((d, i) => { const T = thick(d.x, d.y), h = .92; poly([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [d.x + a * DW / 2 * h, d.y + b * DH / 2 * h]), i === sel ? "#FFB224" : FILM.css(FILM.at(T, ct), 2)); });
+  }
+  const render = () => {
+    const w = box.clientWidth, h = box.clientHeight, dp = Math.min(devicePixelRatio || 1, 2);
+    if (w !== W || h !== H || dp !== dpr) { W = w; H = h; dpr = dp; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const [a0, b0] = span(Math.min(tilt, 45 * rad)), [a1, b1] = span(tilt); sc = Math.min(W / 2.14, H * .97 / (a0 + b0)); cy = H / 2 - sc * (a1 - b1) / 2;
+    if (drawGL) { if (!lost) drawGL(); } else if (c2) draw2D();
+    const d = DIES[sel], [x, y] = project(d.x, d.y), bw = box.getBoundingClientRect(), cr = card.querySelector(".in").getBoundingClientRect(), below = cr.top > bw.bottom - 40;
+    const ex = below ? 1.5 : cr.left - bw.left, ey = below ? H : cr.top - bw.top + cr.height / 2, kx = below ? cr.left - bw.left + 1.5 : ex - 26;
+    line.setAttribute("points", below ? `${x},${y} ${x},${H - 14} ${kx},${H - 14} ${kx},${ey + 2}` : `${x},${y} ${kx - Math.min(60, Math.max(0, kx - x) * .4)},${ey} ${ex},${ey}`);
+    ring.setAttribute("cx", x); ring.setAttribute("cy", y);
+    sw.style.background = FILM.css(FILM.at(thick(d.x, d.y), Math.cos(tilt)), 1.6);
+  };
+  const outputs = () => { $("#tOut").textContent = `${Math.round(T0)} nm`; $("#aOut").textContent = `${Math.round(tilt / rad)}°`; aIn.value = Math.round(tilt / rad); };
+  function frame(now) {
+    raf = 0; if (!alive || !document.body.contains(cv)) return stop();
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (play && vis) {
+      if (hold > 0) hold -= dt; else { spin += dt * 5 * rad; clock += dt; tilt = (50 + 7 * Math.sin(clock * .32)) * rad; outputs(); }
+      if (innerWidth > 760 && !card.matches(":hover,:focus-within") && (auto += dt) > 6) { auto = 0; pick(sel + 1, true); }
+      dirty = true;
+    }
+    if (dirty) { dirty = false; render(); }
+    if (play && vis) kick();
+  }
+  let auto = 0;
+  const kick = () => { if (!raf && alive) raf = requestAnimationFrame(frame); };
+  const touch = () => { dirty = true; kick(); };
+  function pick(i, quiet) {
+    sel = (i + DIES.length) % DIES.length; auto = 0;
+    const { u, t } = words[sel % words.length], d = DIES[sel];
+    $("#wIn").innerHTML = `<div class="row spread" style="flex-wrap:nowrap;align-items:flex-start"><div class="w" lang="en">${esc(t.en || "")}</div>${say(t.en || "", "f", t.say)}</div>
+      <div>${sym(t)}</div><div class="zh">${esc(t.zh)}</div>${t.col ? `<div class="dim" lang="en">${esc(t.col)}</div>` : `<div class="dim">${esc(t.d || "")}</div>`}
+      <div class="sm dim" style="margin-top:6px">晶粒 <span class="num">(${d.i}, ${d.j})</span>${u.no ? ` · 出自 <a href="#${u.id}" style="display:inline-flex;align-items:center;min-height:44px;min-width:44px">${ep(u)}</a>` : ""}</div>`;
+    card.setAttribute("aria-live", quiet ? "off" : "polite");
+    if (!reduced()) $("#wIn").animate([{ transform: "rotateX(-55deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.22,1,.36,1)" });
+    touch();
+  }
+  const setPlay = p => { play = p; btn.textContent = p ? "暫停" : "播放"; last = performance.now(); clock = Math.asin(Math.max(-1, Math.min(1, (tilt / rad - 50) / 7))) / .32; touch(); };
+  const setTilt = t => { tilt = Math.min(70 * rad, Math.max(20 * rad, t)); outputs(); touch(); };
+
+  let drag = null;
+  cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, m: 0, id: e.pointerId }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} hold = 1e9; });
+  cv.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.m += Math.abs(dx) + Math.abs(dy);
+    if (drag.m > 5) { spin += dx * .006; if (e.pointerType === "mouse") { setTilt(tilt - dy * .005); if (play) setPlay(false); } touch(); }
+  });
+  const up = e => { if (!drag) return; const click = drag.m <= 5 && e.type === "pointerup"; drag = null; hold = 1.5; if (!click) return;
+    const b = cv.getBoundingClientRect(), [x, y] = unproject(e.clientX - b.left, e.clientY - b.top), i = Math.floor(x / DW), j = Math.floor(y / DH), k = DIES.findIndex(d => d.i === i && d.j === j);
+    if (k >= 0) { pick(k); setPlay(false); } };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  cv.addEventListener("keydown", e => {
+    const f = { ArrowLeft: () => spin -= 6 * rad, ArrowRight: () => spin += 6 * rad, ArrowUp: () => setTilt(tilt + 3 * rad), ArrowDown: () => setTilt(tilt - 3 * rad), Enter: () => pick(sel + 1), " ": () => TTS.speak(words[sel % words.length].t.en || "") }[e.key];
+    if (f) { e.preventDefault(); if (play) setPlay(false); f(); touch(); }
+  });
+  tIn.addEventListener("input", () => { T0 = +tIn.value; outputs(); touch(); });
+  aIn.addEventListener("input", () => { if (play) setPlay(false); setTilt(+aIn.value * rad); });
+  btn.addEventListener("click", () => setPlay(!play));
+  $("#prevDie").addEventListener("click", () => { pick(sel - 1); setPlay(false); }); $("#nextDie").addEventListener("click", () => { pick(sel + 1); setPlay(false); });
+  cv.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; });
+  cv.addEventListener("webglcontextrestored", () => { if (!alive) return; drawGL = initGL(gl) || drawGL; lost = false; touch(); });
+  let inView = true;
+  const io = new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; vis = inView && !document.hidden; last = performance.now(); touch(); }); io.observe(cv);
+  const ro = new ResizeObserver(touch); ro.observe(box);
+  const onVis = () => { vis = inView && !document.hidden; last = performance.now(); touch(); }; document.addEventListener("visibilitychange", onVis);
+  function stop() { alive = false; if (drawGL) gl.getExtension("WEBGL_lose_context")?.loseContext(); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); document.removeEventListener("visibilitychange", onVis); heroStop = null; }
+  heroStop = stop;
+  learned = words.map(x => Q[qk(x.u, x.t)] ? "1" : "0").join("");
+  btn.textContent = play ? "暫停" : "播放"; outputs(); pick(0, true);
+}
+/* ---------- 首頁 ---------- */
+const srcLinks = u => (u.src || []).map(s => `<a class="btn" href="https://www.youtube.com/watch?v=${esc(ytId(s.id))}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`).join("");
+const phaseIx = id => SERIES.phases.find(p => p.id === id)?.c || Math.max(0, SERIES.phases.findIndex(p => p.id === id)) % 6 + 1; // c：指定領域色
+function unitCard(u) {
+  const v = vid(u), p = progress(u);
+  return `<a class="ucard" href="#${u.id}">
+    <div class="thumb">${v.yt ? `<img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy">` : `<canvas data-film="${u.id}" width="640" height="320" aria-hidden="true"></canvas>`}<span class="epn num">${ep(u)}</span><span class="lot num">${lot(u)}</span></div>
+    <div class="body"><h4>${esc(u.title)}</h4><div class="dim sm">${esc(u.tags)}</div>
+      <div class="meta">${metaL(u)}<span>${metaR(u)}</span></div>${pbar(p.pct)}</div></a>`;
+}
+/* 回到上次進度：記下最後看的集數與分頁 */
+function resumeBtn(primary) {
+  if (!UNITS.length) return "";
+  const l = S._last, lu = isObj(l) && byId[l.id];
+  return `<a class="btn ${primary ? "primary" : ""}" href="#${lu ? `${lu.id}/${esc(l.tab || "sheet")}` : UNITS[0].id}">${lu ? `繼續 ${ep(lu)}` : `從 ${ep(UNITS[0])} 開始`}</a>`;
+}
+function viewHome() {
+  const due = dueList().length, ready = UNITS.filter(hasVideo).length, tr = ytId(window.SERIES_TRAILER);
+  const phases = SERIES.phases.map(ph => {
+    const us = UNITS.filter(u => u.phase === ph.id); if (!us.length) return "";
+    return `<div class="phase p${phaseIx(ph.id)} n${us.length}"><div class="phase-head"><h3>${esc(ph.name)}</h3><span class="rng num">${esc(ph.range)}</span><p>${esc(ph.desc)}</p></div>
+      <div class="cards">${us.map(unitCard).join("")}</div></div>`;
+  }).join("");
+  app.innerHTML = `
+  <section class="hero">
+    <div class="hero-top">
+      <h1>${SERIES.heroTitle || esc(SERIES.title)}</h1>
+      <div class="hero-side">
+        <p class="dim">${esc(SERIES.lead || SERIES.tagline || "")}</p>
+        <div class="row"><span>今天要複習 <b class="num" style="color:var(--accent-t)">${due}</b> 張<span class="dim">，已開始背 <span class="num">${startedN(CORE)}／${CORE.length}</span></span></span>
+          ${due ? `<a class="btn primary" href="#review">開始複習</a>` : ""}${resumeBtn(!due)}${!S._last && LEVELS.length ? `<button type="button" class="btn quiet" data-act="jump" data-v="levels">不確定選哪一級？</button>` : ""}</div>
+      </div>
+    </div>
+    <div class="stage mk" role="group" aria-label="${esc(SERIES.heroLabel || "可旋轉的 300 mm 晶圓")}">
+      <div class="wbox"><canvas id="heroCanvas" tabindex="0" role="application" aria-label="300 mm 晶圓。左右方向鍵旋轉，上下方向鍵改變視角，Enter 換下一個字，空白鍵聽發音。"></canvas>
+        <svg class="wline" aria-hidden="true"><polyline id="wLine" fill="none" stroke="currentColor" stroke-width="1.5"/><circle id="wRing" r="4" fill="currentColor"/></svg></div>
+      <div class="wcard" id="wCard"><div class="in" id="wIn"></div></div>
+      <div class="stage-ctrl">
+        <label for="tSlider">氧化層厚度<input id="tSlider" type="range" min="60" max="700" step="1" value="${+SERIES.film || 430}"><output id="tOut" class="num" for="tSlider"></output></label>
+        <label for="aSlider">傾斜角度<input id="aSlider" type="range" min="20" max="70" step="1" value="50"><output id="aOut" class="num" for="aSlider"></output></label>
+        <span class="row swrow"><span class="swatch" id="swatch"></span>這顆晶粒的反射色</span>
+        <div class="push"><button class="btn" id="prevDie" type="button">上一個字</button><button class="btn" id="nextDie" type="button">下一個字</button><button class="btn" id="playBtn" type="button">暫停</button></div>
+      </div>
+    </div>
+    <p class="stage-note">每顆完整晶粒對應一個必背字，點一下就翻出來；背過的晶粒右上角有琥珀色記號。顏色由空氣／SiO₂／Si 的薄膜干涉算出，拉動厚度就會變色。為了看清楚色差，畫面把同一片晶圓的厚度差放大到約 ±15%，實際量產通常只有百分之幾以內。</p>
+  </section>
+
+  ${LEVELS.length ? `<section class="block" data-s="levels" style="scroll-margin-top:30px"><div class="sec-head"><h2>三級怎麼選</h2></div><div class="lvs">${LEVELS.map(l => `<div class="lv ${l.id === window.LEVEL ? "on" : ""}"><h3>${esc(l.name)}</h3><p>${esc(l.who)}</p><p><b>學完能：</b>${esc(l.can)}</p><p><b>選這級，如果你：</b>${esc(l.pick)}</p>${l.id === window.LEVEL ? `<span class="here">你在這一級</span>` : `<a class="btn" href="${esc(lvHref(l))}">到${esc(l.name)}</a>`}</div>`).join("")}</div></section>` : ""}
+
+  <section class="block">
+    <div class="sec-head"><h2>學習路線</h2><span class="row sm dim">全 ${UNITS.length} 集${ready ? `，${ready} 集有影片` : ""} <a href="#route">路線總覽</a>${tr ? `<a href="https://www.youtube.com/watch?v=${tr}" target="_blank" rel="noopener noreferrer">系列前導片 ↗</a>` : ""}${window.SERIES_PLAYLIST ? `<a href="${esc(safeUrl(window.SERIES_PLAYLIST))}" target="_blank" rel="noopener noreferrer">播放清單 ↗</a>` : ""}</span></div>
+    <div class="phases ${SERIES.side ? "side" : ""}">${phases}</div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><h2>一集怎麼學</h2></div>
+    <ol class="howto">
+      <li><b>先答三題</b><p>不查資料，寫下你現在的想法。</p></li>
+      <li><b>讀講義，背 12 個字</b><p>先弄懂原理，再用背誦卡記英文。</p></li>
+      <li><b>開口和動手</b><p>拆解長句、跟讀對話、聽寫填空。</p></li>
+      <li><b>隔天回來複習</b><p>系統依 1、2、4、7、15 天排好要看的卡。</p></li>
+    </ol>
+  </section>
+  ${Array.isArray(SERIES.before) && SERIES.before.length ? `<section class="block"><div class="sec-head"><h2>${esc(SERIES.beforeTitle || "開始之前")}</h2></div>
+    <div class="before">${SERIES.before.map(b => `<div><h3 style="color:var(--text)">${esc(b.h)}</h3>${b.b}</div>`).join("")}</div></section>` : ""}
+  ${labSection()}`;
+  math(app); thumbs(); try { startHero(); } catch (e) { console.warn("wafer:", e); }
+}
+const thumbs = () => $$("canvas[data-film]").forEach(drawThumb);
+
+/* ---------- 單元頁 ---------- */
+const hasEng = u => !!(u.parse.length || u.dialog.length || u.drill.length);
+function unitTabs(u) {
+  return [["sheet", "學習單"], ...(hasVideo(u) ? [["video", "影片"]] : []), ...(u.notes.length ? [["notes", "講義"]] : []), ...(labsOf(u).length ? [["lab", "互動"]] : []), ...(u.terms.length ? [["cards", "背誦卡"]] : []), ...(hasEng(u) ? [["english", "英文練功"]] : []), ["quiz", "測驗", u.quiz.length]];
+}
+const xref = (u, k) => { const l = { need: "建議先會", more: "學完再往上" }[k], a = XREF[u.id]?.[k] || []; return a.length ? `<div class="need"><span class="dim">${l}</span>${a.map(x => `<a href="${esc(ROOT + x.href)}">${esc(x.ep)} ${esc(x.title)}</a>`).join("")}</div>` : ""; };
+function viewUnit(u, tab) {
+  const s = st(u.id), p = progress(u), idx = UNITS.indexOf(u), prev = UNITS[idx - 1], next = UNITS[idx + 1];
+  const tabs = unitTabs(u), step = tabs[tabs.findIndex(t => t[0] === tab) + 1];
+  const body = { sheet: tabSheet, video: tabVideo, lab: tabLab, cards: tabCards, english: tabEnglish, notes: tabNotes, quiz: tabQuiz }[tab](u, s);
+  const voice = ["sheet", "cards", "english"].includes(tab);
+  app.innerHTML = `
+  <div class="crumb"><span class="row" style="gap:6px"><a href="#home">單元</a>/ ${ep(u)}${u.tier ? `<span class="tier">· ${esc(u.tier)}</span>` : ""}</span><span class="num lotno">${lot(u)}</span></div>
+  <div class="uhead ${tab === "sheet" ? "" : "slim"}">
+    <div><h1>${esc(u.title)}</h1><p class="hook">${esc(u.hook)}</p>${u.src ? `<div class="row" style="margin-top:10px">${srcLinks(u)}</div>` : ""}${tab === "sheet" ? xref(u, "need") : ""}</div>
+    <div class="prog">${voice ? rateCtl() : ""}<div>學習進度 <span class="num">${p.pct}%</span>${s.done ? ` · <span class="ok">已完成</span>` : ""}${pbar(p.pct)}</div></div>
+  </div>
+  ${u.disclaimer ? `<div class="card" role="note">${esc(u.disclaimer)}</div>` : ""}
+  <nav class="tabs" aria-label="單元分頁">${tabs.map(([k, l, n]) => `<a href="#${u.id}/${k}" class="${k === tab ? "on" : ""}"${k === tab ? ' aria-current="page"' : ""}>${l}${n ? `<span class="n">${n}</span>` : ""}</a>`).join("")}</nav>
+  <div class="panel" tabindex="-1">${body}</div>
+  ${u.refs.length && ["sheet", "notes"].includes(tab) ? `<details class="refs"><summary>本集參考文獻（${u.refs.length}）</summary><ol>${refList(u.refs)}</ol></details>` : ""}
+  ${step ? `<div class="nextstep"><a class="btn" href="#${u.id}/${step[0]}">下一步：${step[1]} →</a></div>` : ""}
+  ${tab === "quiz" && u.pre.length && !s.postSaved && Object.keys(s.quiz).length === u.quiz.length ? `<div class="nextstep"><a class="btn" href="#${u.id}/sheet/${!s.preSaved ? "pre" : u.practice.items.some((_, i) => s.prac[i] !== true) ? "prac" : "post"}">${s.preSaved ? "最後一步：回學習單做練習與後測" : "回學習單，先存下前測"} →</a></div>` : ""}
+  ${tab === "sheet" || tab === "quiz" ? xref(u, "more") : ""}
+  <div class="ufoot">
+    <div>${prev ? `<a class="btn" href="#${prev.id}">← ${ep(prev)}</a>` : ""}</div>
+    <button type="button" class="btn" data-act="done">${s.done ? "✓ 已完成（按一下取消）" : "標成已完成"}</button>
+    <div>${next ? `<a class="btn" href="#${next.id}">${ep(next)} →</a>` : `<a class="btn" href="#home">回首頁</a>`}</div>
+  </div>`;
+  math(app); decorateCode(app); thumbs();
+  if (tab === "video") bindPlayer(u);
+}
+
+/* 學習單 */
+const coreCard = t => `<li class="cterm"><div class="hd"><div><div class="en" lang="en">${esc(t.en || t.zh)}</div>${sym(t)}</div>${t.en ? say(t.en, "f", t.say) : ""}</div>
+    <div class="zh">${esc(t.zh)}</div><div class="d">${esc(t.d)}</div>
+    ${t.col ? `<div class="col"><span class="lb">搭配</span>${t.col.split(/\s*[;；、／]\s*/).filter(Boolean).map(c => /[a-z]/i.test(c) ? sayRow(c) : esc(c)).join("")}</div>` : ""}
+    ${t.ex ? `<div class="exs">${sayRow(t.ex)}${t.exZh ? `<div class="zh2">${esc(t.exZh)}</div>` : ""}</div>` : ""}</li>`;
+const extTerm = t => `<li>${t.en ? say(t.en, "f", t.say) : "<span></span>"}<div><span class="en" lang="en">${esc(t.en)}</span> ${sym(t)}<div>${esc(t.zh)}</div><div class="d">${esc(t.d)}</div></div></li>`;
+const src = u => hasVideo(u) ? "看完影片" : "讀完講義";
+function tabSheet(u, s) {
+  const core = u.terms.filter(t => t.core), ext = u.terms.filter(t => !t.core);
+  const pre = u.pre.map((q, i) => `<li>${q.q}${s.preSaved ? `<div class="cmp"><div><b>前測</b>${esc(s.pre[i] || "（空白）")}</div></div>` : `<textarea data-pre="${i}" aria-label="前測第 ${i + 1} 題" placeholder="先寫下你現在的想法">${esc(s.pre[i] || "")}</textarea>`}</li>`).join("");
+  const prac = u.practice.items.map((it, i) => {
+    const r = s.prac[i];
+    return `<div class="prac"><div>${i + 1}. ${it.q}</div>
+      <div class="row"><input class="inp" type="text" inputmode="decimal" aria-label="第 ${i + 1} 題答案" data-pin="${i}" value="${r === true ? esc(it.a) : ""}"><button type="button" class="btn" data-act="check" data-i="${i}">檢查</button>
+      ${it.hint ? `<button type="button" class="btn quiet" data-act="hint" data-i="${i}">提示</button>` : ""}<span class="fb ${r === true ? "ok" : r === false ? "no" : ""}" data-fb="${i}" role="status">${r === true ? "✓ 正確" : r === false ? "✗ 再想想" : ""}</span></div>
+      <div class="hint" data-hint="${i}" hidden>${it.hint}</div>
+      ${it.explain ? `<div class="why" data-ex="${i}" ${r === undefined ? "hidden" : ""}><b>解說：</b>${it.explain}</div>` : ""}</div>`;
+  }).join("");
+  let post = "";
+  if (u.pre.length) {
+    if (!s.preSaved) post = `<section data-s="post"><h2>後測：${src(u)}再答一次</h2><p class="sub">存下前測之後，這裡就會打開。</p></section>`;
+    else if (!s.postSaved) post = `<section data-s="post"><h2>後測：${src(u)}再答一次</h2><p class="sub">同樣三題。存下後會出現前後對照與參考答案。</p>
+      <ol class="qs">${u.pre.map((q, i) => `<li>${q.q}<textarea data-post="${i}" aria-label="後測第 ${i + 1} 題">${esc(s.post[i] || "")}</textarea></li>`).join("")}</ol><button type="button" class="btn primary" data-act="savePost">存下後測</button></section>`;
+    else post = `<section data-s="post"><h2>後測與參考答案</h2><p class="sub">先比較前後兩次的差異，再看參考答案。</p>
+      <ol class="qs">${u.pre.map((q, i) => `<li>${q.q}<div class="cmp"><div><b>前測</b>${esc(s.pre[i] || "（空白）")}</div><div><b>後測</b>${esc(s.post[i] || "（空白）")}</div></div><div class="ans"><b>參考答案</b>${q.a}</div></li>`).join("")}</ol><button type="button" class="btn" data-act="redoPost">重寫後測</button></section>`;
+  }
+  const jump = [[u.pre.length, "pre", "前測"], [core.length, "core", `必背 ${core.length} 字`], [ext.length, "ext", core.length ? `延伸 ${ext.length} 字` : "術語"], [u.practice.items.length, "prac", "練習"], [u.pre.length, "post", "後測"]].filter(x => x[0]);
+  return `
+  ${jump.length > 2 ? `<nav class="jump" aria-label="學習單段落">${jump.map(([, k, l]) => `<button type="button" data-act="jump" data-v="${k}">${l}</button>`).join("")}</nav>` : ""}
+  ${u.goals.length ? `<section class="goals"><h2>學完這一集，你能</h2><ul>${u.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>
+    ${u.code ? `<pre class="cy" data-raw>${esc(u.code)}</pre>` : u.formula ? `<div class="fbox">$$${u.formula}$$</div><div class="scrollhint">左右滑動看完整公式</div>` : ""}</section>` : ""}
+  ${u.pre.length ? `<section data-s="pre"><h2>前測：先答一次</h2><p class="sub">不查資料，寫下自己的答案；${src(u)}再答同樣三題。</p><ol class="qs">${pre}</ol>
+    ${s.preSaved ? `<div class="row"><span class="ok">✓ 前測已存下</span>${u.notes.length && !s.postSaved ? `<a class="btn primary" href="#${u.id}/${hasVideo(u) ? "video" : "notes"}">下一步：${hasVideo(u) ? "看影片" : "讀講義"} →</a>` : ""}</div>` : `<button type="button" class="btn primary" data-act="savePre">存下前測</button>`}</section>` : ""}
+  ${core.length ? `<section data-s="core"><h2>必背 ${core.length} 字</h2><p class="sub">按 ▶ 先聽一次，再跟著唸兩次。搭配詞和例句也能點來聽。</p><ul class="cterms" style="list-style:none;margin:0;padding:0">${core.map(coreCard).join("")}</ul></section>` : ""}
+  ${ext.length ? `<section data-s="ext"><h2>${core.length ? "延伸" : "這一集的"} ${ext.length} ${core.length ? "字" : "個詞"}</h2><p class="sub">${core.length ? "看得懂就好，行有餘力再背。" : "這些詞也做成了背誦卡。"}</p><ul class="xterms">${ext.map(extTerm).join("")}</ul></section>` : ""}
+  ${u.practice.items.length ? `<section data-s="prac"><h2>練習：動手算一次</h2><p class="sub">${u.practice.intro}</p>${prac}</section>` : ""}
+  ${post}`;
+}
+
+/* 影片 */
+function tabVideo(u) {
+  const v = vid(u), times = secTimes(u), N = u.sections.length, live = !!(v.yt || v.mp4);
+  const player = v.yt ? `<iframe id="ytFrame" src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&playsinline=1" title="${ep(u)} ${esc(u.title)}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+    : v.mp4 ? `<video id="mp4" controls preload="metadata" src="${esc(v.mp4)}"></video>`
+    : "";
+  const list = u.sections.map((sec, i) => `<li><button type="button" ${live ? "" : "disabled"} data-act="seek" data-t="${times[i]}"><span class="ts num">${fmt(times[i])}</span><span><span class="sl">${esc(u.segWord)} <span class="num">${i + 1}／${N}</span></span>${esc(sec.title)}</span></button></li>`).join("");
+  const links = [v.yt && ["watch?v=" + v.yt, "在 YouTube 開啟"], v.noVoice && ["watch?v=" + v.noVoice, "無旁白版"], v.short && ["shorts/" + v.short, "直式重點版"]].filter(Boolean).map(([h, l]) => `<a class="btn" href="https://www.youtube.com/${h}" target="_blank" rel="noopener noreferrer">${l} ↗</a>`).join("");
+  return `<div class="vgrid"><div>
+      <div class="player mk">${player}</div>
+      <div class="row" style="margin-top:14px">${links}</div>
+    </div>
+    ${N ? `<div><h2 style="font-size:24px">${esc(u.segWord)}時間軸</h2><p class="dim sm" style="margin-bottom:8px">${v.dur ? `片長 ${esc(v.dur)}，` : ""}共 ${N} 個${esc(u.segWord)}${v.times ? "" : "；時間為預估值"}</p><ul class="seclist">${list}</ul></div>` : ""}</div>`;
+}
+
+/* 互動實驗室（site_add_lab.py 寫入 labs.js） */
+const labsOf = u => (window.LABS || []).filter(L => L.unit === u.id);
+function tabLab(u) {
+  return labsOf(u).map(L => `
+  <section><div class="row spread"><h2>${esc(L.title)}</h2><a class="btn" href="${esc(L.file)}" target="_blank" rel="noopener">全螢幕開啟 ↗</a></div>
+    ${L.desc ? `<p class="sub">${esc(L.desc)}</p>` : ""}
+    <div class="lab-stage">${L.poster ? `<img src="${esc(L.poster)}" alt="" loading="lazy">` : ""}<button type="button" class="btn primary" data-lab="${esc(L.file)}" data-title="${esc(L.title)}">在這裡開始操作</button></div>
+    ${Array.isArray(L.tips) && L.tips.length ? `<ul class="dim">${L.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</section>`).join("") || `<p class="dim">這個單元還沒有互動實驗。</p>`;
+}
+function labSection() {
+  const labs = (window.LABS || []).filter(L => byId[L.unit]);
+  if (!labs.length) return "";
+  return `<section class="block"><div class="sec-head"><h2>互動實驗室</h2><span class="dim sm">自己調參數，數字都是即時算出來的</span></div>
+    <div class="labs">${labs.map(L => `<a class="labcard" href="#${L.unit}/lab">${L.poster ? `<img src="${esc(L.poster)}" alt="" loading="lazy">` : ""}<div><span class="sm dim">${ep(byId[L.unit])}</span><h3 style="font-size:16px">${esc(L.title)}</h3>${L.desc ? `<p class="dim sm">${esc(L.desc)}</p>` : ""}</div></a>`).join("")}</div></section>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-lab]"); if (!b) return;
+  if (matchMedia("(max-width: 760px)").matches) { window.open(b.dataset.lab, "_blank", "noopener"); return; }  // 手機：內嵌太擠，開全螢幕
+  const f = document.createElement("iframe");
+  f.src = b.dataset.lab; f.title = b.dataset.title || "互動實驗"; f.allow = "fullscreen"; f.allowFullscreen = true;
+  b.parentElement.replaceChildren(f);
+});
+
+/* 筆記 */
+function tabNotes(u) {
+  return `<h2 class="vh">本集講義</h2>` + (u.notes.length ? u.notes.map((n, i) => `<div class="note"><h3>${SERIES.numberNotes ? `<span class="lb num" style="display:block">小節 ${i + 1}／${u.notes.length}</span>` : ""}${esc(n.h)}</h3><div>${n.b}</div></div>`).join("") : `<p class="dim">這一集的講義還在整理。</p>`) +
+    (u.next ? `<div class="note"><h3>下一集</h3><div>${esc(u.next)}</div></div>` : "");
+}
+
+/* ---------- 背誦卡（單元與每日複習共用） ---------- */
+let fc = { id: null, i: 0, flipped: false }, rv = null;
+const deckOf = u => { const all = ALL.filter(x => x.u === u), core = all.filter(x => x.t.core); return pref.deck === "core" && core.length ? core : all; };
+function flipCard(x, flipped, tagL, tagR) {
+  const { t } = x, zhFirst = pref.dir === "zh" || !t.en;
+  const en = `<div class="big" lang="en">${esc(t.en)}</div><div class="row" style="justify-content:center">${sym(t)}${t.en ? say(t.en, "f", t.say) : ""}</div>`;
+  const ex = t.ex ? `<div class="exs">${sayRow(t.ex)}${t.exZh ? `<div class="dim sm">${esc(t.exZh)}</div>` : ""}</div>` : "";
+  const zh = `<div class="big">${esc(t.zh)}</div><div class="d">${esc(t.d)}</div>`;
+  const tags = `<span class="tag">${tagL}</span><span class="tag r">${tagR}</span>`;
+  return `<div class="flip ${flipped ? "on" : ""}" data-flip><div class="inner">
+      <div class="face front mk" ${flipped ? "inert" : ""}>${tags}${zhFirst ? zh : en}</div>
+      <div class="face back mk" ${flipped ? "" : "inert"}>${tags}${zhFirst ? en : zh}${ex}</div></div></div>`;
+}
+const boxTag = x => { const c = Q[qk(x.u, x.t)]; return c ? `第 ${c.b}／5 格，${c.due <= today() ? "今天到期" : `${c.due - today()} 天後複習`}` : "新卡"; };
+const fcBar = (x, extra = true) => `<div class="fcbar" ${extra ? "" : 'style="grid-template-columns:1fr 1fr"'}>
+    ${extra ? `<button type="button" class="btn" data-act="fcPrev" aria-label="上一張">←</button>` : ""}
+    <button type="button" class="btn" data-act="fcNo">還不熟</button><button type="button" class="btn primary" data-act="fcYes">記住了<span class="sm" style="font-weight:500">${nextDays(x)} 天後再看</span></button>
+    ${extra ? `<button type="button" class="btn" data-act="fcNext" aria-label="下一張">→</button>` : ""}</div>
+  <div style="text-align:center;margin-top:10px"><button type="button" class="btn quiet" data-act="flip">翻面</button></div>
+  <p class="keys"><kbd>空白鍵</kbd> 翻面　<kbd>P</kbd> 發音　<kbd>1</kbd> 還不熟　<kbd>2</kbd> 記住了${extra ? "　<kbd>←</kbd> <kbd>→</kbd> 換卡" : ""}</p>`;
+const dirSeg = () => seg("dir", "正面顯示", [["en", "英 → 中"], ["zh", "中 → 英"]]);
+function tabCards(u) {
+  const deck = deckOf(u); if (!deck.length) return `<p class="dim">這一集還沒有背誦卡。</p>`;
+  if (fc.id !== u.id) fc = { id: u.id, i: Math.max(0, deck.findIndex(x => !Q[qk(x.u, x.t)])), flipped: false }; // 從還沒背過的第一張接續
+  fc.i %= deck.length; const x = deck[fc.i], nCore = u.terms.filter(t => t.core).length;
+  return `<div class="fcbox"><div class="row spread">${nCore && nCore < u.terms.length ? seg("deck", "範圍", [["core", `必背 ${nCore}`], ["all", `全部 ${u.terms.length}`]]) : "<span></span>"}${dirSeg()}</div>
+    ${flipCard(x, fc.flipped, `<span class="num">${fc.i + 1}／${deck.length}</span>`, boxTag(x))}${fcBar(x)}
+    <p class="dim sm" style="text-align:center;margin-top:10px">這一組已開始背 <span class="num">${startedN(deck)}／${deck.length}</span> 張。記住的卡會在 1、2、4、7、15 天後各出現一次；忘記就回到第 1 格。</p></div>`;
+}
+function viewReview() {
+  if (!rv) { const q = dueList(); rv = { q, total: q.length, ok: 0, flipped: false }; }
+  const x = rv.q[0];
+  let body;
+  if (x) body = `<div class="row spread">${rateCtl()}${dirSeg()}</div>${flipCard(x, rv.flipped, `剩 <span class="num">${rv.q.length}</span> 張`, `${ep(x.u)}，${boxTag(x)}`)}${fcBar(x, false)}`;
+  else {
+    const soon = Object.values(Q).map(c => c.due).filter(d => d > today()).sort((a, b) => a - b), n = soon.filter(d => d === soon[0]).length, fresh = UNITS.find(u => ALL.some(y => y.u === u && y.t.core && !Q[qk(y.u, y.t)]));
+    body = `<div class="card mk" style="margin-top:14px"><h2>${rv.total ? `今天的 ${rv.total} 張複習完了` : "今天沒有到期的卡"}</h2>
+      <p class="sub">${soon.length ? `下一次是 ${soon[0] - today()} 天後，有 ${n} 張。` : "背誦卡按過「記住了」之後，就會依間隔排進每日複習。"}</p>
+      ${fresh ? `<a class="btn primary" href="#${fresh.id}/cards">背 ${ep(fresh)} 的新字</a>` : `<a class="btn primary" href="#home">回首頁</a>`}</div>`;
+  }
+  app.innerHTML = `<div class="crumb"><span class="row" style="gap:6px"><a href="#home">首頁</a>/ 每日複習</span></div><div class="sec-head"><h1>每日複習</h1></div><div class="fcbox">${body}</div>`;
+  math(app);
+}
+const curCard = () => cur.view === "review" ? rv && rv.q[0] : cur.tab === "cards" ? deckOf(byId[cur.unit])[fc.i] : null;
+const flipState = () => cur.view === "review" ? rv : fc;
+function doFlip() {
+  const f = flipState(), el = $("[data-flip]", app); if (!el || !f) return;
+  f.flipped = !f.flipped; el.classList.toggle("on", f.flipped);
+  $(".front", el).inert = f.flipped; $(".back", el).inert = !f.flipped; tellCard();
+}
+/* 報讀軟體：翻面或換卡後唸出目前這一面 */
+const tellCard = () => { const f = $(".face:not([inert])", app); $("#live").textContent = f ? $$(".big,.d", f).map(x => x.textContent).join("，") : ""; };
+function cardStep(d) { const n = deckOf(byId[cur.unit]).length; fc.i = (fc.i + d + n) % n; fc.flipped = false; }
+function cardGrade(ok, focusSel) {
+  const x = curCard(); if (!x) return; grade(x, ok); TTS.stop();
+  if (cur.view === "review") { rv.q.shift(); if (!ok) rv.q.push(x); else rv.ok++; rv.flipped = false; viewReview(); focusAfter(rv.q.length ? focusSel : "h2"); }
+  else { cardStep(1); rerender(focusSel); if (!fc.i) toast("這一組都看過一輪了。到期的卡會出現在首頁的「開始複習」。"); }
+  tellCard();
+}
+
+/* ---------- 英文練功 ---------- */
+const ROLE = { subject: "主詞", verb: "動詞", object: "受詞", modifier: "修飾語", connector: "連接詞" };
+const engParts = u => [["parse", "句子拆解", u.parse.length], ["dialog", "對話跟讀", u.dialog.length], ["drill", "填空聽寫", u.drill.length]].filter(p => p[2]);
+function tabEnglish(u, s) {
+  const parts = engParts(u), k = parts.some(p => p[0] === cur.sub) ? cur.sub : parts[0][0];
+  return `<div class="eng-top"><div class="seg full" role="group" aria-label="練習類型">${parts.map(([p, l]) => `<button type="button" data-act="sub" data-v="${p}" aria-pressed="${p === k}">${l}</button>`).join("")}</div></div>` +
+    { parse: engParse, dialog: engDialog, drill: engDrill }[k](u, s);
+}
+function engParse(u) {
+  return `<section><h2>句子拆解</h2><p class="sub">先找到主詞和動詞，其他都是補充。點任何一塊看中文。</p>${u.parse.map((p, i) => `
+    <div class="parse" data-pi="${i}"><div class="row spread"><span class="dim">${esc(p.src || "")}</span><div class="row"><button type="button" class="btn" data-act="pAll" aria-pressed="false">全部中文</button><button type="button" class="btn" data-act="pStep">逐塊唸</button>${say(p.en)}</div></div>
+    <div class="chunks">${p.chunks.map(c => `<button type="button" class="chunk r-${ROLE[c.role] ? c.role : "modifier"}" data-act="chunk" aria-expanded="false"><span class="e" lang="en">${esc(c.en)}</span>${c.zh ? `<span class="z" hidden>${esc(c.zh)}</span>` : ""}<span class="ro">${ROLE[c.role] || ""}</span></button>`).join("")}</div>
+    <details class="refs"><summary>整句中譯${p.tip ? "與讀法" : ""}</summary><p>${esc(p.zh || "")}</p>${p.tip ? `<p class="dim">${esc(p.tip)}</p>` : ""}</details></div>`).join("")}</section>`;
+}
+const dlgView = { en: false, zh: false, gap: false };
+function engDialog(u) {
+  const me = pref.role;
+  return `<section><h2>對話跟讀</h2><p class="sub">${esc(SERIES.cast || "Leo 是資深製程整合工程師，Mia 是準備進外商的新人。")}選一個角色，播放時輪到你就會留時間讓你開口。</p>
+    <div class="row">${seg("role", "我練誰的台詞", [["all", "兩人都聽"], ["Mia", "我練 Mia"], ["Leo", "我練 Leo"]])}
+      <button type="button" class="tog" data-act="mask" data-v="en" aria-pressed="${dlgView.en}">遮住英文</button><button type="button" class="tog" data-act="mask" data-v="zh" aria-pressed="${dlgView.zh}">遮住中文</button>
+      <button type="button" class="tog" data-act="mask" data-v="gap" aria-pressed="${dlgView.gap}">每句後停頓跟讀</button>
+      <button type="button" class="btn primary" data-act="dlgPlay" id="dlgPlay">播放對話</button></div>
+    <ol class="dlg ${dlgView.en ? "hide-en" : ""} ${dlgView.zh ? "hide-zh" : ""}">${u.dialog.map((d, i) => `<li class="${esc(d.who)} ${d.who === me ? "mine" : ""}" data-di="${i}"><span class="who" lang="en">${esc(d.who)}</span>
+      <div><p class="den" lang="en"><span>${esc(d.en)}</span></p><p class="dzh"><span>${esc(d.zh)}</span></p></div>
+      <div class="acts"><button type="button" class="btn quiet pk" data-act="peek">看</button>${say(d.en, d.who === "Leo" ? "m" : "f")}</div><span class="bar"></span></li>`).join("")}</ol></section>`;
+}
+/* 整段播放：練某個角色時，對方的台詞用唸的，你的台詞留一段時間（依字數）讓你開口 */
+const DLG = (() => {
+  let run = 0;
+  const ui = on => { const b = $("#dlgPlay"); if (b) { b.textContent = on ? "停止" : "播放對話"; b.classList.toggle("float", on); } if (!on) $$(".dlg li.cur").forEach(l => l.classList.remove("cur")); };
+  const stop = () => { if (run) { run = 0; TTS.stop(); $$(".dlg .bar").forEach(b => b.getAnimations().forEach(a => a.cancel())); ui(false); } };
+  async function wait(li, text, my) {
+    const ms = Math.max(1800, text.split(/\s+/).length * 430 / (+pref.rate || 1)); const bar = $(".bar", li);
+    bar.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: ms, easing: "linear" });
+    await new Promise(r => setTimeout(r, ms)); return my === run;
+  }
+  async function play(u) {
+    if (run) return stop();
+    TTS.stop(); const my = run = Date.now(); ui(true);
+    for (let i = 0; i < u.dialog.length; i++) {
+      const d = u.dialog[i], li = $(`.dlg li[data-di="${i}"]`); if (!li || my !== run) return;
+      $$(".dlg li.cur").forEach(l => l.classList.remove("cur")); li.classList.add("cur"); li.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+      if (d.who === pref.role) { if (!await wait(li, d.en, my)) return; continue; }
+      const ok = await TTS.speak(d.en, { v: d.who === "Leo" ? "m" : "f", el: $(".say", li) });
+      if (my !== run) return; if (!ok) return stop();
+      if (dlgView.gap && pref.role === "all" && !await wait(li, d.en, my)) return;
+    }
+    run = 0; ui(false);
+  }
+  return { play, stop };
+})();
+/* 聽寫批改：大小寫、標點、連字號、多餘空白都不計 */
+const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[-‐–—\/]/g, " ").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+const same = (v, a) => { const n = norm(v); return !!n && a.some(x => norm(x) === n || norm(x).replace(/ /g, "") === n.replace(/ /g, "")); };
+function engDrill(u, s) {
+  const right = u.drill.filter((_, i) => s.drill[i] === true).length;
+  return `<section><h2>填空聽寫</h2><p class="sub">按 ▶ 聽整句，把缺的字打進去，再按 Enter。大小寫和標點不計。</p>
+    <div class="row spread" style="margin-bottom:12px"><span id="drillScore" role="status">答對 <span class="num">${right}／${u.drill.length}</span></span><button type="button" class="btn quiet" data-act="drReset">重做一次</button></div>
+    <ol class="drill">${u.drill.map((d, i) => { const ok = s.drill[i] === true, [a, ...b] = d.s.split(/_{2,}/), w = Math.max(...d.a.map(x => x.length)) + 3;
+      return `<li data-dr="${i}" class="${ok ? "right" : ""}">${say(d.s.replace(/_{2,}/g, () => d.a[0]))}<div class="bd">
+        <div><div class="s" lang="en">${esc(a)}<span class="nb"><input class="inp" style="width:${Math.max(7, w)}ch" type="text" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="第 ${i + 1} 題填空" data-drin="${i}" value="${ok ? esc(d.a[0]) : ""}">${esc(b.join("____").match(/^[^\sa-z]*/i)[0])}</span>${esc(b.join("____").replace(/^[^\sa-z]*/i, ""))}</div>
+        <div class="zh">${esc(d.zh || "")}</div></div>
+        <div class="row"><button type="button" class="btn" data-act="drCheck">批改</button>${d.hint ? `<button type="button" class="btn quiet" data-act="drHint">提示</button>` : ""}<button type="button" class="btn quiet" data-act="drShow">看答案</button><span class="fb ${ok ? "ok" : ""}" role="status">${ok ? "✓ 正確" : ""}</span></div>
+        ${d.hint ? `<div class="hint" hidden>${esc(d.hint)}</div>` : ""}</div></li>`; }).join("")}</ol></section>`;
+}
+function drillCheck(li, u, s, viaKey) {
+  const i = +li.dataset.dr, d = u.drill[i], inp = $("input", li), fb = $(".fb", li);
+  if (!inp.value.trim()) { fb.className = "fb no"; fb.textContent = "先聽一次，再把字打進去"; return; }
+  if (li.dataset.shown && same(inp.value, d.a)) { fb.className = "fb"; fb.textContent = "看過答案，清掉重打一次才計分"; return; }
+  const ok = same(inp.value, d.a); if (ok || s.drill[i] !== true) s.drill[i] = ok; save();
+  li.className = ok ? "right" : "wrong"; fb.className = "fb " + (ok ? "ok" : "no"); fb.textContent = ok ? "✓ 正確" : "✗ 再聽一次";
+  $("#drillScore .num").textContent = `${u.drill.filter((_, j) => s.drill[j] === true).length}／${u.drill.length}`;
+  if (ok && viaKey) { const nx = $(`[data-dr="${i + 1}"]`, app); if (nx) { $("input", nx).focus(); const b = $(".say", nx); TTS.speak(b.dataset.say, { el: b }); } }
+}
+
+/* ---------- 測驗 ---------- */
+function tabQuiz(u, s) {
+  if (!u.quiz.length) return `<p class="dim">這一集的測驗還在準備。</p>`;
+  const answered = Object.keys(s.quiz).length, correct = u.quiz.filter((q, i) => s.quiz[i] === q.a).length, AZ = j => String.fromCharCode(65 + j);
+  const head = answered === u.quiz.length
+    ? `<div class="row spread"><div><span class="score">${correct}／${u.quiz.length}</span> <span class="dim">最佳紀錄 ${s.quizBest ?? correct}／${u.quiz.length}</span></div><button type="button" class="btn" data-act="quizReset">重做一次</button></div>`
+    : `<span class="dim">已作答 <span class="num">${answered}／${u.quiz.length}</span></span>`;
+  return `<div style="margin-bottom:14px">${head}</div>` + u.quiz.map((q, i) => {
+    const a = s.quiz[i], done = a !== undefined;
+    return `<div class="qitem" data-qi="${i}"><div class="qq">${i + 1}. ${q.q}</div><div class="opts">${q.o.map((o, j) => `<button type="button" class="opt ${done ? (j === q.a ? "right" : j === a ? "wrong" : "") : ""}" ${done ? "disabled" : ""} data-act="ans" data-q="${i}" data-o="${j}">${AZ(j)}. ${o}</button>`).join("")}</div>${done ? `<div class="why" tabindex="-1" role="status">${a === q.a ? `<span class="ok">✓ 答對了。</span>` : `<span style="color:var(--warn)">✗ 正確答案是 ${AZ(q.a)}。</span>`}${q.w}</div>` : ""}</div>`;
+  }).join("") + (answered === u.quiz.length ? `<div style="border-top:1px solid var(--line);padding-top:18px">${head}</div>` : "");
+}
+
+/* ---------- 學習路線 ---------- */
+function viewRoute() {
+  const ready = UNITS.filter(hasVideo).length;
+  app.innerHTML = `
+  <div class="crumb"><span class="row" style="gap:6px"><a href="#home">首頁</a>/ 學習路線</span></div>
+  <div class="sec-head"><h1>學習路線</h1><span class="dim sm">全 ${UNITS.length} 集，${SERIES.phases.length} 個階段${ready ? `，${ready} 集有影片` : ""}</span></div>
+  <p class="dim" style="max-width:40em;margin-bottom:30px">${esc(SERIES.routeIntro || "")}</p>
+  ${SERIES.phases.map(ph => { const us = UNITS.filter(u => u.phase === ph.id); return us.length ? `<div class="phase p${phaseIx(ph.id)}"><div class="phase-head"><h2>${esc(ph.name)}</h2><span class="rng num">${esc(ph.range)}</span><p>${esc(ph.desc)}</p></div>
+    <ol class="rlist">${us.map(u => { return `<li class="rrow"><span class="no num">${ep(u)}</span><div><a href="#${u.id}">${esc(u.title)}</a><div class="dim">${esc(u.hook)}</div></div>
+      <div class="side"><span>${metaL(u)}，${metaR(u)}</span>${pbar(progress(u).pct)}</div></li>`; }).join("")}</ol></div>` : ""; }).join("")}`;
+}
+
+/* ---------- 術語表 ---------- */
+let gf = { q: "", ph: "", core: false };
+function viewGlossary() {
+  const map = new Map();
+  ALL.forEach(({ u, t }) => { const k = String(t.en || t.zh).toLowerCase(), r = map.get(k); if (r) { if (!r.eps.includes(u)) r.eps.push(u); r.core ||= !!t.core; } else map.set(k, { ...t, core: !!t.core, eps: [u] }); });
+  const rows = [...map.values()];
+  app.innerHTML = `
+  <div class="crumb"><span class="row" style="gap:6px"><a href="#home">首頁</a>/ 術語表</span></div>
+  <div class="sec-head"><h1>術語表</h1>${rateCtl()}</div>
+  <div class="filters"><input class="inp" id="gq" type="search" placeholder="搜尋英文、中文或解釋" value="${esc(gf.q)}" aria-label="搜尋術語">
+    <select class="inp" id="gph" aria-label="依階段篩選"><option value="">全部階段</option>${SERIES.phases.map(p => `<option value="${esc(p.id)}" ${String(p.id) === gf.ph ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select>
+    ${hasCore ? `<button type="button" class="tog" id="gcore" aria-pressed="${gf.core}">只看必背字</button>` : ""}</div>
+  <div class="row spread" style="margin-bottom:8px"><span id="gcount" role="status"></span><div class="row exp"><span class="dim sm">匯出目前的清單</span><button type="button" class="btn" id="gcsv">CSV（試算表）</button><button type="button" class="btn" id="ganki">TSV（Anki）</button></div></div>
+  <table class="gl words"><thead><tr><th><span class="vh">發音</span></th><th>英文</th><th>中文</th><th>意思與搭配</th><th>出處</th></tr></thead>
+  <tbody>${rows.map(t => `<tr><td class="g-say">${t.en ? say(t.en, "f", t.say) : ""}</td><td><span class="en" lang="en">${esc(t.en)}</span>${t.core ? ` <span class="core-m">必背</span>` : ""}${t.c || t.m ? (t.m && !t.c && isIPA(t.m) ? sym(t) : `<div>${sym(t)}</div>`) : ""}</td><td class="z">${esc(t.zh)}</td><td class="d">${esc(t.d)}${t.col ? `<div lang="en">${esc(t.col)}</div>` : ""}</td><td class="ep">${t.eps.map(u => `<a href="#${u.id}">${ep(u)}</a>`).join("")}</td></tr>`).join("")}</tbody></table>
+  <p id="gnone" class="dim" hidden style="padding:30px 0">沒有符合的詞。換個關鍵字，或清除階段與必背字的篩選。</p>`;
+  math(app);
+  const trs = $$("tbody tr", app), flat = s => s.toLowerCase().replace(/[-‐‑–\/\s]+/g, " "), hay = rows.map(t => flat([t.zh, t.en, t.d, t.col, t.c].join(" "))); let shown = rows;
+  const filt = () => {
+    const q = flat(gf.q).trim(); shown = [];
+    rows.forEach((t, i) => { const ok = (!q || hay[i].includes(q)) && (!gf.ph || t.eps.some(u => String(u.phase) === gf.ph)) && (!gf.core || t.core); trs[i].hidden = !ok; if (ok) shown.push(t); });
+    $("#gcount").innerHTML = `<span class="num">${shown.length}</span> 個詞${shown.length < rows.length ? `<span class="dim">，全部 ${rows.length} 個</span>` : ""}`;
+    $("#gnone").hidden = shown.length > 0; $("#gcsv").disabled = $("#ganki").disabled = !shown.length;
+  };
+  $("#gq").addEventListener("input", e => { gf.q = e.target.value; filt(); });
+  $("#gph").addEventListener("change", e => { gf.ph = e.target.value; filt(); });
+  $("#gcore")?.addEventListener("click", e => { gf.core = !gf.core; e.currentTarget.setAttribute("aria-pressed", gf.core); filt(); });
+  const cols = t => [t.en, t.c || t.m, t.zh, t.d, t.col, t.ex, t.exZh, t.eps.map(u => ep(u)).join(" "), t.core ? "必背" : "延伸"].map(x => String(x ?? ""));
+  $("#gcsv").addEventListener("click", () => { // 開頭加 UTF-8 BOM，Excel 開啟中文才不會變亂碼
+    const q = x => `"${(/^[=+\-@\t\r]/.test(x) ? "'" + x : x).replace(/"/g, '""')}"`; // = + - @ 開頭加單引號，避免被試算表當公式執行
+    dl(`semiconductor-english${FN}.csv`, "text/csv;charset=utf-8", "\ufeff" + [["英文", "音標", "中文", "意思", "常用搭配", "例句", "例句中譯", "集數", "類別"], ...shown.map(cols)].map(r => r.map(q).join(",")).join("\r\n") + "\r\n");
+  });
+  $("#ganki").addEventListener("click", () => { // Anki：第 1 欄英文、第 9 欄標籤
+    const c = x => x.replace(/[\t\r\n]+/g, " ");
+    dl(`semiconductor-english${FN}-anki.txt`, "text/tab-separated-values;charset=utf-8", "#separator:tab\n#html:false\n#columns:English\tIPA\tChinese\tMeaning\tCollocation\tExample\tExampleZh\tUnit\tTags\n#tags column:9\n" + shown.map(t => { const r = cols(t).map(c); r[8] = [t.core ? "core" : "extended", ...t.eps.map(u => ep(u))].join(" "); return r.join("\t"); }).join("\n") + "\n");
+  });
+  filt();
+}
+const FN = window.LEVEL && window.LEVEL !== "basic" ? "-" + window.LEVEL : ""; // 三級匯出檔名分開
+function dl(name, type, text) {
+  const a = document.createElement("a"), url = URL.createObjectURL(new Blob([text], { type }));
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+/* ---------- 我的學習 ---------- */
+function viewMe() {
+  const done = UNITS.filter(u => st(u.id).done).length, avg = Math.round(UNITS.reduce((a, u) => a + progress(u).pct, 0) / (UNITS.length || 1)), due = dueList().length;
+  const ck = b => b ? `<span class="ok">✓</span>` : `<span class="dim">—</span>`, bx = [1, 2, 3, 4, 5].map(b => Object.values(Q).filter(c => c.b === b).length);
+  app.innerHTML = `
+  <div class="crumb"><span class="row" style="gap:6px"><a href="#home">首頁</a>/ 我的學習</span></div>
+  <div class="sec-head"><h1>我的學習</h1></div>
+  <dl class="kv"><div><dt>整體進度</dt><dd>${avg}%</dd></div><div><dt>已完成單元</dt><dd>${done}／${UNITS.length}</dd></div><div><dt>已開始背的必背字</dt><dd>${startedN(CORE)}／${CORE.length}</dd></div><div><dt>今天要複習</dt><dd>${due} 張</dd></div></dl>
+  ${due ? `<p style="margin-bottom:24px"><a class="btn primary" href="#review">開始複習</a></p>` : ""}
+  <h2 style="font-size:24px">間隔複習的五格</h2><p class="dim">答對往右一格，忘記回到第 1 格。走到第 5 格，每 15 天看一次就好。</p>
+  <div class="boxes">${bx.map((n, i) => `<div><b>${n}</b>第 ${i + 1} 格<br>${IV[i]} 天</div>`).join("")}</div>
+  <h2 style="font-size:24px">各集進度</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="各集進度表"><table class="gl prog-t"><thead><tr><th>單元</th><th>前測</th><th>練習</th><th>聽寫</th><th>測驗</th><th>後測</th><th>完成</th></tr></thead><tbody>
+  ${UNITS.map(u => { const s = st(u.id), p = progress(u).parts;
+    return `<tr><td><a href="#${u.id}">${ep(u)}</a> <span class="nl">${esc(u.title)}</span></td><td>${ck(p[0])}</td><td>${ck(u.practice.items.length && p[1])}</td><td class="num">${u.drill.length ? `${u.drill.filter((_, i) => s.drill[i] === true).length}／${u.drill.length}` : "—"}</td><td class="num">${u.quiz.length && p[2] ? `${u.quiz.filter((q, i) => s.quiz[i] === q.a).length}／${u.quiz.length}` : "—"}</td><td>${ck(p[3])}</td><td>${ck(p[4])}</td></tr>`; }).join("")}
+  </tbody></table></div>
+  <p class="dim" style="margin:16px 0;max-width:42em">三級的進度分開記錄，這裡是「${esc(LEVELS.find(l => l.id === window.LEVEL)?.name || SERIES.short)}」。進度只存在這台裝置的瀏覽器裡；換裝置或清除網站資料就會重來。iPhone 的 Safari 可能清掉一週以上沒開過的網站資料，背到第 4、5 格之前請先下載備份。</p>
+  <div class="row"><button type="button" class="btn" data-act="backup">下載進度備份</button><button type="button" class="btn" data-act="restore">從備份還原</button><input id="restore" type="file" accept=".json,application/json" hidden aria-label="選擇備份檔">
+  <button type="button" class="btn quiet" data-act="resetAll">清除全部進度</button></div>`;
+  $("#restore").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return; let d = null;
+    try { d = f.size < 5e6 ? JSON.parse(await f.text()) : null; } catch (_) {}
+    const other = isObj(d) && d.key !== KEY && LEVELS.find(l => l.key === d.key); if (other) return toast(`這是「${other.name}」的備份，請到「${other.name}」的「我的學習」還原。目前的進度沒有變動。`);
+    if (!isObj(d) || d.key !== KEY || !isObj(d.progress) || !isObj(d.srs)) return toast("這不是本站的進度備份檔，目前的進度沒有變動。");
+    if (!confirm("還原後，這台裝置目前的進度會換成備份檔的內容。確定要還原嗎？")) return;
+    pullS(); pullQ(); const oldS = S, oldQ = Q; S = cleanS(d.progress); Q = cleanQ(d.srs);
+    const ok = save() && saveQ(); if (!ok) { S = oldS; Q = oldQ; save(); saveQ(); } // 進度與複習排程要嘛都換，要嘛都不換
+    viewMe(); focusAfter("h1"); toast(ok ? "進度已還原。" : "儲存空間不足，沒有還原，目前的進度沒有變動。請先清出瀏覽器的儲存空間，或離開無痕模式再試一次。");
+  });
+}
+
+/* ---------- 播放器 ---------- */
+function bindPlayer(u) {
+  const el = $("#mp4"); if (!el) return; const times = secTimes(u);
+  el.addEventListener("timeupdate", () => { let k = 0; times.forEach((t, i) => { if (el.currentTime >= t) k = i; }); $$(".seclist li").forEach((li, i) => li.classList.toggle("cur", i === k)); });
+}
+function seek(u, t) {
+  const v = vid(u);
+  if (v.yt) $("#ytFrame").src = `https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&playsinline=1&autoplay=1&start=${Math.floor(t)}`;
+  else if (v.mp4) { const el = $("#mp4"); el.currentTime = t; el.play().catch(() => {}); }
+  $(".player").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "nearest" });
+}
+
+/* ---------- 路由 ---------- */
+/* 捲動位置記在每一筆瀏覽紀錄裡：點連結從頂端開始，按上一頁回到原來的位置 */
+try { history.scrollRestoration = "manual"; } catch (e) {}
+let yT = 0;
+const keepY = () => { clearTimeout(yT); yT = 0; try { history.replaceState({ y: Math.round(scrollY) }, ""); } catch (e) {} };
+window.addEventListener("scroll", () => { if (!yT) yT = setTimeout(keepY, 400); }, { passive: true });
+document.addEventListener("click", e => { if (e.target.closest("a[href^='#']")) keepY(); }, true);
+const toTabs = () => { const t = $(".tabs", app); if (t) window.scrollTo(0, Math.min(scrollY, t.getBoundingClientRect().top + scrollY - 72)); };
+let cur = { view: "", unit: null, tab: "", sub: "" };
+function route() {
+  const [a, b, c] = (location.hash.replace(/^#/, "") || "home").split("/"), firstLoad = !cur.view, backY = history.state?.y;
+  clearTimeout(yT); yT = 0;
+  DLG.stop(); TTS.stop(); if (heroStop) heroStop(); if (a !== "review") rv = null;
+  const nav = byId[a] ? "home" : a;
+  $$("#nav a").forEach(n => { const on = n.dataset.nav === nav; n.classList.toggle("on", on); on ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"); });
+  if (byId[a]) {
+    const u = byId[a], tab = unitTabs(u).some(t => t[0] === b) ? b : "sheet", sameU = cur.unit === a;
+    S._last = { id: a, tab }; save();
+    cur = { view: "unit", unit: a, tab, sub: c || (sameU ? cur.sub : "") };
+    viewUnit(u, tab); document.title = `${ep(u)} ${u.title}｜${SERIES.short}`;
+    if (backY !== undefined) window.scrollTo(0, backY); else if (tab === "sheet" && /^(pre|prac|post)$/.test(c) && $(`[data-s="${c}"]`, app)) { $(`[data-s="${c}"]`, app).scrollIntoView(); if (!firstLoad) focusAfter(`[data-s="${c}"] h2`); return; } else if (sameU) toTabs(); else window.scrollTo(0, 0);
+    if (!firstLoad) focusAfter(sameU ? ".panel" : "h1");
+    return;
+  }
+  const V = { __proto__: null, route: [viewRoute, "學習路線"], glossary: [viewGlossary, "術語表"], me: [viewMe, "我的學習"], review: [viewReview, "每日複習"] }[a];
+  cur = { view: V ? a : "home", unit: null, tab: "", sub: "" };
+  (V ? V[0] : viewHome)(); document.title = V ? `${V[1]}｜${SERIES.short}` : SERIES.title; window.scrollTo(0, backY || 0);
+  if (!firstLoad) focusAfter("h1");
+}
+/* 整頁重繪後把焦點移到指定元素，避免焦點掉回 body */
+function focusAfter(sel) {
+  const t = $(sel, app) || app;
+  if (!t.hasAttribute("tabindex") && !/^(A|BUTTON|INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) t.setAttribute("tabindex", "-1");
+  t.focus({ preventScroll: true });
+}
+const rerender = sel => { const y = scrollY; cur.view === "review" ? viewReview() : cur.view === "glossary" ? viewGlossary() : viewUnit(byId[cur.unit], cur.tab); window.scrollTo(0, y); if (sel) focusAfter(sel); };
+
+/* 學生的數值寫法：10^4、10⁴、1×10^4、1e4、1/4、17:00、10,000、全形數字、後面帶單位，都看得懂 */
+function toNum(s) {
+  const t = String(s).replace(/[⁻⁰¹²³⁴-⁹]+/g, x => "^" + [...x].map(c => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).map(k => k ? k - 1 : "-").join("")).normalize("NFKC").replace(/[−–—]/g, "-").replace(/[,\s]/g, "")
+    .replace(/[x×*·]10\^?\(?([-+]?\d+)\)?/i, "e$1").replace(/(^|[^\d.])10\^\(?([-+]?\d+)\)?/, "$11e$2")
+    .replace(/(^|\D)(\d{1,2})[:點時]([0-5]\d|半)(?!\d)(?::00)?/, (_, a, h, m) => a + (+h + (m === "半" ? .5 : m / 60))).replace(/(\d):(?=[\d.])/, "$1/"); // 17:30 是 17.5 點；60:1 是比例
+  const m = t.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?(?:\/(\d+\.?\d*|\.\d+))?/i);
+  return m ? parseFloat(m[0]) / (m[1] ? +m[1] : 1) : NaN;
+}
+/* 日期題（題目資料有 month）：23、23日、3/23、3月23日、2027-03-23、March 23 都看得懂，傳回「日」；月份不對傳回 0，看不懂傳回 NaN */
+const MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+function toDay(s, month) {
+  let mo = null;
+  const n = (String(s).normalize("NFKC").toLowerCase().replace(/[a-z]{3,}/g, w => { const i = MON.indexOf(w.slice(0, 3)); return i < 0 ? " " : ` ${i + 1}月 `; })
+    .replace(/(^|\D)20\d\d(?!\d)/, "$1 ").replace(/(\d+)\s*月/, (_, x) => { mo = +x; return " "; }).match(/\d+/g) || []).map(Number);
+  if (mo === null && n.length === 2) mo = n[0] > 12 ? n.pop() : n.shift();
+  return n.length !== 1 ? NaN : mo === null || mo === month ? n[0] : 0;
+}
+
+/* ---------- 操作 ---------- */
+app.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el) { if (e.target.closest("[data-flip]") && !e.target.closest("button,a")) doFlip(); return; }
+  const act = el.dataset.act, u = byId[cur.unit], s = u ? st(u.id) : null, li = el.closest("li");
+  switch (act) {
+    case "pref": {
+      const k = el.dataset.k; pref[k] = el.dataset.v; DLG.stop(); TTS.stop();
+      if (k === "rate") { $$(`[data-k="rate"]`, app).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === pref.rate)); break; }
+      if (k === "deck") fc.id = null; if (k === "dir" || k === "deck") flipState().flipped = false;
+      rerender(`[data-k="${k}"][data-v="${el.dataset.v}"]`); break;
+    }
+    case "savePre": case "savePost": {
+      pullS(); const k = act === "savePre" ? "pre" : "post", now = st(u.id); // 先拿最新的進度：同一張學習單可能也開在別的分頁
+      const v = u.pre.map((_, i) => { const t = $(`[data-${k}="${i}"]`, app); return String((t && t.value !== t.defaultValue ? t.value : now[k][i]) ?? "").trim(); }); // 這個分頁改過的題目用畫面上的字，其他用存好的草稿
+      if (k === "pre" && v.every(x => !x) && !confirm("三題都是空白，確定要存下前測嗎？")) return;
+      now[k] = v; now[k + "Saved"] = true; save(); rerender(".panel"); break;
+    }
+    case "redoPost": s.postSaved = false; save(); rerender("[data-post]"); break;
+    case "check": {
+      const i = +el.dataset.i, it = u.practice.items[i], raw = $(`[data-pin="${i}"]`, app).value, v = it.month ? toDay(raw, it.month) : toNum(raw), fb = $(`[data-fb="${i}"]`, app);
+      if (!isFinite(v)) { fb.className = "fb no"; fb.textContent = it.month ? "請輸入日期" : "請輸入數字"; return; }
+      const hit = x => Math.abs(x - it.a) <= it.tol + 1e-9, ok = hit(v) || !!it.scale && hit(v / it.scale); s.prac[i] = ok; save(); // scale：題目指定單位（例如 10¹⁹）時，寫完整數值也算對
+      fb.className = "fb " + (ok ? "ok" : "no"); fb.textContent = ok ? "✓ 正確" : it.explain ? "✗ 再想想，看下面的解說" : "✗ 再想想，可以看提示";
+      const ex = $(`[data-ex="${i}"]`, app); if (ex) { ex.hidden = false; math(ex); } break;
+    }
+    case "hint": { const h = $(`[data-hint="${el.dataset.i}"]`, app); h.hidden = !h.hidden; break; }
+    case "jump": { const t = $(`[data-s="${el.dataset.v}"]`, app); t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); const f = $("h2", t); f.tabIndex = -1; f.focus({ preventScroll: true }); break; }
+    case "done": s.done = !s.done; save(); rerender('[data-act="done"]'); break;
+    case "seek": seek(u, +el.dataset.t); break;
+    case "flip": doFlip(); break;
+    case "fcPrev": cardStep(-1); rerender(e.detail ? ".panel" : '[data-act="fcPrev"]'); tellCard(); break; // 用滑鼠或手指點的，焦點不留在按鈕上，空白鍵才會是翻面
+    case "fcNext": cardStep(1); rerender(e.detail ? ".panel" : '[data-act="fcNext"]'); tellCard(); break;
+    case "fcYes": cardGrade(true, e.detail || bySpace ? ".panel" : '[data-act="fcYes"]'); break; // 用空白鍵按的也一樣，連按兩次才不會連評兩張
+    case "fcNo": cardGrade(false, e.detail || bySpace ? ".panel" : '[data-act="fcNo"]'); break;
+    case "sub": cur.sub = el.dataset.v; history.replaceState(history.state, "", `#${u.id}/english/${cur.sub}`); DLG.stop(); TTS.stop(); rerender(`[data-act="sub"][data-v="${cur.sub}"]`); break;
+    case "chunk": { const z = $(".z", el); if (z) { z.hidden = !z.hidden; el.setAttribute("aria-expanded", !z.hidden); } break; }
+    case "pAll": { const box = el.closest(".parse"), on = el.getAttribute("aria-pressed") !== "true"; el.setAttribute("aria-pressed", on); el.textContent = on ? "收起中文" : "全部中文"; $$(".chunk", box).forEach(c => { const z = $(".z", c); if (z) z.hidden = !on; c.setAttribute("aria-expanded", on); }); break; }
+    case "pStep": (async () => { for (const c of $$(".chunk", el.closest(".parse"))) { if (!await TTS.speak($(".e", c).textContent, { el: c })) return; await new Promise(r => setTimeout(r, 350)); if (!document.body.contains(c)) return; } })(); break;
+    case "mask": { const k = el.dataset.v; dlgView[k] = !dlgView[k]; el.setAttribute("aria-pressed", dlgView[k]); if (k !== "gap") { $(".dlg", app).classList.toggle("hide-" + k, dlgView[k]); $$(".dlg .peek", app).forEach(x => x.classList.remove("peek")); } break; }
+    case "peek": li.classList.toggle("peek"); el.textContent = li.classList.contains("peek") ? "遮" : "看"; break;
+    case "dlgPlay": DLG.play(u); break;
+    case "drCheck": drillCheck(li, u, s); break;
+    case "drHint": { const h = $(".hint", li); h.hidden = !h.hidden; break; }
+    case "drShow": li.dataset.shown = "1"; $("input", li).value = u.drill[+li.dataset.dr].a[0]; { const fb = $(".fb", li); fb.className = "fb"; fb.textContent = "先記住，再清掉重打一次"; } break;
+    case "drReset": s.drill = {}; save(); rerender("[data-drin]"); break;
+    case "ans":
+      s.quiz[+el.dataset.q] = +el.dataset.o; save();
+      { const now = st(u.id); if (Object.keys(now.quiz).length === u.quiz.length) { now.quizBest = Math.max(now.quizBest ?? 0, u.quiz.filter((q, i) => now.quiz[i] === q.a).length); save(); } } // 先合併別的分頁的作答，再算最佳紀錄
+      rerender(`.qitem[data-qi="${+el.dataset.q}"] .why`); if (Object.keys(st(u.id).quiz).length === u.quiz.length) $$(".score", app).pop().scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" }); break; // 答完就看得到分數
+    case "quizReset": s.quiz = {}; save(); rerender(".opt"); toTabs(); break;
+    case "backup": dl(`semiconductor-english${FN}-${new Date().toLocaleDateString("sv-SE")}.json`, "application/json", JSON.stringify({ key: KEY, progress: S, srs: Q })); break;
+    case "restore": $("#restore").click(); break;
+    case "resetAll": if (confirm(`確定要清除「${LEVELS.find(l => l.id === window.LEVEL)?.name || SERIES.short}」${UNITS.length} 集的學習進度與複習排程嗎？其他級別不受影響。這個動作無法復原。`)) { pullS(); pullQ(); S = {}; Q = {}; save(); saveQ(); viewMe(); focusAfter("h1"); } break;
+  }
+});
+let bySpace = false; // 最近一次按鍵是不是空白鍵；瀏覽器把空白鍵與 Enter 都轉成同樣的 click
+document.addEventListener("keydown", e => {
+  bySpace = e.key === " ";
+  if (e.key === "Enter" && !e.isComposing) {
+    if (e.target.matches("[data-pin]")) return $(`[data-act="check"][data-i="${e.target.dataset.pin}"]`, app).click();
+    if (e.target.matches("[data-drin]")) return drillCheck(e.target.closest("li"), byId[cur.unit], st(cur.unit), true);
+  }
+  // 背誦卡快速鍵；正在輸入、或焦點在按鈕上按空白鍵時不攔截
+  if (!curCard() || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target.matches("input,textarea,select")) return;
+  const onBtn = e.target.closest("button,a,summary");
+  if (e.key === " " && !onBtn) { e.preventDefault(); doFlip(); }
+  else if (e.key === "1") cardGrade(false, ".panel");
+  else if (e.key === "2") cardGrade(true, ".panel");
+  else if (e.key.toLowerCase() === "p") { const t = curCard().t; if (t.en) TTS.speak(t.say || t.en, { el: $(".face:not([inert]) .say", app) }); }
+  else if (cur.tab === "cards" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { cardStep(e.key === "ArrowLeft" ? -1 : 1); rerender(".panel"); tellCard(); }
+});
+app.addEventListener("input", e => { // 草稿即時保存
+  const u = byId[cur.unit]; if (!u) return; const s = st(u.id);
+  if (e.target.dataset.drin !== undefined && !e.target.value) delete e.target.closest("li").dataset.shown;
+  if (e.target.dataset.pre !== undefined) { s.pre[+e.target.dataset.pre] = e.target.value; save(); }
+  if (e.target.dataset.post !== undefined) { s.post[+e.target.dataset.post] = e.target.value; save(); }
+});
+$("[data-skip]").addEventListener("click", e => { e.preventDefault(); focusAfter("h1"); });
+
+window.addEventListener("hashchange", route);
+/* 其他分頁改了進度、或分頁開著過夜：重新載入狀態，並更新會顯示進度的畫面（不動正在輸入的學習單與聽寫） */
+let stale = false, dayOpen = today();
+function refresh() {
+  stale = false; dayOpen = today(); const y = scrollY, d = document.activeElement?.dataset || {}, a = d.act;
+  if (cur.view === "review") { if (rv?.q.length) return; rv = null; viewReview(); }
+  else if (cur.view === "home") viewHome(); else if (cur.view === "me") viewMe();
+  else if (cur.view === "unit" && ["cards", "quiz"].includes(cur.tab)) viewUnit(byId[cur.unit], cur.tab); else return;
+  window.scrollTo(0, y); if (!a) return;
+  const sel = ["act", "q", "o", "k", "v", "i"].filter(k => d[k] !== undefined).map(k => `[data-${k}="${CSS.escape(d[k])}"]`).join(""), t = $(sel, app); // 找回同一顆按鈕，不是同類的第一顆
+  focusAfter(t && !t.disabled ? sel : d.q !== undefined ? `.qitem[data-qi="${d.q}"] .why` : ".panel"); // 這一題已在別的分頁作答：移到解說
+}
+window.addEventListener("storage", e => {
+  if (e.key !== null && e.key !== KEY && e.key !== QKEY) return;
+  pullS(); pullQ();
+  if (document.hidden || cur.view === "home") stale = true; else refresh();
+});
+const onShow = () => { if (!document.hidden && (stale || dayOpen !== today())) refresh(); };
+document.addEventListener("visibilitychange", onShow); window.addEventListener("pageshow", onShow);
+window.addEventListener("pagehide", () => TTS.stop());
+route(); // 主程式在 body 尾端，DOM 已就緒；不等 KaTeX
+window.addEventListener("load", katexDone);
+})();
+</script>
+</body>
+</html>
