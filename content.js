@@ -302,14 +302,14 @@ window.UNITS = [
   tags: "載子、遷移率、漂移、擴散、空乏區、偏壓、漏電、崩潰、二極體",
   status: "planned", estDur: "約 9 分鐘", segWord: "小節",
   sections: [
-    { t: 0, title: "情境考題：Why is the leakage so high?" },
-    { t: 45, title: "載子跑多快：carrier、mobility" },
-    { t: 110, title: "被推著走與自己散開：drift、diffusion" },
-    { t: 180, title: "接起來的瞬間：junction、depletion region、built-in potential" },
-    { t: 265, title: "開門與關門：forward bias、reverse bias、diode" },
-    { t: 345, title: "關不緊與撐不住：leakage、breakdown" },
-    { t: 415, title: "讀懂真英文：一句二極體規格" },
-    { t: 475, title: "回想測驗與重聽" }
+    { t: 12, title: "情境考題" },
+    { t: 44, title: "載子跑多快" },
+    { t: 92, title: "自己散開與被推著走" },
+    { t: 147, title: "接起來的瞬間" },
+    { t: 246, title: "開門與關門" },
+    { t: 324, title: "關不緊與撐不住" },
+    { t: 407, title: "讀懂真英文" },
+    { t: 469, title: "回想測驗與重聽" }
   ],
   formula: R`V_{bi}=\frac{kT}{q}\ln\frac{N_A N_D}{n_i^2},\qquad W=\sqrt{\frac{2\varepsilon_s}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)(V_{bi}-V)},\qquad I=I_0\left(e^{qV/kT}-1\right)`,
   pre: [
@@ -390,7 +390,7 @@ window.UNITS = [
     ]
   },
   notes: [
-    { h: "單行道怎麼蓋：一推一拉，剛好打平", b: "<p>把 p 型和 n 型相接，n 側的電子往 p 側擴散，p 側的電洞往 n 側擴散，相遇後複合消失。接面兩側只剩不能動的離子：n 側帶正、p 側帶負，形成一道電場。</p><p>這道電場產生的漂移，方向和擴散相反。當兩者打平，空乏區就不再變寬，兩側的電位差就是 <b>built-in potential</b>。</p>" },
+    { h: "單行道怎麼蓋：一推一拉，剛好打平", b: "<p>實際做法不是把兩塊材料黏起來，而是在同一片晶圓裡做出相鄰的 p 型與 n 型兩區。兩區一相接，n 側的電子往 p 側擴散，p 側的電洞往 n 側擴散，相遇後複合消失。接面兩側只剩不能動的離子：n 側帶正、p 側帶負，形成一道電場。</p><p>這道電場產生的漂移，方向和擴散相反。當兩者打平，空乏區就不再變寬，兩側的電位差就是 <b>built-in potential</b>。</p>" },
     { h: "把空乏區想成一道斜坡", b: "<p><b>forward bias</b> 把斜坡壓低，載子容易翻過去，電流以指數增加：理想二極體每多約 60 mV，電流變 10 倍。</p><p><b>reverse bias</b> 把斜坡墊高，多數載子翻不過去，只剩少數載子順坡滑下，電流很小。同時空乏區變寬：以練習題的條件，5 V 逆向偏壓會讓寬度從 0.33 µm 變成 0.91 µm。</p><p>漏電對溫度很敏感：經驗法則是每升高約 10 °C 就加倍，實際依元件約落在 8–11 °C，所以規格書常會另外列出高溫時的漏電上限。</p>" },
     { h: "空乏區往淡的那一側長", b: "<p>兩側的離子電荷必須相等：$N_A x_p=N_D x_n$。練習題中 n 側摻得淡 10 倍，所以空乏區有 0.30 µm 在 n 側，只有 0.03 µm 在 p 側。</p><p>設計高耐壓元件時，工程師會特地留一段輕摻雜區，讓空乏區有空間展開，把峰值電場壓低。</p>" },
     { h: "drift 與 diffusion：兩個字決定你聽不聽得懂", b: "<p><b>drift</b> 是被電場推著走，像河水帶著樹葉；大小看 mobility 和電場。<b>diffusion</b> 是自己散開，像香水味飄滿房間；大小看濃度梯度。</p><p>純矽在 300 K 的電子遷移率約 1400 cm²/V·s，電洞約 450 cm²/V·s。摻雜越重，雜質散射越多，遷移率會下降。</p>" },
