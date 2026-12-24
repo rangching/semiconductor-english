@@ -821,14 +821,14 @@ window.UNITS = [
   tags: "微影、光阻、光罩、曝光、顯影、數值孔徑、解析度、EUV、疊對、關鍵尺寸",
   status: "planned", estDur: "約 9 分鐘", segWord: "小節",
   sections: [
-    { t: 0, title: "情境考題：Overlay is out of spec" },
-    { t: 45, title: "像沖洗照片一樣：lithography、photoresist、mask" },
-    { t: 120, title: "照光，再洗掉：exposure、develop" },
-    { t: 190, title: "筆尖有多細：wavelength、numerical aperture、resolution" },
-    { t: 280, title: "換一種光：EUV" },
-    { t: 345, title: "一層一層對準：alignment、overlay、critical dimension" },
-    { t: 420, title: "讀懂真英文：一句曝光機規格" },
-    { t: 480, title: "回想測驗與重聽" }
+    { t: 12, title: "情境考題" },
+    { t: 43, title: "像沖洗照片一樣" },
+    { t: 107, title: "照光，再洗掉" },
+    { t: 170, title: "筆尖有多細" },
+    { t: 262, title: "換一種光" },
+    { t: 322, title: "一層一層對準" },
+    { t: 409, title: "讀懂真英文" },
+    { t: 469, title: "回想測驗與重聽" }
   ],
   formula: R`\mathrm{CD}=k_1\,\frac{\lambda}{\mathrm{NA}}`,
   pre: [
