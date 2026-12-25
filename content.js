@@ -44,12 +44,12 @@ window.UNITS = [
   tags: "矽、晶圓、晶粒、良率、晶圓代工、封測、供應鏈",
   status: "planned", estDur: "約 9 分鐘", segWord: "小節",
   sections: [
-    { t: 0, title: "面試第一題" },
-    { t: 45, title: "從沙粒到矽晶錠：silicon、ingot" },
-    { t: 106, title: "晶圓、晶粒與良率：wafer、die、yield" },
-    { t: 196, title: "晶粒怎麼變成晶片：chip、package" },
-    { t: 245, title: "誰設計，誰製造：fabless、foundry、IDM、OSAT" },
-    { t: 322, title: "一顆晶片的世界地圖：supply chain" },
+    { t: 12, title: "面試第一題" },
+    { t: 45, title: "從沙粒到矽晶錠" },
+    { t: 106, title: "晶圓、晶粒與良率" },
+    { t: 196, title: "晶粒怎麼變成晶片" },
+    { t: 245, title: "誰設計，誰製造" },
+    { t: 322, title: "一顆晶片的世界地圖" },
     { t: 372, title: "讀懂一句職缺英文" },
     { t: 432, title: "看圖說英文，再考一次" }
   ],
@@ -174,7 +174,7 @@ window.UNITS = [
   status: "planned", estDur: "約 9 分鐘", segWord: "小節",
   sections: [
     { t: 12, title: "情境考題" },
-    { t: 52, title: "三種材料，差在哪裡？" },
+    { t: 53, title: "三種材料，差在哪裡？" },
     { t: 120, title: "兩層樓的停車場" },
     { t: 187, title: "跳上去的與留下的空位" },
     { t: 257, title: "不到百萬分之一的改變" },
@@ -305,11 +305,11 @@ window.UNITS = [
     { t: 12, title: "情境考題" },
     { t: 44, title: "載子跑多快" },
     { t: 92, title: "自己散開與被推著走" },
-    { t: 147, title: "接起來的瞬間" },
-    { t: 246, title: "開門與關門" },
+    { t: 148, title: "接起來的瞬間" },
+    { t: 247, title: "開門與關門" },
     { t: 324, title: "關不緊與撐不住" },
     { t: 407, title: "讀懂真英文" },
-    { t: 469, title: "回想測驗與重聽" }
+    { t: 470, title: "回想測驗與重聽" }
   ],
   formula: R`V_{bi}=\frac{kT}{q}\ln\frac{N_A N_D}{n_i^2},\qquad W=\sqrt{\frac{2\varepsilon_s}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)(V_{bi}-V)},\qquad I=I_0\left(e^{qV/kT}-1\right)`,
   pre: [
@@ -429,14 +429,14 @@ window.UNITS = [
   tags: "閘極、源極、汲極、通道、臨界電壓、反轉層、飽和、次臨界擺幅、開關",
   status: "planned", estDur: "約 9 分鐘", segWord: "小節",
   sections: [
-    { t: 0, title: "情境考題：Tell me how a MOSFET works." },
-    { t: 45, title: "水龍頭的構造：source、drain、gate、gate oxide" },
-    { t: 120, title: "電場吸出一條河：inversion、channel" },
-    { t: 195, title: "轉到多少才出水：threshold voltage、switch" },
-    { t: 265, title: "開到最大也有上限：on-state current、saturation" },
-    { t: 340, title: "關不緊的水龍頭：off-state current、subthreshold swing" },
-    { t: 415, title: "讀懂真英文：一句失效會議紀錄" },
-    { t: 475, title: "回想測驗與重聽" }
+    { t: 12, title: "情境考題" },
+    { t: 56, title: "水龍頭的構造" },
+    { t: 129, title: "電場吸出一條河" },
+    { t: 197, title: "轉到多少才出水" },
+    { t: 265, title: "開到最大也有上限" },
+    { t: 338, title: "關不緊的水龍頭" },
+    { t: 410, title: "讀懂真英文" },
+    { t: 478, title: "回想測驗與重聽" }
   ],
   formula: R`I_{D,\mathrm{sat}}=\frac{1}{2}\,\mu_n C_{ox}\frac{W}{L}\,(V_{GS}-V_T)^2,\qquad SS=\ln(10)\,\frac{kT}{q}\left(1+\frac{C_d}{C_{ox}}\right)`,
   pre: [
@@ -455,7 +455,7 @@ window.UNITS = [
     { en: "on-state current", m: "/ˈɑːn steɪt ˌkɝːənt/", zh: "導通電流", d: "電晶體完全打開時的汲極電流，記作 I_on。", col: "increase the on-state current", ex: "A higher on-state current charges the next stage faster.", exZh: "導通電流越高，下一級充電就越快。", core: true },
     { en: "off-state current", m: "/ˈɔːf steɪt ˌkɝːənt/", zh: "關閉電流", d: "閘極電壓為零時仍流過的汲極電流，記作 I_off。", col: "a low off-state current", ex: "Mobile chips need a very low off-state current to save battery.", exZh: "行動裝置晶片需要很低的關閉電流來省電。", core: true },
     { en: "saturation", m: "/ˌsætʃəˈreɪʃən/", zh: "飽和（區）", d: "汲極電壓夠大後，電流幾乎不再隨它增加。", col: "in saturation／saturation current", ex: "In saturation, the drain current barely changes with drain voltage.", exZh: "在飽和區，汲極電流幾乎不隨汲極電壓改變。", core: true },
-    { en: "subthreshold swing", m: "/sʌbˈθrɛʃhoʊld swɪŋ/", zh: "次臨界擺幅", d: "汲極電流變 10 倍所需的閘極電壓，單位 mV/dec。", col: "a steep subthreshold swing／SS", ex: "A smaller subthreshold swing means the transistor turns off more sharply.", exZh: "次臨界擺幅越小，電晶體關得越乾脆。", core: true },
+    { en: "subthreshold swing", m: "/sʌbˈθrɛʃhoʊld ˌswɪŋ/", zh: "次臨界擺幅", d: "汲極電流變 10 倍所需的閘極電壓，單位 mV/dec。", col: "a steep subthreshold swing／SS", ex: "A smaller subthreshold swing means the transistor turns off more sharply.", exZh: "次臨界擺幅越小，電晶體關得越乾脆。", core: true },
     { en: "switch", m: "/swɪtʃ/", zh: "開關", d: "在導通與關閉兩種狀態間切換的元件。", col: "switch on／switch off／switching speed", ex: "In digital circuits, we use each transistor as a switch.", exZh: "在數位電路中，我們把每個電晶體當成開關。", core: true },
     { en: "body", m: "/ˈbɑːdi/", zh: "基體", d: "通道下方的半導體本體，NMOS 用 p 型。", col: "body bias／body contact", ex: "The body is usually tied to the source in simple circuits.", exZh: "在簡單電路裡，基體通常和源極接在一起。" },
     { en: "NMOS", m: "/ˈɛn mɔːs/", zh: "N 型金氧半電晶體", d: "以電子形成通道、閘極加正電壓導通的 MOSFET。", col: "an NMOS transistor", ex: "An NMOS transistor turns on when the gate voltage is high.", exZh: "閘極電壓為高電位時，NMOS 電晶體導通。" },
@@ -561,14 +561,14 @@ window.UNITS = [
   tags: "微縮、短通道效應、FinFET、奈米片、GAA、SRAM、DRAM、NAND",
   status: "planned", estDur: "約 9 分鐘", segWord: "小節",
   sections: [
-    { t: 0, title: "情境考題：Why gate-all-around?" },
-    { t: 45, title: "越做越小，名字卻不是尺寸：scaling、node" },
-    { t: 115, title: "閘極管不住通道了：short-channel effect" },
-    { t: 185, title: "把通道立起來，再整圈包住：FinFET、nanosheet、gate-all-around" },
-    { t: 270, title: "六個電晶體互相拉住一個位元：SRAM、bit cell" },
-    { t: 335, title: "水桶與陷阱：DRAM、capacitor、NAND flash、charge trap" },
-    { t: 415, title: "讀懂真英文：一句先進製程職缺" },
-    { t: 475, title: "回想測驗與重聽" }
+    { t: 12, title: "情境考題" },
+    { t: 45, title: "越做越小，名字卻不是尺寸" },
+    { t: 96, title: "閘極管不住通道了" },
+    { t: 143, title: "把通道立起來，再整圈包住" },
+    { t: 238, title: "六個電晶體互相拉住一個位元" },
+    { t: 300, title: "水桶與陷阱" },
+    { t: 400, title: "讀懂真英文" },
+    { t: 469, title: "回想測驗與重聽" }
   ],
   formula: R`\lambda=\sqrt{\frac{\varepsilon_{\mathrm{Si}}}{N\,\varepsilon_{\mathrm{ox}}}\;t_{\mathrm{Si}}\,t_{\mathrm{ox}}}`,
   pre: [
@@ -652,7 +652,7 @@ window.UNITS = [
     ]
   },
   notes: [
-    { h: "node 是名字，不是尺寸", b: "<p>1990 年代中期以前，節點數字大致等於閘極長度；之後兩者就分開了。IEEE Spectrum 整理過實例：130 nm 世代的閘極長度約 70 nm，比名字小；2011 年 Intel 22 nm 世代的 FinFET 閘極長度約 26 nm，比名字大。</p><p>所以「3 nm」是一個<b>世代名稱</b>，不能拿來跨公司比較大小。英文可以這樣說：<i>The node name is a label for a technology generation, not a physical dimension.</i></p>" },
+    { h: "node 是名字，不是尺寸", b: "<p>1990 年代中期以前，節點數字大致等於閘極長度；之後兩者就分開了。IEEE Spectrum 整理過實例：130 nm 世代的閘極長度約 70 nm，比名字小；2011 年 Intel 22 nm 世代的 FinFET 閘極長度約 26 nm，比名字大。IRDS 2022 路線圖的「3 nm」世代，閘極長度約 16 nm（高效能）到 18 nm（高密度）；這是路線圖的數值，不是某一家公司的量測。</p><p>所以「3 nm」是一個<b>世代名稱</b>，不能拿來跨公司比較大小。英文可以這樣說：<i>The node name is a label for a technology generation, not a physical dimension.</i></p>" },
     { h: "閘極像用手握水管", b: R`<p>平面電晶體像用一根手指從上面壓水管，壓不緊，水從底下漏過去；FinFET 像用三根手指夾住；GAA 像整隻手握住，最容易關緊。</p><p>公式裡的自然長度 $\lambda$ 描述汲極電場能滲進通道多遠，越小越耐得住微縮；$N$ 是等效閘極數。用 $t_{\mathrm{Si}}=6$ nm、$t_{\mathrm{ox}}=1$ nm 的矽與二氧化矽估算，$N=1$、3、4 時 $\lambda$ 約為 4.24、2.45、2.12 nm。這是方便比較的簡化模型，省略了修正項（<a href="https://briefs.techconnect.org/wp-content/volumes/Nanotech2008v1/pdf/1118.pdf" target="_blank" rel="noopener">完整式與等效閘極數</a>），實際設計要靠三維模擬。</p>` },
     { h: "三種記憶體，三種留住位元的方法", b: "<table><tr><th>種類</th><th>一個位元怎麼存</th><th>斷電後</th><th>常見位置</th></tr><tr><td>SRAM</td><td>6 個電晶體：4 個組成兩個交叉耦合反相器，2 個負責存取</td><td>消失</td><td>處理器快取</td></tr><tr><td>DRAM</td><td>1 個電晶體＋1 個電容（1T1C）</td><td>消失</td><td>主記憶體</td></tr><tr><td>NAND flash</td><td>電荷被關在電晶體閘極堆疊的絕緣層之間，改變臨界電壓</td><td>保留</td><td>固態硬碟、手機儲存</td></tr></table><p>NAND 的一個單元還可以存超過一個位元：把臨界電壓分成更多階即可，例如 TLC 是三個位元、八個階。</p>" },
     { h: "常見誤解：static 不代表斷電還在", b: "<p>SRAM 的 static 指的是「通電時不需要刷新」，不是「永久保存」。拔掉電源，SRAM 和 DRAM 的資料都會消失，兩者都是 volatile memory。</p><p>DRAM 的 dynamic 則是指電荷一直在漏，每一列都要在 64 毫秒內刷新一次；高溫時會要求更頻繁。而且讀取會破壞原本的電荷，讀完必須寫回去。</p>" },
@@ -673,6 +673,7 @@ window.UNITS = [
   next: "這麼小的結構，一顆灰塵就能毀掉。下一集換上無塵衣，走進晶圓廠，看空氣要乾淨到什麼程度，再學會 cleanroom、FOUP 和 lot。",
   refs: [
     { t: "IEEE Spectrum: A Better Way to Measure Progress in Semiconductors（節點名稱與實際尺寸）", url: "https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors" },
+    { t: "IRDS 2022 More Moore（表 MM-7：「3 nm」世代的閘極長度）", url: "https://irds.ieee.org/images/files/pdf/2022/2022IRDS_MM.pdf" },
     { t: "Samsung Newsroom: Samsung Begins Chip Production Using 3nm Process Technology With GAA Architecture（2022-06-30，奈米片 GAA 開始初期生產）", url: "https://news.samsung.com/global/samsung-begins-chip-production-using-3nm-process-technology-with-gaa-architecture" },
     { t: "Wikipedia: Dynamic random-access memory（1T1C、64 ms 刷新、破壞性讀取）", url: "https://en.wikipedia.org/wiki/Dynamic_random-access_memory" },
     { t: "Wikipedia: Charge trap flash（氮化矽儲存層與浮動閘極的比較）", url: "https://en.wikipedia.org/wiki/Charge_trap_flash" }
@@ -691,14 +692,14 @@ window.UNITS = [
   tags: "無塵室、微粒、汙染、無塵衣、晶圓傳送盒、配方、批次、拋光、磊晶",
   status: "planned", estDur: "約 9 分鐘", segWord: "小節",
   sections: [
-    { t: 0, title: "情境考題：Gown up and bring the lot" },
-    { t: 45, title: "空氣裡有幾顆灰塵：cleanroom、particle" },
-    { t: 120, title: "人是最大的髒汙來源：contamination、gowning" },
-    { t: 185, title: "晶圓搭天車：FOUP、load port" },
-    { t: 255, title: "機台照食譜做菜：recipe、lot、batch" },
-    { t: 325, title: "磨成鏡面，再長一層晶體：polishing、epitaxy、defect" },
-    { t: 405, title: "讀懂真英文：一句無塵室 SOP" },
-    { t: 470, title: "回想測驗與重聽" }
+    { t: 12, title: "情境考題" },
+    { t: 42, title: "空氣裡有幾顆灰塵" },
+    { t: 133, title: "人是最大的髒汙來源" },
+    { t: 199, title: "晶圓搭天車" },
+    { t: 268, title: "機台照食譜做菜" },
+    { t: 341, title: "磨成鏡面，再長一層晶體" },
+    { t: 415, title: "讀懂真英文" },
+    { t: 477, title: "回想測驗與重聽" }
   ],
   formula: R`C_N=10^{N}\left(\frac{0.1\ \mu\mathrm{m}}{D}\right)^{2.08}\quad[\text{particles}/\mathrm{m}^3,\ \text{size}\ge D]`,
   pre: [
@@ -775,14 +776,14 @@ window.UNITS = [
   practice: {
     intro: "你跟著主管巡線，要用 ISO 14644-1 的數字說明無塵室有多乾淨，並估算一批貨的產出。濃度單位都是「顆／立方公尺」，粒徑寫的是「大於等於」。",
     items: [
-      { q: "粒徑 0.5 µm 以上，ISO 7 的上限是 352,000 顆/m³，ISO 3 的上限是 35 顆/m³。ISO 7 是 ISO 3 的幾倍？", a: 10057, tol: 60, hint: "兩個上限直接相除。", explain: R`$352000/35\approx10057$，約一萬倍，也就是同樣看 0.5 µm 以上的粒子，ISO 7 一般手術室和 ISO 3 晶圓廠區域的差距。如果拿 ISO 5 的超潔淨手術室（3,520 顆/m³）來比，就只有約 100 倍。` },
+      { q: "粒徑 0.5 µm 以上，ISO 7 的上限是 352,000 顆/m³，ISO 3 的上限是 35 顆/m³。ISO 7 是 ISO 3 的幾倍？", a: 10057, tol: 60, hint: "兩個上限直接相除。", explain: R`$352000/35\approx10057$，約一萬倍，也就是同樣看 0.5 µm 以上的粒子，ISO 7 一般手術室和晶圓身邊 ISO 3 空氣的差距。如果拿 ISO 5 的超潔淨手術室（3,520 顆/m³）來比，就只有約 100 倍。` },
       { q: R`用 $C_N=10^N(0.1/D)^{2.08}$，估算 ISO 5 對粒徑 0.3 µm 以上的上限（顆/m³）。`, a: 10176, tol: 60, hint: "N＝5、D＝0.3。先算 0.1 除以 0.3，再取 2.08 次方。", explain: R`$10^5\times(1/3)^{2.08}\approx10176$，標準表取三位有效數字，列為 10,200。` },
       { q: "一座爐管一個 batch 可放 4 個 lot，每個 lot 25 片，一次要 5 小時。平均每小時處理幾片晶圓？", a: 20, tol: 0.1, hint: "先算一個 batch 有幾片，再除以時間。", explain: R`$4\times25=100$ 片，$100/5=20$ 片。這個數字的英文是 throughput，單位寫 wafers per hour（wph）。` },
       { q: "一片 300 mm 晶圓扣掉最外圈 3 mm 的邊緣排除區，檢測到 34 個缺陷。缺陷密度約多少個/cm²？", a: 0.05, tol: 0.002, hint: "有效半徑是 150 − 3 ＝ 147 mm，也就是 14.7 cm。", explain: R`面積 $\pi\times14.7^2=678.9\ \mathrm{cm^2}$，$34/678.9=0.050$ 個/cm²。` }
     ]
   },
   notes: [
-    { h: "「乾淨一萬倍」要看跟誰比、比多大的粒子", b: "<p>先固定粒徑，再比上限。以下都是 ISO 14644-1 對 <b>0.5 µm 以上</b>粒子的上限（顆/m³）：</p><table><tr><th>環境</th><th>等級</th><th>上限</th></tr><tr><td>典型都市室外空氣</td><td>約 ISO 9</td><td>35,200,000</td></tr><tr><td>一般手術室</td><td>ISO 7</td><td>352,000</td></tr><tr><td>超潔淨手術室、常見的無塵室</td><td>ISO 5</td><td>3,520</td></tr><tr><td>高等級晶圓廠區域</td><td>ISO 3</td><td>35</td></tr></table><p>所以 ISO 3 比 ISO 7 手術室乾淨約一萬倍，比 ISO 5 手術室只乾淨約一百倍。常聽到的「一萬倍」還有另一個版本：ISO 5 無塵室對室外空氣，也是一萬倍。手術室等級引用荷蘭 2022 年的指引，各國規定不同。</p>" },
+    { h: "「乾淨一萬倍」要看跟誰比、比多大的粒子", b: "<p>先固定粒徑，再比上限。以下都是 ISO 14644-1 對 <b>0.5 µm 以上</b>粒子的上限（顆/m³）：</p><table><tr><th>環境</th><th>等級</th><th>上限</th></tr><tr><td>典型都市室外空氣</td><td>約 ISO 9</td><td>35,200,000</td></tr><tr><td>一般手術室</td><td>ISO 7</td><td>352,000</td></tr><tr><td>超潔淨手術室、常見的無塵室</td><td>ISO 5</td><td>3,520</td></tr><tr><td>晶圓傳送盒與機台微環境</td><td>ISO 3 或更好</td><td>35</td></tr></table><p>所以 ISO 3 比 ISO 7 手術室乾淨約一萬倍，比 ISO 5 手術室只乾淨約一百倍。常聽到的「一萬倍」還有另一個版本：ISO 5 無塵室對室外空氣，也是一萬倍。手術室等級引用荷蘭 2022 年的指引，各國規定不同。</p>" },
     { h: "ISO 數字越小越乾淨", b: "<p>最嚴格的 ISO 1，每立方公尺最多 10 顆 <b>0.1 µm 以上</b>的粒子。等級每加 1，同粒徑的上限就變成 10 倍。0.1 µm 有多小？頭髮直徑以 70 µm 計，是它的 700 倍。</p><p>報等級時一定要附粒徑，也要說明是空房、設備靜止，還是有人作業時量的。英文會寫 <i>as-built</i>、<i>at-rest</i>、<i>operational</i>。</p>" },
     { h: "不必整間都一樣乾淨", b: "<p>300 mm 晶圓廠把最乾淨的空氣留給晶圓：晶圓平常待在密封的 FOUP 裡，到了機台，門在 load port 上打開，直接進入機台的 minienvironment。晶圓幾乎不接觸走道上的空氣。</p><p>比喻：不用把整條街消毒，只要讓病人坐在密閉的救護車裡，直接開進醫院。</p>" },
     { h: "lot 和 batch 差在哪", b: "<p><b>lot</b> 是管理單位：同一個批號、同一套履歷。<b>batch</b> 是加工單位：同一時間在同一個腔體或槽裡處理。</p><ul><li>爐管：4 個 lot 併成 1 個 batch。</li><li>單片式機台：1 個 lot 的 25 片一片一片做，稱為 <b>single-wafer tool</b>，沒有 batch。</li></ul><p>中文都叫「批」，交班時用英文反而更清楚：<i>Lot 12 is in the second batch.</i></p>" },
@@ -951,14 +952,14 @@ window.UNITS = [
   tags: "沉積、薄膜、CVD、PVD、ALD、電漿、蝕刻、選擇比、非等向性、深寬比",
   status: "planned", estDur: "約 9 分鐘", segWord: "小節",
   sections: [
-    { t: 0, title: "情境考題：What selectivity do you need?" },
-    { t: 45, title: "先加一層：deposition、thin film、CVD、PVD" },
-    { t: 125, title: "一次只長一點點：ALD" },
-    { t: 200, title: "帶電的氣體來幫忙：plasma、chamber" },
-    { t: 270, title: "挖得直、只挖該挖的：etch、anisotropic、selectivity" },
-    { t: 350, title: "又深又均勻：aspect ratio、uniformity" },
-    { t: 420, title: "讀懂真英文：一句蝕刻機台處置規範" },
-    { t: 480, title: "回想測驗與重聽" }
+    { t: 12, title: "情境考題" },
+    { t: 50, title: "加法：先長一層膜" },
+    { t: 126, title: "一次只長一點點" },
+    { t: 198, title: "看不見的氣體亮了" },
+    { t: 254, title: "減法：挖得直，留得住" },
+    { t: 347, title: "又深又均勻" },
+    { t: 411, title: "讀懂真英文" },
+    { t: 459, title: "回想測驗與重聽" }
   ],
   formula: R`A=1-\frac{r_{\mathrm{lateral}}}{r_{\mathrm{vertical}}},\qquad S=\frac{r_{\mathrm{target}}}{r_{\mathrm{mask}}}`,
   pre: [
@@ -1048,11 +1049,11 @@ window.UNITS = [
   notes: [
     { h: "三種長膜法：噴漆、結霜、排磁磚", b: "<table><tr><th>方法</th><th>怎麼長</th><th>比喻</th><th>強項與弱點</th></tr><tr><td>PVD</td><td>把靶材的原子打出來，飛到晶圓上</td><td>噴漆</td><td>適合金屬；深孔內壁鍍不均</td></tr><tr><td>CVD</td><td>氣體在表面起化學反應</td><td>玻璃上結霜</td><td>速度快、材料多；極深的孔仍會不均</td></tr><tr><td>ALD</td><td>兩種氣體輪流進來，每次只反應到表面滿為止</td><td>一次貼一層磁磚</td><td>厚度準、保形；速度慢</td></tr></table>" },
     { h: "ALD 為什麼能控制到 0.1 奈米", b: "<p>一個循環有四步：<b>dose A → purge → dose B → purge</b>。A 只會黏在表面空著的位置，位置滿了就停，這叫 <b>self-limiting</b>。多通幾秒也不會變厚，所以膜厚只看循環數。</p><p>以氧化鋁為例，每循環約 0.11 nm（1.1 埃）。想要 5 nm，做 46 個循環就到了。常見誤解是「一個循環剛好一層原子」，實際上通常不到一層。</p>" },
-    { h: "電漿蝕刻：化學負責溶，離子負責指方向", b: "<p>電漿裡有兩種主角。<b>自由基</b>不帶電，四處亂飛，負責化學反應，天生是等向性的。<b>離子</b>帶電，被電場加速後垂直往下撞，讓底部反應得更快。</p><p>同時，側壁會蓋上一層薄薄的保護膜，離子撞不到側壁，保護膜就留著。底部快、側壁慢，挖出來就直。比喻：化學是水，離子是往下沖的水柱，側壁貼了防水膠帶。</p>" },
+    { h: "電漿蝕刻：化學負責溶，離子負責指方向", b: "<p>電漿裡有兩種主角。<b>自由基</b>不帶電，四處亂飛，負責化學反應，天生是等向性的。<b>離子</b>帶電，被電場加速後垂直往下撞，讓底部反應得更快。</p><p>同時，側壁會蓋上一層薄薄的保護膜，離子撞不到側壁，保護膜就留著。底部快、側壁慢，挖出來就直。比喻：化學是水，離子是往下沖的水柱，側壁貼了防水膠帶。水柱只有方向像：真正的反應靠自由基，離子是幫底部加速。</p>" },
     { h: "蝕刻四個成績單數字", b: R`<ul><li><b>etch rate</b>：每分鐘挖幾奈米，決定產能。</li><li><b>selectivity</b>：$S=r_{\mathrm{target}}/r_{\mathrm{mask}}$，決定遮罩撐不撐得住。</li><li><b>anisotropy</b>：$A=1-r_{\mathrm{lateral}}/r_{\mathrm{vertical}}$，決定側壁直不直。</li><li><b>uniformity</b>：常用 $\dfrac{\max-\min}{\max+\min}$，越小越好。例如最快 103、最慢 97 nm/min，就是 3%。</li></ul><p>四個數字常互相拉扯：離子能量開大，側壁更直，但遮罩也掉得更快。</p>` },
     { h: "深寬比：3D NAND 的挑戰", b: "<p>3D NAND 要在堆疊上百層的薄膜中一次挖到底。128 層產品的孔約 100 nm 寬、5 到 6 µm 深，深寬比約 50 到 60。</p><p>孔越深，反應氣體越難進去、產物越難出來，蝕刻速率會跟著變慢，英文叫 <b>aspect-ratio-dependent etching</b>（ARDE）。所以深孔的配方常常要分段調整。</p>" },
     { h: "常見誤解：uniformity 3% 是好還是壞", b: "<p>數值本身是「不均勻的程度」，所以<b>越小越好</b>。但英文習慣說 <i>good uniformity</i> 或 <i>poor uniformity</i>，不說 high 或 low，以免誤會。</p><p>報數字時要說清楚範圍：<b>within-wafer</b>（同一片內）、<b>wafer-to-wafer</b>（片與片）、<b>lot-to-lot</b>（批與批）。例句：<i>Within-wafer uniformity is three percent.</i></p>" },
-    { h: "英文用法與易混淆字", b: "<ul><li><b>selectivity to</b>：介系詞用 to，<i>oxide selectivity to resist</i> 是「蝕刻氧化層時，對光阻的選擇比」。</li><li><b>anisotropic</b> 與 <b>isotropic</b>：字首 an- 表示「不」。isotropic 是各方向相同，anisotropic 是各方向不同。</li><li><b>etch</b> 與 <b>strip</b>：etch 是挖出圖案，strip 是把整層（常指光阻）去掉。</li><li><b>deposit</b> 與 <b>deposition</b>：動詞重音在 pos /dɪˈpɑːzɪt/，名詞重音在 zi /ˌdɛpəˈzɪʃən/。</li><li><b>60:1</b> 唸 <i>sixty to one</i>，不唸 sixty colon one。</li></ul>" }
+    { h: "英文用法與易混淆字", b: "<ul><li><b>selectivity to</b>：介系詞用 to，<i>oxide selectivity to resist</i> 是「蝕刻氧化層時，對光阻的選擇比」。</li><li><b>anisotropic</b> 與 <b>isotropic</b>：字首 an- 表示「不」。isotropic 是各方向相同，anisotropic 是各方向不同。</li><li><b>etch</b> 與 <b>strip</b>：etch 是挖出圖案，strip 是把整層（常指光阻）去掉。</li><li><b>mask</b> 有兩個中文：微影用的圖案板叫「光罩」，蝕刻時蓋在表面、擋住不挖區域的那一層叫「遮罩」。</li><li><b>deposit</b> 與 <b>deposition</b>：動詞重音在 pos /dɪˈpɑːzɪt/，名詞重音在 zi /ˌdɛpəˈzɪʃən/。</li><li><b>60:1</b> 唸 <i>sixty to one</i>，不唸 sixty colon one。</li></ul>" }
   ],
   quiz: [
     { q: "Which method grows a film one self-limiting cycle at a time?", o: ["PVD", "CMP", "Wet etch", "ALD"], a: 3, w: "ALD 交替通入兩種前驅物，表面位置用完反應就停，膜厚由循環數決定。" },
@@ -1085,14 +1086,14 @@ window.UNITS = [
     tags: "離子佈植、退火、熱預算、CMP、銅導線、鑲嵌",
     status: "planned", estDur: "約 9 分鐘", segWord: "小節",
     sections: [
-      { t: 0, title: "情境考題：Did the wafers get annealed?" },
-      { t: 55, title: "離子佈植：用電壓決定深度、用劑量決定數量" },
-      { t: 130, title: "退火：修好晶格，讓摻質上工" },
-      { t: 200, title: "熱預算：每一次加熱都在花額度" },
-      { t: 265, title: "銅鑲嵌：先挖溝，再填銅" },
-      { t: 340, title: "CMP：把多餘的銅磨平" },
-      { t: 410, title: "讀懂真英文：一句製程說明" },
-      { t: 475, title: "回想測驗與重聽" }
+      { t: 12, title: "情境考題" },
+      { t: 47, title: "把硼打進矽裡" },
+      { t: 118, title: "加熱，讓原子歸位" },
+      { t: 175, title: "加熱也有額度" },
+      { t: 252, title: "先挖溝，再填銅" },
+      { t: 331, title: "磨平，才能往上蓋" },
+      { t: 396, title: "讀懂真英文" },
+      { t: 460, title: "回想測驗與重聽" }
     ],
     formula: R`N(x)=\frac{Q}{\sqrt{2\pi}\,\Delta R_p}\exp\!\left[-\frac{(x-R_p)^2}{2\,\Delta R_p^{2}}\right],\qquad R=\rho\,\frac{L}{A}`,
     pre: [
@@ -1105,14 +1106,14 @@ window.UNITS = [
       { en: "dose", m: "/doʊs/", zh: "劑量", d: "每平方公分打進幾顆離子，單位是 ions/cm²。", col: "a dose of 1E15 per square centimeter", ex: "Please double-check the implant dose before you release this lot.", exZh: "放行這批貨之前，請再確認一次佈植劑量。", core: true },
       { en: "anneal", m: "/əˈniːl/", zh: "退火", d: "加熱晶圓以修復晶格，並讓摻質進入晶格位置。", col: "anneal the wafer", ex: "The spike anneal lasts only a few seconds, but it matters a lot.", exZh: "尖峰退火只有幾秒鐘，影響卻很大。", core: true },
       { en: "activation", m: "/ˌæktɪˈveɪʃən/", zh: "活化", d: "摻質坐進矽的晶格位置，開始提供電子或電洞。", col: "dopant activation", ex: "Low activation shows up as high sheet resistance in our monitor wafers.", exZh: "活化不足時，監控片會量到偏高的片電阻。", core: true },
-      { en: "thermal budget", m: "/ˈθɝːməl ˈbʌdʒɪt/", zh: "熱預算", d: "製程能容許的總受熱量，由溫度與時間共同決定。", col: "stay within the thermal budget", ex: "We cannot add another furnace step without exceeding the thermal budget.", exZh: "再加一道爐管步驟，就會超過熱預算。", core: true },
-      { en: "CMP", m: "唸字母 C-M-P（chemical mechanical planarization）", zh: "化學機械研磨", d: "用研磨液的化學作用加上機械摩擦，把表面磨平。", col: "run a copper CMP step", ex: "After CMP, the wafer surface should be flat enough for the next exposure.", exZh: "CMP 之後，晶圓表面要平到可以做下一次曝光。", core: true },
+      { en: "thermal budget", m: "/ˌθɝːməl ˈbʌdʒɪt/", zh: "熱預算", d: "製程能容許的總受熱量，由溫度與時間共同決定。", col: "stay within the thermal budget", ex: "We cannot add another furnace step without exceeding the thermal budget.", exZh: "再加一道爐管步驟，就會超過熱預算。", core: true },
+      { en: "CMP", m: "/ˌsiː ɛm ˈpiː/（chemical mechanical planarization）", zh: "化學機械研磨", d: "用研磨液的化學作用加上機械摩擦，把表面磨平。", col: "run a copper CMP step", ex: "After CMP, the wafer surface should be flat enough for the next exposure.", exZh: "CMP 之後，晶圓表面要平到可以做下一次曝光。", core: true },
       { en: "slurry", m: "/ˈslɝːi/", zh: "研磨液", d: "含有奈米磨粒與化學藥劑的液體，供 CMP 使用。", col: "slurry flow rate", ex: "The removal rate dropped because the slurry flow was too low.", exZh: "研磨液流量太低，所以移除速率下降了。", core: true },
       { en: "planarization", m: "/ˌpleɪnərəˈzeɪʃən/", zh: "平坦化", d: "把高低起伏的表面變平，讓下一層能準確對焦。", col: "global planarization", ex: "Good planarization keeps the whole exposure field within the depth of focus.", exZh: "平坦化做得好，整個曝光區才會落在焦深之內。", core: true },
       { en: "interconnect", m: "/ˈɪntɚkəˌnɛkt/", zh: "金屬導線；內連線", d: "把電晶體彼此連起來的多層金屬線路。", col: "copper interconnect", ex: "At small dimensions, interconnect delay can limit the speed of the chip.", exZh: "尺寸很小時，導線延遲可能會限制晶片速度。", core: true },
       { en: "via", m: "/ˈvaɪə/", zh: "導通孔", d: "連接上下兩層金屬線的垂直金屬孔。", col: "a via between metal layers", ex: "One open via can kill the entire circuit block.", exZh: "只要一個導通孔斷路，整個電路區塊就壞了。", core: true },
       { en: "damascene", m: "/ˌdæməˈsiːn/", zh: "鑲嵌製程", d: "先在介電層刻出溝槽，再填金屬並磨平的做法。", col: "dual damascene process", ex: "The dual damascene flow fills the trench and the via in one step.", exZh: "雙鑲嵌流程一次填滿溝槽與導通孔。", core: true },
-      { en: "barrier layer", m: "/ˈbæriɚ ˈleɪɚ/", zh: "阻障層", d: "包住銅的薄層，擋住銅原子擴散到周圍材料。", col: "deposit a barrier layer", ex: "A thinner barrier layer leaves more room for copper in the trench.", exZh: "阻障層越薄，溝槽裡留給銅的空間就越多。", core: true },
+      { en: "barrier layer", m: "/ˈbæriɚ ˌleɪɚ/", zh: "阻障層", d: "包住銅的薄層，擋住銅原子擴散到周圍材料。", col: "deposit a barrier layer", ex: "A thinner barrier layer leaves more room for copper in the trench.", exZh: "阻障層越薄，溝槽裡留給銅的空間就越多。", core: true },
       { en: "beam current", m: "/biːm ˈkɝːənt/", zh: "離子束電流", d: "每秒打到晶圓的電荷量，越大則佈植越快。", col: "raise the beam current", ex: "A higher beam current shortens the implant time for high-dose steps.", exZh: "離子束電流越大，高劑量步驟的佈植時間越短。" },
       { en: "projected range", m: "/prəˈdʒɛktɪd reɪndʒ/", zh: "投影射程", d: "離子停下來的平均垂直深度，記作 Rp。", col: "projected range of boron", ex: "The projected range increases as we raise the implant energy.", exZh: "佈植能量提高，投影射程就變深。" },
       { en: "straggle", m: "/ˈstræɡəl/", zh: "射程離散", d: "離子深度分布的標準差，記作 ΔRp。", col: "projected straggle", ex: "Boron has a larger straggle than arsenic at the same energy.", exZh: "能量相同時，硼的射程離散比砷大。" },
@@ -1138,7 +1139,7 @@ window.UNITS = [
     notes: [
       { h: "佈植像射箭：能量管深度，劑量管箭數", b: R`離子進入矽之後不斷碰撞，停下來的深度有快有慢，大致是一個鐘形分布。中心叫 projected range（$R_p$），寬度叫 straggle（$\Delta R_p$）。同樣是 100 keV，硼約停在 0.289 µm，磷約 0.123 µm，砷約 0.058 µm：<b>越重的離子停得越淺</b>。劑量除以電流就是時間：300 mm 晶圓、1×10¹⁵ cm⁻²、10 mA 的單電荷離子束，理想狀況只要約 11 秒。` },
       { h: "常見誤解：打進去就算摻雜完成", b: R`剛佈植完，摻質多半卡在晶格縫隙，晶格也被撞壞。退火（anneal）做兩件事：<b>修復晶格損傷</b>與<b>活化摻質</b>。但加熱也會讓摻質擴散，擴散距離大約正比於 $\sqrt{Dt}$，而擴散係數 $D$ 隨溫度急遽上升。所以先進製程偏好「高溫、極短時間」的退火。` },
-      { h: "熱預算是一本共用的帳", b: "thermal budget 說的是整個流程能承受多少「溫度 × 時間」。每一道高溫步驟都在花同一本帳：前面做好的淺接面、後面的銅導線與低介電材料，都怕太熱。這也是高溫的佈植退火排在前段（front end of line），銅導線排在後段（back end of line）的原因。" },
+      { h: "熱預算是一本共用的帳", b: "thermal budget 說的是一片晶圓在整個流程裡總共能受多少熱，由溫度與時間共同決定。但它不是單純的「溫度 × 時間」，溫度的影響快得多：例如從 1000 °C 再加 50 °C，硼的擴散速度就變成約三倍。每一道高溫步驟都在花同一本帳：前面做好的淺接面、後面的銅導線與低介電材料，都怕太熱。這也是高溫的佈植退火排在前段（front end of line），銅導線排在後段（back end of line）的原因。" },
       { h: "銅線為什麼用「鑲嵌」", b: "銅的蝕刻產物不容易揮發，很難像鋁那樣用電漿蝕刻，所以流程反過來：<b>挖溝 → 鋪阻障層 → 鋪晶種層 → 電鍍填銅 → CMP 磨平</b>。阻障層不能省，因為銅擴散到矽裡會形成深能階陷阱，讓元件變差。dual damascene 則是溝槽與導通孔一起填。銅導線在 1997 年由 IBM 率先發表。" },
       { h: "線越細，阻障層越貴", b: R`導線的寬與厚都減半，截面積剩四分之一，同樣長度的電阻變成 4 倍。阻障層又占掉固定厚度：30 nm 寬、60 nm 深的溝槽，鋪 3 nm 阻障層後，銅只剩 76% 的面積。當線寬接近電子在銅裡的平均自由程（室溫約 39 nm，<a href="https://link.aps.org/accepted/10.1103/PhysRevB.84.235423" target="_blank" rel="noopener">資料</a>），表面與晶界散射還會再把電阻率往上推。` },
       { h: "英文用法：dose、energy、anneal 怎麼搭", b: "<b>at</b> 接能量，<b>to / with a dose of</b> 接劑量：<i>We implant boron at 100 keV with a dose of 1E15.</i> 現場把 1×10¹⁵ 唸成 “one E fifteen”。anneal 可以當動詞（<i>anneal the wafers</i>），也可以當名詞（<i>a ten-second anneal</i>）。via 有兩種唸法，/ˈvaɪə/ 與 /ˈviːə/ 都聽得到。" },
@@ -1180,7 +1181,7 @@ window.UNITS = [
       { s: "The ____ contains tiny abrasive particles and chemicals.", a: ["slurry"], zh: "研磨液含有微小磨粒與化學藥劑。", hint: "CMP 用的液體" },
       { s: "This ____ connects metal two to metal three.", a: ["via"], zh: "這個導通孔連接第二層與第三層金屬。", hint: "三個字母" },
       { s: "Without a ____ layer, copper would diffuse into the silicon.", a: ["barrier"], zh: "沒有阻障層，銅就會擴散到矽裡。", hint: "「障礙」" },
-      { s: "In a dual ____ process, we etch first and fill later.", a: ["damascene"], zh: "在雙鑲嵌製程中，先蝕刻、後填充。", hint: "字源是大馬士革" },
+      { s: "In a dual ____ process, we etch first and fill later.", a: ["damascene"], zh: "在雙鑲嵌製程中，先蝕刻、後填充。", hint: "名稱來自金銀嵌飾工藝" },
       { s: "Copper ____ carry signals between billions of transistors.", a: ["interconnects", "interconnect"], zh: "銅導線在數十億個電晶體之間傳遞訊號。", hint: "inter- 開頭，複數" },
       { s: "Poor ____ makes it hard to focus the next layer.", a: ["planarization"], zh: "平坦化不佳，下一層就很難對焦。", hint: "plan- 開頭的長名詞" }
     ],
@@ -1188,7 +1189,7 @@ window.UNITS = [
       { q: "Which parameter mainly controls how deep the ions go?", o: ["Dose", "Energy", "Beam current", "Wafer diameter"], a: 1, w: "能量（keV）決定深度；劑量決定顆數，離子束電流只影響時間。" },
       { q: "What are the two main jobs of an anneal after implantation?", o: ["Clean particles and remove photoresist", "Grow oxide and etch silicon", "Repair the lattice and activate dopants", "Deposit copper and polish it"], a: 2, w: "退火修復晶格損傷，並讓摻質坐進晶格位置（activation）。" },
       { q: "能量同為 100 keV，下列哪個離子在矽中的投影射程最深？", o: ["砷", "磷", "三者相同", "硼"], a: 3, w: "越輕的離子走得越深：硼約 0.289 µm、磷約 0.123 µm、砷約 0.058 µm。" },
-      { q: "“We need to stay within the thermal budget.” 這句話最接近什麼意思？", o: ["整個流程的受熱總量不能超標", "這個月的電費不能超支", "爐管的維修經費不夠", "晶圓一定要在室溫下加工"], a: 0, w: "thermal budget 是溫度與時間合起來的受熱總量，超過就會讓接面擴散或傷害材料。" },
+      { q: "“We need to stay within the thermal budget.” 這句話最接近什麼意思？", o: ["整個流程的受熱總量不能超標", "這個月的電費不能超支", "爐管的維修經費不夠", "晶圓一定要在室溫下加工"], a: 0, w: "thermal budget 是由溫度與時間共同決定的受熱總量，超過就會讓接面擴散或傷害材料。" },
       { q: "Why is copper patterned with a damascene process?", o: ["Copper is an insulator", "Copper cannot be electroplated", "Copper is difficult to plasma etch", "Copper melts at room temperature"], a: 2, w: "銅的蝕刻產物不易揮發，因此改成先挖溝、再填銅、最後磨平。" },
       { q: "銅導線的長度不變，寬度與厚度都縮成一半，電阻變成幾倍（電阻率不變）？", o: ["4 倍", "2 倍", "一半", "不變"], a: 0, w: R`$R=\rho L/A$，截面積剩四分之一，電阻變 4 倍。` },
       { q: "A via connects ____.", o: ["the wafer and the chuck", "two metal layers", "two neighboring dies", "the mask and the lens"], a: 1, w: "via 是上下兩層金屬之間的垂直連接；連到電晶體的那一種叫 contact。" },
@@ -1215,14 +1216,14 @@ window.UNITS = [
     tags: "良率、缺陷密度、管制圖、可靠度、電遷移、失效分析",
     status: "planned", estDur: "約 9 分鐘", segWord: "小節",
     sections: [
-      { t: 0, title: "情境考題：We have an excursion." },
-      { t: 55, title: "量測與檢查：一個看數字，一個找異物" },
-      { t: 125, title: "缺陷密度：晶粒越大越容易中獎" },
-      { t: 200, title: "管制圖：±3σ 的警戒線" },
-      { t: 275, title: "從離群點追到根本原因" },
-      { t: 345, title: "可靠度與電遷移：把十年壓縮成幾天" },
-      { t: 420, title: "讀懂真英文：一封異常通報" },
-      { t: 480, title: "回想測驗與重聽" }
+      { t: 12, title: "情境考題" },
+      { t: 55, title: "一個看數字，一個找異物" },
+      { t: 111, title: "晶粒越大越容易中獎" },
+      { t: 165, title: "兩組界線，兩種聲音" },
+      { t: 226, title: "一個點，四批貨" },
+      { t: 320, title: "把十年壓縮成幾天" },
+      { t: 419, title: "讀懂真英文" },
+      { t: 464, title: "回想測驗與重聽" }
     ],
     formula: R`Y=e^{-D_0A},\qquad \mathrm{MTTF}=A_0\,J^{-n}\,e^{E_a/k_BT}`,
     pre: [
@@ -1233,16 +1234,16 @@ window.UNITS = [
     terms: [
       { en: "metrology", m: "/məˈtrɑːlədʒi/", zh: "量測", d: "用儀器量出厚度、線寬、疊對等數值。", col: "inline metrology", ex: "Metrology shows the film is two nanometers thicker than the target.", exZh: "量測顯示薄膜比目標厚了兩奈米。", core: true },
       { en: "inspection", m: "/ɪnˈspɛkʃən/", zh: "檢查", d: "掃描晶圓表面，找出微粒、刮傷與圖形缺陷。", col: "optical inspection", ex: "Optical inspection caught a long scratch near the wafer edge.", exZh: "光學檢查抓到晶圓邊緣附近的一道長刮傷。", core: true },
-      { en: "defect density", m: "/ˈdiːfɛkt ˈdɛnsəti/", zh: "缺陷密度", d: "每平方公分平均有幾個致命缺陷，記作 D₀。", col: "lower the defect density", ex: "Our goal this quarter is to cut the defect density in half.", exZh: "我們這一季的目標是把缺陷密度降到一半。", core: true },
+      { en: "defect density", m: "/ˈdiːfɛkt ˌdɛnsəti/", zh: "缺陷密度", d: "每平方公分平均有幾個致命缺陷，記作 D₀。", col: "lower the defect density", ex: "Our goal this quarter is to cut the defect density in half.", exZh: "我們這一季的目標是把缺陷密度降到一半。", core: true },
       { en: "excursion", m: "/ɪkˈskɝːʒən/", zh: "製程異常事件", d: "製程突然偏離正常範圍，可能波及多批晶圓。", col: "contain an excursion", ex: "The excursion affected twelve lots before we stopped the tool.", exZh: "在停機之前，這次異常已經波及十二批貨。", core: true },
-      { en: "root cause", m: "/ruːt kɔːz/", zh: "根本原因", d: "造成問題的真正源頭，修正後問題就不再發生。", col: "identify the root cause", ex: "A worn seal turned out to be the root cause of the leak.", exZh: "結果發現，磨損的密封圈就是漏氣的根本原因。", core: true },
-      { en: "control chart", m: "/kənˈtroʊl tʃɑːrt/", zh: "管制圖", d: "把量測值依時間畫出來，加上中心線與 ±3σ 界限。", col: "plot data on a control chart", ex: "Seven points in a row are drifting upward on the control chart.", exZh: "管制圖上連續七個點都在往上飄。", core: true },
+      { en: "root cause", m: "/ˈruːt ˌkɔːz/", zh: "根本原因", d: "造成問題的真正源頭，修正後問題就不再發生。", col: "identify the root cause", ex: "A worn seal turned out to be the root cause of the leak.", exZh: "結果發現，磨損的密封圈就是漏氣的根本原因。", core: true },
+      { en: "control chart", m: "/kənˈtroʊl ˌtʃɑːrt/", zh: "管制圖", d: "把量測值依時間畫出來，加上中心線與 ±3σ 界限。", col: "plot data on a control chart", ex: "Seven points in a row are drifting upward on the control chart.", exZh: "管制圖上連續七個點都在往上飄。", core: true },
       { en: "specification", m: "/ˌspɛsəfəˈkeɪʃən/", zh: "規格", d: "產品必須符合的數值範圍，口語常簡稱 spec。", col: "meet the specification", ex: "The line width is still within specification, but the trend worries me.", exZh: "線寬還在規格內，但這個趨勢讓我擔心。", core: true },
       { en: "outlier", m: "/ˈaʊtˌlaɪɚ/", zh: "離群值", d: "明顯偏離其他資料的點，要先查證再決定是否剔除。", col: "flag an outlier", ex: "Don't delete the outlier until we know where it came from.", exZh: "還沒弄清楚離群值的來源之前，不要刪掉它。", core: true },
       { en: "reliability", m: "/rɪˌlaɪəˈbɪləti/", zh: "可靠度", d: "產品在規定條件下，能正常運作多久的能力。", col: "pass reliability testing", ex: "The chip passed every electrical test but failed reliability testing.", exZh: "這顆晶片通過所有電性測試，卻沒通過可靠度測試。", core: true },
       { en: "electromigration", m: "/ɪˌlɛktroʊmaɪˈɡreɪʃən/", zh: "電遷移", d: "電子流推動金屬原子移動，久了造成斷線或短路。", col: "electromigration failure", ex: "High current density speeds up electromigration in narrow copper lines.", exZh: "高電流密度會加速窄銅線的電遷移。", core: true },
       { en: "lifetime", m: "/ˈlaɪfˌtaɪm/", zh: "壽命", d: "元件從開始使用到失效的時間。", col: "extrapolate the lifetime", ex: "We extrapolate the lifetime from data taken at high temperature.", exZh: "我們用高溫下取得的資料外插出壽命。", core: true },
-      { en: "failure analysis", m: "/ˈfeɪljɚ əˈnæləsɪs/，縮寫 FA 唸字母", zh: "失效分析", d: "把壞掉的晶片切開或成像，找出失效位置與原因。", col: "send it to failure analysis", ex: "Failure analysis found a void under one of the vias.", exZh: "失效分析在其中一個導通孔下方找到孔洞。", core: true },
+      { en: "failure analysis", m: "/ˈfeɪljɚ əˌnæləsɪs/，縮寫 FA 唸字母", zh: "失效分析", d: "把壞掉的晶片切開或成像，找出失效位置與原因。", col: "send it to failure analysis", ex: "Failure analysis found a void under one of the vias.", exZh: "失效分析在其中一個導通孔下方找到孔洞。", core: true },
       { en: "SPC", m: "唸字母 S-P-C（statistical process control）", zh: "統計製程管制", d: "用統計方法持續監看製程是否穩定。", col: "an SPC alarm", ex: "The SPC system put the tool on hold automatically.", exZh: "SPC 系統自動把機台暫停了。" },
       { en: "control limit", m: "/kənˈtroʊl ˈlɪmɪt/", zh: "管制界限", d: "由製程自身的變異算出，通常是平均值 ±3σ。", col: "upper control limit（UCL）", ex: "One point fell just above the upper control limit last night.", exZh: "昨晚有一個點剛好超過管制上限。" },
       { en: "Cpk", m: "唸字母 C-P-K", zh: "製程能力指數", d: "平均值到較近規格界限的距離，除以 3σ。", col: "a Cpk of 1.33", ex: "The customer asks for a Cpk of at least one point three three.", exZh: "客戶要求 Cpk 至少要有 1.33。" },
@@ -1347,14 +1348,14 @@ window.UNITS = [
     tags: "晶圓測試、覆晶、TSV、中介層、小晶片、HBM、預燒",
     status: "planned", estDur: "約 9 分鐘", segWord: "小節",
     sections: [
-      { t: 0, title: "情境考題：Is this a known good die?" },
-      { t: 55, title: "先測再切：晶圓測試與切割" },
-      { t: 125, title: "打線與覆晶：兩種接電的方法" },
-      { t: 200, title: "中介層與 TSV：晶片之間的高速道路" },
-      { t: 275, title: "HBM：把記憶體疊成高樓" },
-      { t: 345, title: "小晶片與預燒：拼得起來，還要活得久" },
-      { t: 420, title: "讀懂真英文：一句規格說明" },
-      { t: 480, title: "回想測驗與重聽" }
+      { t: 12, title: "情境考題" },
+      { t: 51, title: "先測再切" },
+      { t: 105, title: "打線與覆晶" },
+      { t: 187, title: "晶片之間的高速道路" },
+      { t: 262, title: "把記憶體疊成高樓" },
+      { t: 325, title: "拼得起來，還要活得久" },
+      { t: 419, title: "讀懂真英文" },
+      { t: 472, title: "回想測驗與重聽" }
     ],
     formula: R`\text{頻寬 (GB/s)}=\frac{\text{匯流排寬度 (bit)}\times\text{每腳速率 (Gb/s)}}{8}`,
     pre: [
@@ -1370,9 +1371,9 @@ window.UNITS = [
       { en: "flip chip", m: "/ˈflɪp ˌtʃɪp/", zh: "覆晶", d: "晶片正面朝下，用凸塊直接接到基板。", col: "flip chip package", ex: "A flip chip package shortens the path between the die and the board.", exZh: "覆晶封裝縮短了晶粒到電路板的路徑。", core: true },
       { en: "bump", m: "/bʌmp/", zh: "凸塊", d: "晶片表面的小金屬球或金屬柱，負責接合與導電。", col: "solder bump", ex: "Two missing bumps were found on the corner of the die.", exZh: "晶粒角落發現少了兩顆凸塊。", core: true },
       { en: "interposer", m: "/ˌɪntɚˈpoʊzɚ/", zh: "中介層", d: "夾在晶片與基板之間的布線層，讓多顆晶片高密度互連。", col: "silicon interposer", ex: "The processor and memory sit side by side on a silicon interposer.", exZh: "處理器和記憶體並排放在矽中介層上。", core: true },
-      { en: "TSV", m: "唸字母 T-S-V（through-silicon via）", zh: "矽穿孔", d: "垂直貫穿矽晶片或中介層的導電通道。", col: "etch and fill TSVs", ex: "Each TSV runs straight through the silicon from top to bottom.", exZh: "每個 TSV 都從上到下直直穿過矽晶片。", core: true },
+      { en: "TSV", m: "/ˌtiː ɛs ˈviː/（through-silicon via）", zh: "矽穿孔", d: "垂直貫穿矽晶片或中介層的導電通道。", col: "etch and fill TSVs", ex: "Each TSV runs straight through the silicon from top to bottom.", exZh: "每個 TSV 都從上到下直直穿過矽晶片。", core: true },
       { en: "chiplet", m: "/ˈtʃɪplət/", zh: "小晶片", d: "功能獨立的小晶粒，在同一個封裝裡組成完整系統。", col: "chiplet-based design", ex: "The chiplet approach lets us mix dies made on different nodes.", exZh: "小晶片做法讓我們混用不同製程世代的晶粒。", core: true },
-      { en: "HBM", m: "唸字母 H-B-M（high bandwidth memory）", zh: "高頻寬記憶體", d: "把多層 DRAM 垂直堆疊，用很寬的匯流排傳資料。", col: "an HBM stack", ex: "Every HBM stack must pass a thermal test before assembly.", exZh: "每一疊 HBM 在組裝前都要通過熱測試。", core: true },
+      { en: "HBM", m: "/ˌeɪtʃ biː ˈɛm/（high bandwidth memory）", zh: "高頻寬記憶體", d: "把多層 DRAM 垂直堆疊，用很寬的匯流排傳資料。", col: "an HBM stack", ex: "Every HBM stack must pass a thermal test before assembly.", exZh: "每一疊 HBM 在組裝前都要通過熱測試。", core: true },
       { en: "substrate", m: "/ˈsʌbstreɪt/", zh: "封裝基板", d: "承載晶片、把訊號接到電路板的多層板；也指矽基底。", col: "package substrate", ex: "The substrate warped during reflow, so several joints stayed open.", exZh: "基板在回銲時翹曲，所以有幾個接點沒接上。", core: true },
       { en: "burn-in", m: "/ˈbɝːnˌɪn/", zh: "預燒測試", d: "用高溫與偏高電壓運轉一段時間，提早篩出早夭品。", col: "a 48-hour burn-in", ex: "Burn-in removes weak parts before they reach the customer.", exZh: "預燒能在產品交到客戶手上之前，篩掉體質弱的零件。", core: true },
       { en: "probe card", m: "/proʊb kɑːrd/", zh: "探針卡", d: "裝滿細探針的介面板，連接測試機與晶粒銲墊。", col: "clean the probe card", ex: "A dirty probe card can make good dies look bad.", exZh: "探針卡髒了，好晶粒看起來也會像壞的。" },
@@ -1597,4 +1598,4 @@ window.UNITS = [
 // 三級切換與跨級連結（build.py 產生）
 window.LEVEL = "basic"; window.SITE_ROOT = "./";
 window.LEVELS = [{"id": "basic", "name": "入門", "path": "", "ep": "EP", "who": "一般人、轉職者、大一大二。不必先學過物理。", "can": "聽懂產線上的關鍵字，答得出面試基本題。", "pick": "看到 yield、threshold voltage 還要查中文。", "key": "semi-english-v1"}, {"id": "advanced", "name": "進階", "path": "advanced/", "ep": "A", "who": "學過入門，或本科大三以上、準備或剛進外商的工程師。", "can": "看懂製程整合文件與數據圖，在會議上說明趨勢和原因。", "pick": "知道 inversion 是什麼，但還沒辦法用英文解釋一張 C–V 曲線。", "key": "semi-english-adv-v1"}, {"id": "pro", "name": "專業高階", "path": "pro/", "ep": "P", "who": "碩博士、在職工程師、技術主管。", "can": "讀懂會議論文與模型假設，寫報告、做技術辯護、對客戶說明。", "pick": "看得懂數據圖，想進一步讀論文、守住自己的論點。", "key": "semi-english-pro-v1"}];
-window.XREF = {"u01": {"need": [], "more": []}, "u02": {"need": [], "more": [{"ep": "A01", "title": "能帶工程與載子統計", "href": "advanced/#a01"}, {"ep": "P08", "title": "TCAD 與模型校準", "href": "pro/#p08"}]}, "u03": {"need": [], "more": [{"ep": "A01", "title": "能帶工程與載子統計", "href": "advanced/#a01"}, {"ep": "P03", "title": "功率與化合物半導體", "href": "pro/#p03"}, {"ep": "P08", "title": "TCAD 與模型校準", "href": "pro/#p08"}]}, "u04": {"need": [], "more": [{"ep": "A02", "title": "MOS 電容與 C–V 曲線", "href": "advanced/#a02"}, {"ep": "A03", "title": "短通道電晶體與漏電", "href": "advanced/#a03"}, {"ep": "P01", "title": "量子傳輸與奈米尺度電晶體", "href": "pro/#p01"}, {"ep": "P03", "title": "功率與化合物半導體", "href": "pro/#p03"}]}, "u05": {"need": [], "more": [{"ep": "A03", "title": "短通道電晶體與漏電", "href": "advanced/#a03"}, {"ep": "A04", "title": "FinFET 與 GAA 製程整合", "href": "advanced/#a04"}, {"ep": "A05", "title": "記憶體怎麼讀寫、怎麼出錯", "href": "advanced/#a05"}, {"ep": "P02", "title": "微縮極限與新架構", "href": "pro/#p02"}, {"ep": "P04", "title": "新興記憶體與記憶體內運算", "href": "pro/#p04"}, {"ep": "P06", "title": "設計與製程協同最佳化", "href": "pro/#p06"}]}, "u06": {"need": [], "more": [{"ep": "A09", "title": "量測、實驗設計與統計", "href": "advanced/#a09"}]}, "u07": {"need": [], "more": [{"ep": "A06", "title": "微影的解析度與製程窗口", "href": "advanced/#a06"}, {"ep": "P05", "title": "High-NA EUV 與計算微影", "href": "pro/#p05"}]}, "u08": {"need": [], "more": [{"ep": "A07", "title": "電漿與蝕刻機制", "href": "advanced/#a07"}, {"ep": "A08", "title": "薄膜、研磨與導線整合", "href": "advanced/#a08"}]}, "u09": {"need": [], "more": [{"ep": "A04", "title": "FinFET 與 GAA 製程整合", "href": "advanced/#a04"}, {"ep": "A08", "title": "薄膜、研磨與導線整合", "href": "advanced/#a08"}]}, "u10": {"need": [], "more": [{"ep": "A09", "title": "量測、實驗設計與統計", "href": "advanced/#a09"}, {"ep": "A10", "title": "可靠度物理與壽命預測", "href": "advanced/#a10"}, {"ep": "P07", "title": "良率學習與智慧製造", "href": "pro/#p07"}]}, "u11": {"need": [], "more": [{"ep": "A11", "title": "先進封裝、散熱與測試工程", "href": "advanced/#a11"}, {"ep": "P09", "title": "AI 晶片與系統級封裝", "href": "pro/#p09"}]}, "u12": {"need": [], "more": [{"ep": "A12", "title": "用英文報告數據與推動決定", "href": "advanced/#a12"}, {"ep": "P10", "title": "讀懂與寫出會議論文", "href": "pro/#p10"}, {"ep": "P11", "title": "專利、合約與供應鏈法遵", "href": "pro/#p11"}, {"ep": "P12", "title": "外商技術領導與談判", "href": "pro/#p12"}]}};
+window.XREF = {"u01": {"need": [], "more": []}, "u02": {"need": [], "more": [{"ep": "A01", "title": "能帶工程與載子統計", "href": "advanced/#a01"}, {"ep": "A03", "title": "短通道電晶體與漏電", "href": "advanced/#a03"}, {"ep": "P08", "title": "TCAD 與模型校準", "href": "pro/#p08"}]}, "u03": {"need": [], "more": [{"ep": "A01", "title": "能帶工程與載子統計", "href": "advanced/#a01"}, {"ep": "P03", "title": "功率與化合物半導體", "href": "pro/#p03"}, {"ep": "P08", "title": "TCAD 與模型校準", "href": "pro/#p08"}]}, "u04": {"need": [], "more": [{"ep": "A02", "title": "MOS 電容與 C–V 曲線", "href": "advanced/#a02"}, {"ep": "A03", "title": "短通道電晶體與漏電", "href": "advanced/#a03"}, {"ep": "P01", "title": "量子傳輸與奈米尺度電晶體", "href": "pro/#p01"}, {"ep": "P03", "title": "功率與化合物半導體", "href": "pro/#p03"}]}, "u05": {"need": [], "more": [{"ep": "A03", "title": "短通道電晶體與漏電", "href": "advanced/#a03"}, {"ep": "A04", "title": "FinFET 與 GAA 製程整合", "href": "advanced/#a04"}, {"ep": "A05", "title": "記憶體怎麼讀寫、怎麼出錯", "href": "advanced/#a05"}, {"ep": "P02", "title": "微縮極限與新架構", "href": "pro/#p02"}, {"ep": "P04", "title": "新興記憶體與記憶體內運算", "href": "pro/#p04"}, {"ep": "P06", "title": "設計與製程協同最佳化", "href": "pro/#p06"}]}, "u06": {"need": [], "more": [{"ep": "A09", "title": "量測、實驗設計與統計", "href": "advanced/#a09"}]}, "u07": {"need": [], "more": [{"ep": "A06", "title": "微影的解析度與製程窗口", "href": "advanced/#a06"}, {"ep": "P05", "title": "High-NA EUV 與計算微影", "href": "pro/#p05"}]}, "u08": {"need": [], "more": [{"ep": "A07", "title": "電漿與蝕刻機制", "href": "advanced/#a07"}, {"ep": "A08", "title": "薄膜、研磨與導線整合", "href": "advanced/#a08"}]}, "u09": {"need": [], "more": [{"ep": "A04", "title": "FinFET 與 GAA 製程整合", "href": "advanced/#a04"}, {"ep": "A08", "title": "薄膜、研磨與導線整合", "href": "advanced/#a08"}]}, "u10": {"need": [], "more": [{"ep": "A09", "title": "量測、實驗設計與統計", "href": "advanced/#a09"}, {"ep": "A10", "title": "可靠度物理與壽命預測", "href": "advanced/#a10"}, {"ep": "P07", "title": "良率學習與智慧製造", "href": "pro/#p07"}]}, "u11": {"need": [], "more": [{"ep": "A11", "title": "先進封裝、散熱與測試工程", "href": "advanced/#a11"}, {"ep": "P09", "title": "AI 晶片與系統級封裝", "href": "pro/#p09"}]}, "u12": {"need": [], "more": [{"ep": "A12", "title": "用英文報告數據與推動決定", "href": "advanced/#a12"}, {"ep": "P10", "title": "讀懂與寫出會議論文", "href": "pro/#p10"}, {"ep": "P11", "title": "專利、合約與供應鏈法遵", "href": "pro/#p11"}, {"ep": "P12", "title": "外商技術領導與談判", "href": "pro/#p12"}]}};

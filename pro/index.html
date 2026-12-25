@@ -1089,7 +1089,7 @@ document.addEventListener("click", e => {
 
 /* 筆記 */
 function tabNotes(u) {
-  return `<h2 class="vh">本集講義</h2>` + (u.notes.length ? u.notes.map((n, i) => `<div class="note"><h3>${SERIES.numberNotes ? `<span class="lb num" style="display:block">小節 ${i + 1}／${u.notes.length}</span>` : ""}${esc(n.h)}</h3><div>${n.b}</div></div>`).join("") : `<p class="dim">這一集的講義還在整理。</p>`) +
+  return `<h2 class="vh">本集講義</h2>` + (u.notes.length ? u.notes.map((n, i) => `<div class="note"><h3>${SERIES.numberNotes ? `<span class="lb num" style="display:block">講義 ${i + 1}／${u.notes.length}</span>` : ""}${esc(n.h)}</h3><div>${n.b}</div></div>`).join("") : `<p class="dim">這一集的講義還在整理。</p>`) +
     (u.next ? `<div class="note"><h3>下一集</h3><div>${esc(u.next)}</div></div>` : "");
 }
 
